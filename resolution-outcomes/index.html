@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Resolution Outcomes Tracker | cb8m.sebthedev.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="notice-strip">
+    <div class="notice-strip-inner">
+      <div>
+        <span class="notice-tag">Personal Concept &amp; Study</span>
+        Prepared by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary) for discussion. Not an official CB8M publication or adopted board position.
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-title">cb8m.sebthedev.com</span>
+        <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">All Projects</a>
+        <a href="/resolution-outcomes/" class="active">Resolution Outcomes</a>
+        <a href="/nlz-proposal/">Loading Zones Proposal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / Resolution Outcomes</div>
+
+    <section class="hero">
+      <h1>CB8M Resolution Outcomes Tracker</h1>
+      <p>
+        Concept design and 23-year empirical evidence base (2003 to 2026) exploring how Manhattan Community Board 8 can automatically connect adopted resolutions to verified NYC and NYS agency decisions on <code>cb8m.com</code>.
+      </p>
+    </section>
+
+    <section class="card-grid" aria-label="Deliverables">
+      <article class="card card-gold">
+        <div class="card-meta">
+          <span class="pill pill-amber">Interactive UI Prototype</span>
+          <span>6 real CB8M examples</span>
+        </div>
+        <h2>cb8m.com Resolution Outcome UI Mockup</h2>
+        <p>
+          Interactive mockup matching live <code>cb8m.com</code> design tokens. Toggle between Resolution Detail and List views, compare top-vs-bottom placement, and inspect all outcome states (closely aligns, partially aligns, goes against, pending, no action, and hidden).
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Open UI Mockup</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="pill pill-green">Primary-Source Explorer</span>
+          <span>4,775 verified records</span>
+        </div>
+        <h2>Full-Corpus Evidence Explorer</h2>
+        <p>
+          Searchable browser across all 4,775 verified CB8M resolutions (2003 to 2026). Filter by domain track, CB8M stance, agency verdict, or leverage tier. Every row links directly to the CB8M resolution PDF and the matching agency decision or open-data record.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/resolution-outcomes/explorer.html">Open Evidence Explorer</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="metrics-grid" aria-label="Corpus summary">
+      <div class="metric-box">
+        <div class="metric-val">4,927</div>
+        <div class="metric-lbl">Total historical resolutions indexed (2003 to 2026)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">4,775</div>
+        <div class="metric-lbl">Adopted in-scope resolutions with verified verdicts</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">3,265</div>
+        <div class="metric-lbl">Resolutions with decided external outcomes</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">88.6%</div>
+        <div class="metric-lbl">Overall broad alignment (incl. partial &amp; negotiated)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">77.8%</div>
+        <div class="metric-lbl">Strict alignment across decided cases</div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section>
+        <h2>Verified Outcomes by Domain (2003 to 2026)</h2>
+        <p>
+          Resolutions were cross-checked against public NYC and NYS agency sources including LPC Decision PDFs (<code>decisions.js</code>), NYS SLA Active/Inactive/Pending license datasets (<code>9s3h-dpkz</code>, <code>6dg3-2z7i</code>, <code>f8i8-k2gm</code>), NYC DOT Dining Out NYC (<code>fpeh-f7ci</code>), BSA Decisions (<code>yvxd-uipr</code>), DCP ZAP / ULURP (<code>hgx4-8ukb</code>), NYS OCM (<code>jskf-tt3q</code>), City Record Online (<code>dg92-zbpx</code>), and NYC Parks Capital Project Tracker (<code>4hcv-tc5r</code>).
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Domain Track</th>
+                <th class="num">Total Assessed</th>
+                <th class="num">Decided</th>
+                <th class="num">Broad Alignment</th>
+                <th class="num">Strict Alignment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="wrap"><strong>SLA Liquor Licenses</strong></td><td class="num">1,460</td><td class="num">999</td><td class="num">98.9%</td><td class="num">98.8%</td></tr><tr><td class="wrap"><strong>Sidewalk &amp; Roadway Cafes (Dining Out NYC / DCWP)</strong></td><td class="num">1,055</td><td class="num">625</td><td class="num">97.4%</td><td class="num">96.2%</td></tr><tr><td class="wrap"><strong>Landmarks Preservation Commission (LPC)</strong></td><td class="num">804</td><td class="num">617</td><td class="num">82.7%</td><td class="num">60.5%</td></tr><tr><td class="wrap"><strong>Transportation &amp; Street Safety (NYC DOT)</strong></td><td class="num">346</td><td class="num">259</td><td class="num">71.0%</td><td class="num">38.2%</td></tr><tr><td class="wrap"><strong>Legislation &amp; Policy</strong></td><td class="num">278</td><td class="num">176</td><td class="num">56.8%</td><td class="num">21.0%</td></tr><tr><td class="wrap"><strong>Street Activity Permits (SAPO)</strong></td><td class="num">239</td><td class="num">187</td><td class="num">97.3%</td><td class="num">96.3%</td></tr><tr><td class="wrap"><strong>Parks &amp; Capital Projects (NYC Parks)</strong></td><td class="num">205</td><td class="num">146</td><td class="num">82.2%</td><td class="num">64.4%</td></tr><tr><td class="wrap"><strong>Revocable Consents &amp; Newsstands</strong></td><td class="num">134</td><td class="num">44</td><td class="num">68.2%</td><td class="num">68.2%</td></tr><tr><td class="wrap"><strong>ULURP &amp; Zoning (DCP / City Council)</strong></td><td class="num">116</td><td class="num">101</td><td class="num">71.3%</td><td class="num">44.6%</td></tr><tr><td class="wrap"><strong>Board of Standards &amp; Appeals (BSA)</strong></td><td class="num">95</td><td class="num">86</td><td class="num">89.5%</td><td class="num">86.0%</td></tr><tr><td class="wrap"><strong>Cannabis Dispensaries (NYS OCM)</strong></td><td class="num">43</td><td class="num">25</td><td class="num">80.0%</td><td class="num">76.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Methodological note:</strong> High overall alignment reflects a large volume of routine approvals (for example, SLA and cafe referrals where CB8M and the agency agree at high base rates). Use the <a href="/resolution-outcomes/explorer.html">Evidence Explorer</a> filters (such as Stance = <code>disapprove</code> or Leverage Tier = <code>HIGH_COUNTERFACTUAL</code>) to inspect contested cases and agency overrides directly.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div><strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes</div>
+      <div><a href="/">Back to cb8m.sebthedev.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CB8M Website Mockup: Resolution Outcome Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: "Cal Sans", "Segoe UI", sans-serif;
+      --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+      --cb8-navy: #0f2a4a;
+      --cb8-navy-dark: #081729;
+      --cb8-gold: #c9962c;
+      --cb8-gold-dark: #83621d;
+      --cb8-cream: #f7f4ee;
+      --cb8-red: #b42318;
+      --cb8-green: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cb8-cream);
+      color: var(--cb8-navy-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: var(--font-display); }
+
+    /* Preview Controls Toolbar (Not part of cb8m.com) */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #081729;
+      color: #f7f4ee;
+      border-bottom: 2px solid var(--cb8-gold);
+      padding: 10px 18px;
+      font-size: 12px;
+    }
+    .preview-bar-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      justify-content: space-between;
+    }
+    .preview-tag {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cb8-gold);
+      font-size: 11px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      border: 1px solid rgba(247, 244, 238, 0.22);
+      background: transparent;
+      color: rgba(247, 244, 238, 0.85);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: rgba(247, 244, 238, 0.55);
+      color: #fff;
+    }
+    .ctrl-btn.active {
+      background: var(--cb8-gold);
+      border-color: var(--cb8-gold);
+      color: #081729;
+      font-weight: 600;
+    }
+    .ctrl-select {
+      background: #0f2a4a;
+      color: #f7f4ee;
+      border: 1px solid rgba(247, 244, 238, 0.3);
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: var(--font-body);
+    }
+
+    /* Authentic cb8m.com Header */
+    .site-header {
+      border-bottom: 1px solid rgba(15, 42, 74, 0.08);
+      background: var(--cb8-cream);
+    }
+    .site-header-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--cb8-navy);
+    }
+    .logo-wrap img {
+      height: 68px;
+      width: auto;
+      display: block;
+    }
+    .logo-fallback {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--cb8-navy);
+      line-height: 1.1;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .site-nav a {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 0.025em;
+      color: var(--cb8-navy);
+      text-decoration: none;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+    .site-nav a:hover { opacity: 1; }
+    .site-nav a.active {
+      opacity: 1;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    /* Main Container */
+    .main-detail {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .main-list {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .back-link {
+      font-size: 14px;
+      color: rgba(15, 42, 74, 0.7);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    h1.res-title {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--cb8-navy);
+      font-weight: 400;
+    }
+    .meta-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .cb8-status-badge {
+      border: 1px solid rgba(15, 42, 74, 0.2);
+      padding: 2px 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(15, 42, 74, 0.72);
+    }
+    .committee-text {
+      font-size: 14px;
+      color: rgba(8, 23, 41, 0.62);
+    }
+    .adopted-date {
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(8, 23, 41, 0.62);
+    }
+
+    .res-body {
+      margin-top: 36px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: rgba(8, 23, 41, 0.88);
+    }
+    .res-body p { margin-bottom: 14px; }
+    .res-body strong { color: var(--cb8-navy); font-weight: 600; }
+
+    .section-block { margin-top: 40px; }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(15, 42, 74, 0.7);
+      font-weight: 400;
+    }
+
+    /* Motions accordion matching cb8m.com */
+    .motion-card {
+      margin-top: 12px;
+      border: 1px solid rgba(15, 42, 74, 0.1);
+      background: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+    .motion-card summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      list-style: none;
+      gap: 12px;
+    }
+    .motion-card summary::-webkit-details-marker { display: none; }
+    .motion-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .motion-sub {
+      font-size: 13px;
+      color: rgba(8, 23, 41, 0.62);
+    }
+    .motion-votes {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 42, 74, 0.1);
+      font-size: 13px;
+      color: rgba(8, 23, 41, 0.72);
+    }
+    .chevron {
+      width: 16px;
+      height: 16px;
+      color: rgba(15, 42, 74, 0.5);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    details[open] .chevron { transform: rotate(180deg); }
+
+    /* PDF button matching cb8m.com */
+    .pdf-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 42, 74, 0.12);
+      background: #fff;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--cb8-navy);
+      text-decoration: underline;
+      transition: box-shadow 0.15s ease;
+    }
+    .pdf-btn:hover {
+      box-shadow: 0 4px 10px rgba(15, 42, 74, 0.08);
+    }
+
+    /* NEW: Agency Outcome Card (Native cb8m.com Design System) */
+    .outcome-card {
+      margin-top: 12px;
+      border: 1px solid rgba(15, 42, 74, 0.12);
+      border-left-width: 3px;
+      background: #fff;
+      padding: 20px 22px;
+    }
+    .outcome-card.tone-aligned { border-left-color: #166534; }
+    .outcome-card.tone-partial { border-left-color: #c9962c; }
+    .outcome-card.tone-against { border-left-color: #b42318; }
+    .outcome-card.tone-pending { border-left-color: rgba(15, 42, 74, 0.45); }
+    .outcome-card.tone-no_action { border-left-color: #64748b; }
+
+    .outcome-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .outcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+    }
+    .outcome-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .tone-aligned .outcome-pill {
+      color: #14532d;
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .tone-aligned .dot { background: #16a34a; }
+
+    .tone-partial .outcome-pill {
+      color: #714f12;
+      background: #fdf8ec;
+      border-color: rgba(201, 150, 44, 0.45);
+    }
+    .tone-partial .dot { background: #c9962c; }
+
+    .tone-against .outcome-pill {
+      color: #991b1b;
+      background: #fef2f2;
+      border-color: rgba(180, 35, 24, 0.25);
+    }
+    .tone-against .dot { background: #b42318; }
+
+    .tone-pending .outcome-pill {
+      color: rgba(15, 42, 74, 0.8);
+      background: #f7f4ee;
+      border-color: rgba(15, 42, 74, 0.2);
+    }
+    .tone-pending .dot { background: rgba(15, 42, 74, 0.55); }
+
+    .tone-no_action .outcome-pill {
+      color: #334155;
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .tone-no_action .dot { background: #64748b; }
+
+    .outcome-date {
+      font-size: 13px;
+      color: rgba(8, 23, 41, 0.6);
+      font-weight: 500;
+    }
+    .outcome-summary {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(8, 23, 41, 0.88);
+    }
+    .outcome-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .source-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(15, 42, 74, 0.2);
+      background: rgba(247, 244, 238, 0.65);
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cb8-navy);
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .source-link-btn:hover {
+      background: var(--cb8-cream);
+      border-color: rgba(15, 42, 74, 0.45);
+      text-decoration: underline;
+    }
+    .outcome-footnote {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 42, 74, 0.08);
+      font-size: 12px;
+      color: rgba(8, 23, 41, 0.55);
+      line-height: 1.5;
+    }
+    .outcome-footnote a {
+      color: var(--cb8-navy);
+      text-decoration: underline;
+    }
+
+    /* Compact Banner Option (for placement comparison) */
+    .outcome-banner {
+      margin-top: 20px;
+      padding: 14px 18px;
+    }
+
+    /* Hidden state callout (mockup-only explanation) */
+    .mockup-hidden-note {
+      margin-top: 32px;
+      border: 1px dashed rgba(15, 42, 74, 0.25);
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: rgba(8, 23, 41, 0.65);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* List View matching cb8m.com/resolutions */
+    .list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .list-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .list-filter-select {
+      border: 1px solid rgba(15, 42, 74, 0.2);
+      background: #fff;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--cb8-navy);
+      font-family: var(--font-body);
+    }
+    .list-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid rgba(15, 42, 74, 0.1);
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .list-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    .list-date {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cb8-gold-dark);
+      font-weight: 500;
+    }
+    .list-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--cb8-navy);
+      font-weight: 400;
+    }
+    .list-outcome-line {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .details-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 42, 74, 0.2);
+      padding: 8px 16px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--cb8-navy);
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .details-btn:hover { background: rgba(15, 42, 74, 0.05); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--cb8-navy);
+      color: rgba(247, 244, 238, 0.78);
+      padding: 36px 24px;
+      margin-top: 48px;
+      font-size: 13px;
+    }
+    .site-footer-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .site-nav { display: none; }
+      h1.res-title { font-size: 24px; }
+      .outcome-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Mockup Controls -->
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <div class="btn-group">
+        <a href="/resolution-outcomes/" style="color:#f7f4ee;text-decoration:none;font-weight:600;margin-right:8px;">&larr; Resolution Outcomes</a><a href="/" style="color:rgba(247,244,238,0.7);text-decoration:none;margin-right:10px;">cb8m.sebthedev.com</a><span class="preview-tag">Concept Mockup (Not live cb8m.com)</span>
+        <button class="ctrl-btn active" id="view-detail-btn" onclick="setView('detail')">Resolution Detail Page</button>
+        <button class="ctrl-btn" id="view-list-btn" onclick="setView('list')">Resolutions List Page</button>
+      </div>
+      <div class="btn-group" id="detail-controls">
+        <label style="opacity:0.75">Placement:</label>
+        <select class="ctrl-select" id="placement-select" onchange="render()">
+          <option value="bottom" selected>Below Resolution PDF (Recommended)</option>
+          <option value="top">Above Resolution Body (Top Card)</option>
+        </select>
+      </div>
+    </div>
+    <div class="preview-bar-inner" id="example-switcher" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(247,244,238,0.12);">
+      <div class="btn-group" id="example-buttons"></div>
+    </div>
+  </div>
+
+  <!-- Authentic cb8m.com Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo-wrap" href="#" onclick="setView('list'); return false;">
+        <img src="https://cb8m.com/assets/CB8M-Logo-Navy-CG2whd9w.svg" alt="Community Board 8 Manhattan"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="logo-fallback">Community Board 8<br/>Manhattan</span>
+      </a>
+      <nav class="site-nav">
+        <a href="https://cb8m.com/about" target="_blank" rel="noopener">About</a>
+        <a href="https://cb8m.com/meetings" target="_blank" rel="noopener">Meetings</a>
+        <a href="https://cb8m.com/committees" target="_blank" rel="noopener">Committees</a>
+        <a class="active" onclick="setView('list'); return false;">Resolutions</a>
+        <a href="https://cb8m.com/get-it-resolved" target="_blank" rel="noopener">Get Help</a>
+        <a href="https://go.cb8m.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong style="color:#f7f4ee; font-family:var(--font-display); font-weight:400; font-size:15px;">Community Board 8 Manhattan</strong>
+        <div style="margin-top:4px;">505 Park Avenue, Suite 620, New York, NY 10022</div>
+      </div>
+      <div>Interactive UI Mockup matching live cb8m.com design tokens</div>
+    </div>
+  </footer>
+
+  <script>
+    const EXAMPLES = [{"id": "partial", "tabLabel": "Partially aligns (LPC)", "number": "R204", "title": "133 East 95th Street: Disapprove Three-Story Rear Yard Addition", "cb8Status": "Adopted by Full Board", "committee": "Landmarks Committee", "adoptedDate": "December 17, 2025", "adoptedShort": "Dec 17, 2025", "voteSummary": "37 Yes, 2 No, 2 Abstain, 0 NVFC", "yesCount": 37, "noCount": 2, "abstainCount": 2, "body": ["WHEREAS this application modifies the application reviewed by Community Board 8 in September 2025 for the front and rear of the building; and", "WHEREAS this application is limited to the rear of the building; and", "WHEREAS the applicant stated that the staff at the LPC is reviewing the front of the building based on the September application and therefore had the front excluded from the current application; and", "WHEREAS the new elevator proposed in the September application is moved towards the front of the building to facilitate a reduction in the size of the rear addition; and", "WHEREAS the cellar floor, which contains habitable space, is extended below grade towards the rear property line; and", "WHEREAS the outdoor stair from the first floor to the rear yard will be demolished; and", "WHEREAS the basement floor of the addition will be 30 feet from the rear property line as opposed to just over 27 feet in the September application; and"], "pdfUrl": "https://old.cb8m.com/wp-content/uploads/2024/12/1225-133-East-95th-Street-Resolution.pdf", "pdfFilename": "1225 133 East 95th Street Resolution.pdf", "showOutcome": true, "outcome": {"tone": "partial", "status": "Outcome partially aligns with CB8M resolution", "date": "January 6, 2026", "summary": "CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, the Landmarks Preservation Commission approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.", "sourceUrl": "https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf", "sourceLabel": "LPC Decision PDF (LPC-26-03782)", "lastChecked": "December 1, 2026"}}, {"id": "aligned", "tabLabel": "Closely aligns (SLA)", "number": "R211", "title": "Calaveras Social LLC (dba Calaveras Social), 240 East 75th Street: Approve Liquor, Wine, Beer, and Cider License", "cb8Status": "Adopted by Full Board", "committee": "Street Life Committee", "adoptedDate": "December 17, 2025", "adoptedShort": "Dec 17, 2025", "voteSummary": "42 Yes, 1 No, 0 Abstain, 0 NVFC", "yesCount": 42, "noCount": 1, "abstainCount": 0, "body": ["WHEREAS this is a New Application and Temporary Retail Permit for a Liquor, Wine, Beer, and Cider License; and", "WHEREAS no one from the public objected; and", "WHEREAS the applicant has agreed to Community Board 8’s stipulations above; therefore", "BE IT RESOLVED that the application is APPROVED, subject to the stipulations above."], "pdfUrl": "https://old.cb8m.com/wp-content/uploads/2024/12/1225-Calaveras-Social-LLC-dba-Calaveras-Social-240-East-75th-Street-Resolution.pdf", "pdfFilename": "1225 Calaveras Social LLC 240 E 75th St Resolution.pdf", "showOutcome": true, "outcome": {"tone": "aligned", "status": "Outcome closely aligns with CB8M resolution", "date": "May 21, 2026", "summary": "NYS Liquor Authority issued active restaurant liquor license 0340-26-143794 to Calaveras Social LLC at 240 East 75th Street on May 21, 2026, consistent with CB8M's conditional approval.", "sourceUrl": "https://data.ny.gov/Economic-Development/Current-Liquor-Authority-Active-Licenses/9s3h-dpkz/explore/query/SELECT%0A%20%20%60licensepermitid%60%2C%0A%20%20%60premisescounty%60%2C%0A%20%20%60type%60%2C%0A%20%20%60class%60%2C%0A%20%20%60description%60%2C%0A%20%20%60legalname%60%2C%0A%20%20%60dba%60%2C%0A%20%20%60actualaddressofpremises%60%2C%0A%20%20%60additionaladdressinformation%60%2C%0A%20%20%60city%60%2C%0A%20%20%60statename%60%2C%0A%20%20%60zipcode%60%2C%0A%20%20%60originalissuedate%60%2C%0A%20%20%60lastissuedate%60%2C%0A%20%20%60effectivedate%60%2C%0A%20%20%60expirationdate%60%2C%0A%20%20%60parentlicenseid%60%2C%0A%20%20%60legacyserialnumber%60%2C%0A%20%20%60akaaddress%60%2C%0A%20%20%60georeference%60%0AWHERE%20caseless_one_of%28%60licensepermitid%60%2C%20%220340-26-143794%22%29/page/filter", "sourceLabel": "NY Open Data SLA License (0340-26-143794)", "lastChecked": "December 1, 2026"}}, {"id": "against", "tabLabel": "Goes against (LPC)", "number": "R206", "title": "168 East 75th Street: Disapprove Facade Alterations and Two-Story Rooftop Addition", "cb8Status": "Adopted by Full Board", "committee": "Landmarks Committee", "adoptedDate": "December 17, 2025", "adoptedShort": "Dec 17, 2025", "voteSummary": "41 Yes, 0 No, 0 Abstain, 0 NVFC", "yesCount": 41, "noCount": 0, "abstainCount": 0, "body": ["WHEREAS 168 East 75th street is the westernmost of a group of five residences built as speculative brownstones in 1880- 81 and converted to “automobile stables” in 1902; and", "WHEREAS this group formed the first group of private automobile garages in New York City; and", "WHEREAS sometime between the 1940 tax photos and the District designation in 2010 the street facades underwent a variety of alterations while maintaining the basic character of the group; and", "WHEREAS the applicant proposes to alter the street façade of 168 East 75th Street to align more closely with the alterations made to its neighbor, which includes the addition of windows flanking the central arched opening at the second floor; and", "WHEREAS the applicant further proposes to remove air conditioning sleeves from the façade and to patch the brick with matching masonry units and to replace the existing windows with metal-clad wood matching the original muntin pattern; and", "WHEREAS the applicant proposes to add a two-story rooftop addition, set back from the original gable, but visible from the public way with an overall height of 21 feet above the top of the original gable end; and", "WHEREAS the applicant proposes a rear façade with no particular architectural merit and failed to show even a photo of the existing rear facade; and"], "pdfUrl": "https://old.cb8m.com/wp-content/uploads/2024/12/1225-168-East-75th-Street-Resolution.pdf", "pdfFilename": "1225 168 East 75th Street Resolution.pdf", "showOutcome": true, "outcome": {"tone": "against", "status": "Outcome goes against CB8M resolution", "date": "June 2, 2026", "summary": "CB8M unanimously disapproved the facade window alterations and two-story rooftop addition as presented. On June 2, 2026, the Landmarks Preservation Commission voted 8-0-1 to approve the application without modifications.", "sourceUrl": "https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2607698.pdf", "sourceLabel": "LPC Decision PDF (LPC-26-07698)", "lastChecked": "December 1, 2026"}}, {"id": "pending", "tabLabel": "Pending (Dining Out)", "number": "R218", "title": "1395 Second Avenue Restaurant LLC (dba Javelina): Approve Unenclosed Sidewalk Cafe", "cb8Status": "Adopted by Full Board", "committee": "Street Life Committee", "adoptedDate": "December 17, 2025", "adoptedShort": "Dec 17, 2025", "voteSummary": "40 Yes, 3 No, 0 Abstain, 0 NVFC", "yesCount": 40, "noCount": 3, "abstainCount": 0, "body": ["WHEREAS this is a New Application to the Department of Transportation for a Sidewalk Café – 6 Tables and 11 Chairs; and", "WHEREAS no one from the public objected; and", "WHEREAS the applicant has agreed to a stipulation that they will not obstruct access to any fire safety regulation necessities; and", "WHEREAS the applicant has agreed to Community Board 8’s stipulations above; therefore", "BE IT RESOLVED that the application is APPROVED, subject to the stipulations above."], "pdfUrl": "https://old.cb8m.com/wp-content/uploads/2024/12/1225-1395-Second-Avenue-Restaurant-LLC-dba-Javelina-1395-Second-Avenue-Resolution.pdf", "pdfFilename": "1225 Javelina 1395 Second Avenue Resolution.pdf", "showOutcome": true, "outcome": {"tone": "pending", "status": "Outcome pending", "date": null, "summary": "As of December 1, 2026, no issued Dining Out NYC sidewalk cafe revocable consent appears in NYC DOT public records for 1395 Second Avenue. This application remains under active agency review.", "sourceUrl": "https://data.cityofnewyork.us/Transportation/Dining-Out-NYC-Locations/fpeh-f7ci", "sourceLabel": "NYC Open Data: Dining Out NYC Locations", "lastChecked": "December 1, 2026"}}, {"id": "no_action", "tabLabel": "No action taken (Policy)", "number": "R112", "title": "Charter Revision to Prevent ULURP Review Clocks from Starting in July or August", "cb8Status": "Adopted by Full Board", "committee": "Land Use Committee", "adoptedDate": "May 21, 2025", "adoptedShort": "May 21, 2025", "voteSummary": "24 Yes, 13 No, 2 Abstain, 0 NVFC", "yesCount": 24, "noCount": 13, "abstainCount": 2, "body": ["WHEREAS as Community Boards do not meet in July and August, if the review period starts in July or August it undermines public participation because boards are inactive and many community members are away; and", "WHEREAS initiating a review during July and August would be equivalent to sidelining the boards entirely from the process; and", "WHEREAS ULURP is designed to ensure transparency and public input. Starting the review clock when the public and boards are not active defeats its purpose, and it creates an impression that the process is being rushed or can be conducted in bad faith; and", "WHEREAS developers or city agencies could potentially exploit the summer break to minimize scrutiny by timing submissions for July or August. Furthermore, this creates an inequity, especially in communities with fewer resources to monitor or challenge projects during the off-season; and", "WHEREAS the City Planning Commission and other bodies have historically recognized holidays and summer recesses as valid reasons for pausing clocks, or extending deadlines;", "THEREFORE BE IT RESOLVED that CB8M recommends that the City Charter Revision Commission recommend that the ULURP 60 Community Board review and any other review clock should not start in July or August but pause or not start until September."], "pdfUrl": "https://old.cb8m.com/wp-content/uploads/2025/04/0525-ULURP-Community-Board-60-Day-Review-Resolution.pdf", "pdfFilename": "0525 ULURP Community Board 60 Day Review Resolution.pdf", "showOutcome": true, "outcome": {"tone": "no_action", "status": "No action taken on CB8M resolution", "date": "November 4, 2025", "summary": "CB8M recommended a City Charter revision preventing ULURP community board review clocks from beginning in July or August. The 2025 Charter Revision Commission completed its work and placed ballot proposals before voters on November 4, 2025 without adopting a July or August clock pause.", "sourceUrl": "https://www.nyc.gov/site/charter/index.page", "sourceLabel": "NYC Charter Revision Commission", "lastChecked": "December 1, 2026"}}, {"id": "hidden", "tabLabel": "Show outcome = false", "number": "R188", "title": "Resolution in Support of Increased Efforts to Remedy Dog Waste on the Street", "cb8Status": "Adopted by Full Board", "committee": "Sanitation and Environment Committee", "adoptedDate": "October 22, 2025", "adoptedShort": "Oct 22, 2025", "voteSummary": "39 Yes, 0 No, 0 Abstain, 0 NVFC", "yesCount": 39, "noCount": 0, "abstainCount": 0, "body": ["WHEREAS residents across Community District 8 have raised persistent concerns regarding uncollected dog waste on neighborhood sidewalks and tree beds; and", "WHEREAS stronger enforcement, public education, and additional waste receptacles would improve street cleanliness across the district; therefore", "BE IT RESOLVED that Community Board 8 Manhattan urges the City Council, DSNY, and DOT to expand enforcement and educational efforts addressing dog waste on city streets."], "pdfUrl": "https://cb8m.com/resolutions", "pdfFilename": "1025 Dog Waste Resolution.pdf", "showOutcome": false, "outcome": null}];
+    let currentView = 'detail';
+    let currentId = 'partial';
+    let listFilter = 'ALL';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function formatPara(p) {
+      return esc(p).replace(/^(WHEREAS|THEREFORE|BE IT RESOLVED|RESOLVED)/, '<strong>$1</strong>');
+    }
+
+    function renderOutcomeCard(ex, isTop) {
+      if (!ex.showOutcome || !ex.outcome) {
+        return `
+          <div class="mockup-hidden-note">
+            <strong>Mockup note:</strong> On this record, <code>Show outcome on website</code> is unchecked (or <code>Outcome Status</code> is blank). In production on cb8m.com, nothing renders here so untracked or symbolic resolutions remain completely clean.
+          </div>
+        `;
+      }
+      const o = ex.outcome;
+      const heading = isTop ? '' : '<h2 class="section-label">Agency Action &amp; Outcome</h2>';
+      const wrapperClass = isTop ? '' : 'section-block';
+      const cardClass = isTop ? `outcome-card outcome-banner tone-${o.tone}` : `outcome-card tone-${o.tone}`;
+      return `
+        <section class="${wrapperClass}" aria-label="Agency Action and Outcome">
+          ${heading}
+          <div class="${cardClass}">
+            <div class="outcome-header">
+              <span class="outcome-pill"><span class="dot"></span>${esc(o.status)}</span>
+              ${o.date ? `<span class="outcome-date">${esc(o.date)}</span>` : ''}
+            </div>
+            <p class="outcome-summary">${esc(o.summary)}</p>
+            <div class="outcome-actions">
+              <a class="source-link-btn" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+                <span>${esc(o.sourceLabel)}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+            <p class="outcome-footnote">
+              Last checked ${esc(o.lastChecked)} via NYC/NYS public records. Automated tracking may lag agency actions.
+              Spot an update or error? <a href="mailto:info@cb8m.com">Contact info@cb8m.com</a>.
+            </p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetail() {
+      const ex = EXAMPLES.find(e => e.id === currentId) || EXAMPLES[0];
+      const placement = document.getElementById('placement-select').value;
+      const topOutcome = placement === 'top' ? renderOutcomeCard(ex, true) : '';
+      const bottomOutcome = placement === 'bottom' ? renderOutcomeCard(ex, false) : '';
+
+      return `
+        <div class="main-detail">
+          <a class="back-link" onclick="setView('list'); return false;">&larr; Resolutions</a>
+          <h1 class="res-title">${esc(ex.number)}: ${esc(ex.title)}</h1>
+          <div class="meta-row">
+            <span class="cb8-status-badge">${esc(ex.cb8Status)}</span>
+            <span class="committee-text">${esc(ex.committee)}</span>
+          </div>
+          <p class="adopted-date">Adopted on: ${esc(ex.adoptedDate)}</p>
+
+          ${topOutcome}
+
+          <div class="res-body">
+            ${ex.body.map(p => `<p>${formatPara(p)}</p>`).join('')}
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-label">Motions</h2>
+            <details class="motion-card">
+              <summary>
+                <div class="motion-meta">
+                  <span style="color:var(--cb8-navy); font-weight:500;">Full Board Vote</span>
+                  <span class="motion-sub">${esc(ex.adoptedDate)} &middot; Vote: ${esc(ex.voteSummary)}</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="motion-votes">
+                <p>Yes (${ex.yesCount}): Full Board roll-call tally recorded in official minutes.</p>
+                ${ex.noCount ? `<p style="margin-top:4px;">No (${ex.noCount})</p>` : ''}
+                ${ex.abstainCount ? `<p style="margin-top:4px;">Abstained (${ex.abstainCount})</p>` : ''}
+              </div>
+            </details>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-label">Resolution PDF</h2>
+            <a class="pdf-btn" href="${esc(ex.pdfUrl)}" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+              <span>${esc(ex.pdfFilename)}</span>
+            </a>
+          </div>
+
+          ${bottomOutcome}
+        </div>
+      `;
+    }
+
+    function renderList() {
+      const filtered = EXAMPLES.filter(ex => {
+        if (listFilter === 'ALL') return true;
+        if (listFilter === 'NONE') return !ex.showOutcome || !ex.outcome;
+        return ex.showOutcome && ex.outcome && ex.outcome.tone === listFilter;
+      });
+
+      return `
+        <div class="main-list">
+          <div class="list-header">
+            <div>
+              <h1 class="res-title" style="margin-top:0;">Resolutions</h1>
+              <p class="committee-text" style="margin-top:6px;">Adopted Community Board 8 Manhattan resolutions and tracked agency outcomes.</p>
+            </div>
+          </div>
+
+          <div class="list-filters">
+            <select class="list-filter-select" onchange="listFilter=this.value; render();">
+              <option value="ALL" ${listFilter==='ALL'?'selected':''}>All Outcomes</option>
+              <option value="aligned" ${listFilter==='aligned'?'selected':''}>Outcome closely aligns with CB8M resolution</option>
+              <option value="partial" ${listFilter==='partial'?'selected':''}>Outcome partially aligns with CB8M resolution</option>
+              <option value="against" ${listFilter==='against'?'selected':''}>Outcome goes against CB8M resolution</option>
+              <option value="pending" ${listFilter==='pending'?'selected':''}>Outcome pending</option>
+              <option value="no_action" ${listFilter==='no_action'?'selected':''}>No action taken on CB8M resolution</option>
+            </select>
+          </div>
+
+          ${filtered.map(ex => `
+            <div class="list-card">
+              <div style="min-width:0; flex:1;">
+                <div class="list-meta">
+                  <span class="cb8-status-badge">${esc(ex.cb8Status)}</span>
+                  <span class="list-date">${esc(ex.adoptedShort)}</span>
+                  <span class="committee-text" style="font-size:12px;">${esc(ex.committee)}</span>
+                </div>
+                <p class="list-title">${esc(ex.number)}: ${esc(ex.title)}</p>
+                ${ex.showOutcome && ex.outcome ? `
+                  <div class="list-outcome-line tone-${ex.outcome.tone}">
+                    <span class="outcome-pill" style="padding:2px 8px; font-size:11.5px;"><span class="dot"></span>${esc(ex.outcome.status)}</span>
+                    ${ex.outcome.date ? `<span style="color:rgba(8,23,41,0.55);">${esc(ex.outcome.date)}</span>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+              <button class="details-btn" onclick="openDetail('${ex.id}')">Details</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.getElementById('view-detail-btn').classList.toggle('active', v === 'detail');
+      document.getElementById('view-list-btn').classList.toggle('active', v === 'list');
+      document.getElementById('detail-controls').style.display = v === 'detail' ? 'flex' : 'none';
+      document.getElementById('example-switcher').style.display = v === 'detail' ? 'flex' : 'none';
+      render();
+    }
+
+    function openDetail(id) {
+      currentId = id;
+      setView('detail');
+    }
+
+    function renderButtons() {
+      const wrap = document.getElementById('example-buttons');
+      wrap.innerHTML = EXAMPLES.map(ex => `
+        <button class="ctrl-btn ${ex.id === currentId ? 'active' : ''}" onclick="currentId='${ex.id}'; render();">
+          ${esc(ex.tabLabel)}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderButtons();
+      document.getElementById('app').innerHTML = currentView === 'detail' ? renderDetail() : renderList();
+    }
+
+    render();
+  </script>
+</body>
+</html>
