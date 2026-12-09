@@ -335,8 +335,8 @@
     <nav class="nav-grid" aria-label="Document parts">
       <a class="nav-card" href="#part-1">
         <span class="nav-card-label">Part 1 &middot; Completed</span>
-        <span class="nav-card-title">Historical Data Gathering (2003 to 2026)</span>
-        <span class="nav-card-desc">What was built and run: corpus assembly (4,927 resolutions), 115,767-row open-data lakehouse, 3-stage verification pipeline, QA audit, and URL/date hygiene validators.</span>
+        <span class="nav-card-title">Historical Outcomes Verification (2003 to 2026)</span>
+        <span class="nav-card-desc">What was built and run: verification scope built on the Historical Resolutions Backfill archive, 115,767-row open-data lakehouse, 3-stage verification pipeline, QA audit, and URL/date hygiene validators.</span>
       </a>
       <a class="nav-card" href="#part-2">
         <span class="nav-card-label">Part 2 &middot; Proposed</span>
@@ -354,10 +354,11 @@
       <div><strong>Companion pages:</strong>
         <a href="/resolution-outcomes/tracker.html">Impact Tracker</a> &middot;
         <a href="/resolution-outcomes/effectiveness-study.html">23-Year Effectiveness Study Report</a> &middot;
-        <a href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>
+        <a href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a> &middot;
+        <a href="/resolutions-backfill/">Historical Resolutions Backfill</a>
       </div>
       <div><strong>Jump inside this document:</strong>
-        <a href="#corpus-assembly">1.1 Corpus</a> &middot;
+        <a href="#corpus-assembly">1.1 Verification Scope</a> &middot;
         <a href="#lakehouse">1.2 Lakehouse</a> &middot;
         <a href="#pipeline">1.3 3-Stage Pipeline</a> &middot;
         <a href="#hygiene">1.4 Data Hygiene</a> &middot;
@@ -406,14 +407,14 @@
       <!-- ===================================================================== -->
       <div class="part-banner" id="part-1">
         <div class="part-num">Part 1 of 3 &middot; Completed Work</div>
-        <h2>How the Historical Outcomes Data Was Gathered (2003 to 2026)</h2>
-        <p>Completed prototype pipeline: turning 23 years of unstructured PDF resolution packets into an auditable, primary-source-linked dataset of 4,775 verified outcomes.</p>
+        <h2>How Historical Agency Outcomes Were Verified (2003 to 2026)</h2>
+        <p>Completed prototype pipeline: cross-checking the 23-year Historical Resolutions Backfill archive against official NYC and NYS agency records to produce 4,775 verified outcomes.</p>
       </div>
 
       <section id="corpus-assembly">
-        <h3>1.1 Corpus Assembly &amp; Verification Provenance</h3>
+        <h3>1.1 Input Archive &amp; Verification Scope</h3>
         <p>
-          Historical CB8M resolutions from 2003 through 2026 were consolidated from CB8M's legacy website archives, monthly Full Board resolution packets, WordPress media uploads, and current board records into a unified SQLite corpus of <strong>4,927</strong> indexed resolution records. Screening out <strong>136</strong> draft, tabled, or failed items yielded <strong>4,791</strong> adopted resolutions in scope. Of those, <strong>4,775 (99.7%)</strong> received a completed verification verdict across <strong>17 specialized source tracks</strong> (the remaining 16 items were excluded from scoring, consisting of 14 internal/symbolic board motions plus 2 fragmentary archive rows).
+          This outcomes pipeline builds directly on the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project, which gathered, OCR'd, deduplicated, and cataloged CB8M's 2003 to 2026 resolutions from Block Party, <code>old.cb8m.com</code>, and the Wayback Machine (combined with live native 2026 Airtable records into a <strong>4,927</strong>-record working input). Screening out <strong>136</strong> draft, tabled, or failed items yielded <strong>4,791</strong> adopted resolutions in scope for agency-outcome verification. Of those, <strong>4,775 (99.7%)</strong> received a completed verification verdict across <strong>17 specialized source tracks</strong> (the remaining 16 items were excluded from scoring, consisting of 14 internal/symbolic board motions plus 2 fragmentary archive rows). For the full ledger of historical resolutions, Airtable upload status, R-numbers, and how the raw archive was assembled and cleaned, see the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project.
         </p>
 
         <div class="stat-inline-grid">
@@ -1080,7 +1081,7 @@
 
         <h4>Proposed Static S3 Payload Scaling Fix (Before Full 23-Year Archive Goes Live)</h4>
         <p>
-          As of December 2026, live <code>/data/resolutions.json</code> already holds <strong>877 live resolutions</strong> in <strong>~1.73 MB uncompressed</strong> (up from 125 records / 458 KB before the 2024 to 2026 backfill went live). As CB8M uploads and transitions the remaining ~4,000 pre-2024 historical resolutions to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to roughly <strong>10 to 18 MB uncompressed</strong> (~2.5 to 4.5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
+          As of December 2026, live <code>/data/resolutions.json</code> already holds <strong>877 live resolutions</strong> in <strong>~1.73 MB uncompressed</strong> (up from 125 records / 458 KB before the 2024 to 2026 backfill went live). As CB8M uploads and transitions the <a href="/resolutions-backfill/">remaining 3,993 pre-2024 historical resolutions</a> to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to roughly <strong>10 to 18 MB uncompressed</strong> (~2.5 to 4.5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
         </p>
         <div class="two-col">
           <div class="panel panel-warn">
