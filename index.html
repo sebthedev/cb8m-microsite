@@ -19,7 +19,7 @@
     <div class="notice-strip-inner">
       <div>
         <span class="notice-tag">Personal Workspace</span>
-        Concepts, data prototypes, and draft proposals by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website or adopted position unless explicitly noted.
+        Personal concepts, prototypes, and data analyses by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website or adopted position unless explicitly noted.
       </div>
     </div>
   </div>
@@ -30,61 +30,89 @@
         <span class="brand-title">cb8m.sebthedev.com</span>
         <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary navigation">
         <a href="/" class="active">All Projects</a>
+        <a href="/autominutes/">AutoMinutes</a>
         <a href="/resolution-outcomes/">Resolution Outcomes</a>
-        <a href="/nlz-proposal/">Loading Zones Proposal</a>
+        <a href="/nlz-proposal/">Loading Zones</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>CB8M Ideas, Mockups &amp; Data Proposals</h1>
+      <div class="kicker">Manhattan Community District 8 &middot; Upper East Side &amp; Roosevelt Island</div>
+      <h1>CB8M Ideas, Tools &amp; Public-Data Proposals</h1>
       <p>
-        A lightweight hub for sharing interactive concepts, public-data analyses, and draft committee proposals related to Manhattan Community Board 8 (Upper East Side and Roosevelt Island). Every project links to primary NYC/NYS open records and downloadable datasets.
+        Manhattan Community Board 8 (CB8M) is the local municipal advisory board for the Upper East Side and Roosevelt Island, staffed by 50 unpaid volunteer members and a 3-person office under Chapter 70 of the NYC Charter. This personal hub shares interactive workflow prototypes, empirical public-data analyses, and draft committee proposals, all grounded in primary NYC and NYS public records.
       </p>
     </section>
 
     <section class="card-grid" aria-label="Projects">
+      <article class="card card-blue">
+        <div class="card-meta">
+          <span class="pill pill-blue">Workflow Automation</span>
+          <span>Updated Dec 2026</span>
+        </div>
+        <h2>AutoMinutes for CB8M</h2>
+        <p>
+          An automated first-draft meeting minutes and committee resolution engine spanning all 25 CB8M styleguides (Full Board plus 24 committees and task forces). Combines deterministic Airtable roll-call and attendance grounding with clickable YouTube timestamps, OCR'd application packets, and live sanitized sample outputs (PDF, Word <code>.docx</code>, and a severity-ranked Review Queue).
+        </p>
+        <div class="card-stats">
+          <div><strong>25</strong>Styleguide profiles</div>
+          <div><strong>100%</strong>Deterministic vote grounding</div>
+          <div><strong>3</strong>Live sample drafts</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/autominutes/">Explore AutoMinutes</a>
+          <a class="btn btn-secondary" href="/autominutes/#see-the-output">Sample Outputs</a>
+        </div>
+      </article>
+
       <article class="card card-gold">
         <div class="card-meta">
-          <span class="pill pill-amber">Empirical Study, UI Mockup &amp; Proposal</span>
+          <span class="pill pill-amber">Empirical Study, Tracker &amp; Blueprint</span>
           <span>Updated Dec 2026</span>
         </div>
         <h2>Resolution Outcomes &amp; Effectiveness</h2>
         <p>
-          A 23-year empirical analysis of what makes CB8M resolutions effective (and less effective) across 4,775 verified resolutions, a zero-backlog proposal to automate outcome tracking in Airtable and on <code>cb8m.com</code>, an interactive UI mockup, and a searchable primary-source explorer.
+          A 23-year audit of 4,775 verified CB8M resolutions (2003 to 2026) cross-checked against 115,765 rows of official NYC and NYS agency records, split into three self-contained resources plus an interactive website prototype:
         </p>
+        <ul class="card-sublist">
+          <li><a href="/resolution-outcomes/tracker.html">Impact Tracker</a>: searchable ledger of all 4,775 verified resolutions with primary PDF and agency links.</li>
+          <li><a href="/resolution-outcomes/effectiveness-study.html">Effectiveness Study Report</a>: empirical proposer guide detailing what works by committee and resolution type.</li>
+          <li><a href="/resolution-outcomes/system-and-operations.html">System &amp; Operations Guide</a>: autonomous outcome-collection pipeline, Airtable schema, and <code>cb8m.com</code> architecture.</li>
+          <li><a href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>: live preview of verified outcomes on public resolution pages.</li>
+        </ul>
         <div class="card-stats">
           <div><strong>4,775</strong>Verified resolutions</div>
           <div><strong>10&times;</strong>Conditional vs. blanket No</div>
           <div><strong>85.1%</strong>Keyless open-data match</div>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/resolution-outcomes/">Read Study &amp; Proposal</a>
+          <a class="btn btn-primary" href="/resolution-outcomes/">Project Hub</a>
+          <a class="btn btn-secondary" href="/resolution-outcomes/tracker.html">Impact Tracker</a>
           <a class="btn btn-secondary" href="/resolution-outcomes/mockup.html">UI Mockup</a>
-          <a class="btn btn-secondary" href="/resolution-outcomes/explorer.html">Evidence Explorer</a>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card card-green">
         <div class="card-meta">
-          <span class="pill pill-blue">Draft Committee Proposal</span>
+          <span class="pill pill-green">Draft Committee Proposal</span>
           <span>Data Snapshot Dec 3, 2026</span>
         </div>
         <h2>Neighborhood Loading Zones (NLZ) Proposal</h2>
         <p>
-          A block-by-block Neighborhood Loading Zone expansion proposal for the CB8M Transportation Committee and NYC DOT covering all 226 crosstown Upper East Side blocks and Roosevelt Island corridors, with a transparent 100-point demand score, interactive map, and draft resolution.
+          A block-by-block Neighborhood Loading Zone expansion proposal for the CB8M Transportation Committee and NYC DOT covering all 226 crosstown Upper East Side blocks and Roosevelt Island corridors, with a transparent 100-point composite demand score, interactive Leaflet map, draft resolution, and open CSV and GeoJSON datasets.
         </p>
         <div class="card-stats">
-          <div><strong>134</strong>Eligible candidate blocks</div>
+          <div><strong>226</strong>CD8 blocks mapped</div>
+          <div><strong>134</strong>Eligible candidates</div>
           <div><strong>53</strong>Wave 1 priority blocks</div>
-          <div><strong>23</strong>Existing NLZs to upgrade</div>
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href="/nlz-proposal/map.html">Interactive Map</a>
-          <a class="btn btn-secondary" href="/nlz-proposal/">Read Proposal &amp; Tables</a>
+          <a class="btn btn-secondary" href="/nlz-proposal/">Proposal &amp; Open Data</a>
         </div>
       </article>
     </section>

@@ -1,17 +1,30 @@
 # cb8m.sebthedev.com
 
-Personal GitHub Pages microsite for sharing civic concepts, UI mockups, data analyses, and draft proposals related to Manhattan Community Board 8 (CB8M).
+Personal GitHub Pages microsite for sharing civic concepts, workflow prototypes, public-data analyses, and draft committee proposals related to Manhattan Community Board 8 (CB8M).
 
-> **Attribution:** Maintained by Sebastian Hallum Clarke (CB8M Board Member & Co-Secretary) in a personal capacity for discussion. Materials hosted here are concepts and drafts and do not represent official adopted positions of Manhattan Community Board 8 unless explicitly noted.
+> **Attribution:** Maintained by Sebastian Hallum Clarke (CB8M Board Member & Co-Secretary) in a personal capacity for discussion. Materials hosted here are personal concepts and drafts and do not represent official adopted positions of Manhattan Community Board 8 unless explicitly noted.
 
 ## Structure
 
-- `/` (`index.html`): Project directory hub
-- `/resolution-outcomes/`: Resolution Outcome Tracker UI mockup and full-corpus evidence explorer
-- `/nlz-proposal/`: District-wide Neighborhood Loading Zone (NLZ) proposal, interactive map, and downloadable datasets
+- `/` (`index.html`): Unified project directory hub showcasing all 3 projects
+- `/assets/site.css`: Shared design tokens, layout, card grids, tables, and responsive rules
+- `/autominutes/`: AutoMinutes for CB8M first-draft meeting minutes and committee resolution engine
+  - `/autominutes/index.html`: Architecture overview, interactive excerpt viewer, 25 committee styleguide profiles, and Reviewer Queue preview
+  - `/autominutes/samples/`: Sanitized sample PDF, Word (`.docx`), and page-1 preview outputs (Full Board, Transportation Committee, Street Life Committee)
+- `/resolution-outcomes/`: 23-year CB8M Resolution Outcomes & Effectiveness project (2003 to 2026)
+  - `/resolution-outcomes/index.html`: Resolution Outcomes project hub linking all 3 pillars and the UI mockup
+  - `/resolution-outcomes/tracker.html`: Searchable Resolution Impact Tracker across 4,775 verified resolutions with primary-source PDF and agency links
+  - `/resolution-outcomes/effectiveness-study.html`: Empirical Effectiveness Study Report and committee-by-committee proposer playbook
+  - `/resolution-outcomes/system-and-operations.html`: System & Operations Guide covering historical data provenance, autonomous verification pipeline, Airtable schema, and `cb8m.com` integration
+  - `/resolution-outcomes/mockup.html`: Interactive `cb8m.com` UI mockup across all 5 public outcome status labels
+  - `/resolution-outcomes/explorer.html`: Redirect shim preserving legacy links to `/resolution-outcomes/tracker.html`
+- `/nlz-proposal/`: District-wide Neighborhood Loading Zone (NLZ) expansion proposal
+  - `/nlz-proposal/index.html`: Block-by-block methodology, ranked priority tables, and draft committee resolution
+  - `/nlz-proposal/map.html`: Full-screen interactive Leaflet map across all 226 CD8 blocks
+  - `/nlz-proposal/data/`: Open CSV, GeoJSON, and summary JSON datasets
 
 ## Adding a new project
 
-1. Create a new subfolder (for example, `/my-concept/`) with an `index.html` (include `<meta name="robots" content="noindex, nofollow" />`).
-2. Add a project card to `/index.html`.
+1. Create a new subfolder (for example, `/my-concept/`) with an `index.html` containing `<meta name="robots" content="noindex, nofollow" />`, favicon links, and the unified top notice strip and navigation bar.
+2. Add a project card to `/index.html` and link it in the top navigation if appropriate.
 3. Commit and push to `main` to deploy automatically via GitHub Pages.

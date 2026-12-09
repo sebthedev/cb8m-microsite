@@ -182,7 +182,7 @@ a {
 /* Cards & Grids */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 22px;
 }
 
@@ -203,6 +203,40 @@ a {
 
 .card-gold {
   border-top-color: var(--gold);
+}
+
+.card-blue {
+  border-top-color: var(--blue);
+}
+
+.card-green {
+  border-top-color: var(--green);
+}
+
+.card-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.card-sublist li {
+  line-height: 1.45;
+}
+
+.card-sublist a {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.card-sublist a:hover {
+  text-decoration: underline;
 }
 
 .card-meta {
@@ -314,6 +348,79 @@ a {
 
 .btn-secondary:hover {
   background: var(--cream);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.8px;
+}
+
+.btn:focus-visible,
+.site-nav a:focus-visible,
+.toc a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Hub Preface & Featured Strip */
+.preface-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preface-box p {
+  font-size: 14.8px;
+  color: var(--text);
+  margin: 0;
+}
+
+.preface-box strong {
+  color: var(--navy);
+}
+
+.featured-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 22px 24px;
+  margin: 26px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.featured-strip-body {
+  flex: 1 1 480px;
+}
+
+.featured-strip-body h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.featured-strip-body p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.featured-strip-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* Metrics strip */
@@ -595,6 +702,10 @@ code {
     font-size: 27px;
   }
   .card {
+    padding: 18px;
+  }
+  .preface-box,
+  .featured-strip {
     padding: 18px;
   }
 }

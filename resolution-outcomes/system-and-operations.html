@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CB8M Resolution Outcomes: System &amp; Operations Document | cb8m.sebthedev.com</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    .part-banner {
+      margin-top: 48px;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      background: var(--navy);
+      color: var(--cream);
+      border-left: 5px solid var(--gold);
+      border-radius: 3px;
+    }
+    .part-banner .part-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .part-banner h2 {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 6px;
+      padding: 0;
+      border: none;
+    }
+    .part-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(247, 244, 238, 0.88);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+    .nav-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 16px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 42, 74, 0.08);
+      border-top-color: var(--gold);
+    }
+    .nav-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .nav-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .nav-card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 18px 20px;
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .step-card h4 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .cadence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin: 18px 0 24px;
+    }
+    .cadence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cadence-card.cadence-gold {
+      border-top-color: var(--gold);
+    }
+    .cadence-card.cadence-green {
+      border-top-color: var(--green);
+    }
+    .cadence-card h4 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.25;
+      margin: 0;
+    }
+    .cadence-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cadence-card ul {
+      margin: 4px 0 0 18px;
+      font-size: 13.8px;
+    }
+    .cadence-card li {
+      margin-bottom: 6px;
+    }
+
+    pre.code-block {
+      background: #0d1f35;
+      color: #f1f5f9;
+      padding: 18px 20px;
+      border-radius: 4px;
+      border-left: 3px solid var(--gold);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.55;
+      margin: 14px 0 22px;
+    }
+    pre.code-block code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .ui-preview-box {
+      background: var(--surface);
+      border: 1px solid rgba(15, 42, 74, 0.22);
+      border-radius: 4px;
+      padding: 22px 24px;
+      margin: 18px 0 22px;
+      box-shadow: 0 2px 10px rgba(15, 42, 74, 0.05);
+    }
+    .ui-preview-kicker {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(15, 42, 74, 0.72);
+      margin-bottom: 12px;
+    }
+    .ui-preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+    }
+    .ui-preview-date {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .ui-preview-body {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .ui-preview-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 42, 74, 0.1);
+    }
+
+    .sub-toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      margin: 16px 0 26px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .sub-toc strong {
+      color: var(--navy);
+    }
+    .sub-toc a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .sub-toc a:hover {
+      text-decoration: underline;
+    }
+
+    .stat-inline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    .stat-inline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+    }
+    .stat-inline strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--navy);
+    }
+    .stat-inline span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-strip">
+    <div class="notice-strip-inner">
+      <div>
+        <span class="notice-tag">Personal Workspace</span>
+        Personal concepts, prototypes, and data analyses by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website or adopted position unless explicitly noted.
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-title">cb8m.sebthedev.com</span>
+        <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">All Projects</a>
+        <a href="/autominutes/">AutoMinutes</a>
+        <a href="/resolution-outcomes/" class="active">Resolution Outcomes</a>
+        <a href="/nlz-proposal/">Loading Zones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="/">Home</a> / <a href="/resolution-outcomes/">Resolution Outcomes</a> / System &amp; Operations Document
+    </div>
+
+    <section class="hero">
+      <div class="kicker">Architecture, Data Provenance &amp; Operations Blueprint</div>
+      <h1>CB8M Resolution Outcomes: System &amp; Operations Document</h1>
+      <p>
+        A complete technical and operational blueprint explaining how 23 years of Manhattan Community Board 8 resolution outcomes were verified from NYC and NYS public records (2003 to 2026), how the tracker runs autonomously with near-zero recurring cost or office effort, and how verified outcomes integrate cleanly with CB8M's Airtable database and <code>cb8m.com</code>.
+      </p>
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>
+        <a class="btn btn-secondary" href="/resolution-outcomes/tracker.html">Impact Tracker (4,775 Verdicts)</a>
+        <a class="btn btn-secondary" href="/resolution-outcomes/effectiveness-study.html">23-Year Study Report</a>
+      </div>
+    </section>
+
+    <div class="callout">
+      <strong>Scope &amp; status:</strong> This document is a personal architecture and operations proposal prepared for board discussion. The historical verification pipeline and public-records lakehouse have been built and tested end to end across 4,775 adopted resolutions; no production Airtable schema changes, automated Airtable writes, or live <code>cb8m.com</code> edits have been deployed yet.
+    </div>
+
+    <!-- Preface -->
+    <div class="prose">
+      <section id="preface">
+        <h2>Preface: Background for Any Reader</h2>
+        <p>
+          <strong>What Manhattan Community Board 8 (CB8M) is:</strong> New York City is divided into 59 community districts under Chapter 70 of the City Charter. Manhattan Community Board 8 serves Manhattan Community District 8, covering the Upper East Side and Roosevelt Island. CB8M consists of 50 unpaid volunteer board members supported by a three-person civil-service staff office. Every month, committees and the Full Board review local matters ranging from liquor licenses, outdoor dining cafes, and historic-district renovations to zoning changes (ULURP), Board of Standards and Appeals (BSA) variances, street safety projects, park capital designs, and local policy requests.
+        </p>
+        <p>
+          <strong>The operational problem this system solves:</strong> Legally, community board resolutions are advisory, though state and city laws require agencies to receive CB8M's input before acting on many permits and land-use filings. Once CB8M votes and posts a resolution PDF on <code>cb8m.com</code>, the public trail currently stops. Residents who testified rarely learn whether the Landmarks Preservation Commission (LPC) scaled back an addition, whether NYC DOT changed a curb regulation, or whether the State Liquor Authority (SLA) issued or denied a license. Meanwhile, a three-person staff office cannot manually monitor 200+ new resolutions every year across a dozen city and state agencies.
+        </p>
+        <p>
+          <strong>How this document is organized:</strong> This blueprint is divided into three self-contained parts. <strong>Part 1</strong> documents the empirical data pipeline used to verify 23 years of historical resolutions (2003 to 2026) from official government records. <strong>Part 2</strong> details the lightweight recurring automation that keeps outcomes up to date after every Full Board meeting at near-zero cost. <strong>Part 3</strong> specifies the 8-field Airtable schema, public status labels, staff oversight controls, <code>cb8m.com</code> UI and JSON contract, static payload scaling plan, and four-phase rollout roadmap.
+        </p>
+      </section>
+    </div>
+
+    <!-- Quick Navigation across the 3 Parts + Companion Pages -->
+    <nav class="nav-grid" aria-label="Document parts">
+      <a class="nav-card" href="#part-1">
+        <span class="nav-card-label">Part 1</span>
+        <span class="nav-card-title">Historical Data Gathering (2003 to 2026)</span>
+        <span class="nav-card-desc">Corpus assembly (4,927 resolutions), 115,765-row open-data lakehouse, 3-stage verification pipeline, QA audit, and URL/date hygiene invariants.</span>
+      </a>
+      <a class="nav-card" href="#part-2">
+        <span class="nav-card-label">Part 2</span>
+        <span class="nav-card-title">Autonomous Ongoing Operations</span>
+        <span class="nav-card-desc">End-to-end architecture diagram, state-machine freezing, three-cadence weekly/monthly schedule, high-salience digest, and portable hosting options.</span>
+      </a>
+      <a class="nav-card" href="#part-3">
+        <span class="nav-card-label">Part 3</span>
+        <span class="nav-card-title">cb8m.com Display &amp; Airtable Integration</span>
+        <span class="nav-card-desc">8-field hybrid Airtable schema, 5 resolution-anchored public labels, editorial lock controls, JSON contract, static S3 scaling, and 4-phase roadmap.</span>
+      </a>
+    </nav>
+
+    <div class="sub-toc" aria-label="Companion pages and section shortcuts">
+      <div><strong>Companion pages:</strong>
+        <a href="/resolution-outcomes/tracker.html">Impact Tracker</a> &middot;
+        <a href="/resolution-outcomes/effectiveness-study.html">23-Year Effectiveness Study Report</a> &middot;
+        <a href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>
+      </div>
+      <div><strong>Jump inside this document:</strong>
+        <a href="#corpus-assembly">1.1 Corpus</a> &middot;
+        <a href="#lakehouse">1.2 Lakehouse</a> &middot;
+        <a href="#pipeline">1.3 3-Stage Pipeline</a> &middot;
+        <a href="#hygiene">1.4 Data Hygiene</a> &middot;
+        <a href="#architecture">2.1 Architecture SVG</a> &middot;
+        <a href="#cost-mechanics">2.2 Near-Zero Cost</a> &middot;
+        <a href="#cadences">2.3 Three Cadences</a> &middot;
+        <a href="#hosting">2.4 Hosting</a> &middot;
+        <a href="#airtable-schema">3.1 Airtable Schema</a> &middot;
+        <a href="#status-labels">3.2 Status Labels</a> &middot;
+        <a href="#governance">3.3 Governance</a> &middot;
+        <a href="#web-scaling">3.4 Website &amp; S3 Scaling</a> &middot;
+        <a href="#roadmap">3.5 Rollout Roadmap</a>
+      </div>
+    </div>
+
+    <section class="metrics-grid" aria-label="System headline metrics">
+      <div class="metric-box">
+        <div class="metric-val">4,775</div>
+        <div class="metric-lbl">Adopted resolutions verified (99.7% of 4,791 in scope)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">3,265</div>
+        <div class="metric-lbl">Decided agency outcomes (98.6% linked to HTTP primary URLs)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">115,767</div>
+        <div class="metric-lbl">Cached NYC &amp; NYS Open Data rows across 18 local tables</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">85.1%</div>
+        <div class="metric-lbl">2024 to 2026 resolutions verifiable via keyless feeds ($0 match)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">~120</div>
+        <div class="metric-lbl">Active open items polled at any given moment</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">8 Fields</div>
+        <div class="metric-lbl">Plain-English fields added to Airtable Resolutions</div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <!-- ===================================================================== -->
+      <!-- PART 1                                                                -->
+      <!-- ===================================================================== -->
+      <div class="part-banner" id="part-1">
+        <div class="part-num">Part 1 of 3</div>
+        <h2>How the Historical Outcomes Data Was Gathered (2003 to 2026)</h2>
+        <p>Turning 23 years of unstructured PDF resolution packets into an auditable, primary-source-linked dataset of 4,775 verified outcomes.</p>
+      </div>
+
+      <section id="corpus-assembly">
+        <h3>1.1 Corpus Assembly &amp; Verification Provenance</h3>
+        <p>
+          Historical CB8M resolutions from 2003 through 2026 were consolidated from CB8M's legacy website archives, monthly Full Board resolution packets, WordPress media uploads, and current board records into a unified SQLite corpus of <strong>4,927</strong> indexed resolution records. Screening out <strong>136</strong> draft, tabled, or failed items yielded <strong>4,791</strong> adopted resolutions in scope. Of those, <strong>4,775 (99.7%)</strong> received a completed verification verdict across <strong>17 specialized source tracks</strong> (the remaining 16 items were excluded from scoring, consisting of 14 internal/symbolic board motions plus 2 fragmentary archive rows).
+        </p>
+
+        <div class="stat-inline-grid">
+          <div class="stat-inline">
+            <strong>3,220 / 3,265 (98.6%)</strong>
+            <span>Decided outcomes backed by clickable HTTP primary-source URLs</span>
+          </div>
+          <div class="stat-inline">
+            <strong>3,182 / 3,265 (97.5%)</strong>
+            <span>Decided outcomes backed by verbatim primary-source excerpts</span>
+          </div>
+          <div class="stat-inline">
+            <strong>2,170 High / 1,064 Med</strong>
+            <span>Confidence split on decided cases (66.5% high, 32.6% medium, 0.9% [31] low)</span>
+          </div>
+          <div class="stat-inline">
+            <strong>3,528 BBLs / 3,070 Threads</strong>
+            <span>NYC GeoSearch geocoded lots and multi-resolution project threads</span>
+          </div>
+        </div>
+
+        <p>
+          Across all <strong>4,775</strong> verified resolutions, <strong>3,265</strong> reached a decided agency outcome (2,463 full matches, 353 partial or modified approvals, 270 overridden or contrary actions, 103 stalled with no implementing action, 48 withdrawn after CB8M opposition, and 28 negotiated concessions). Another <strong>99</strong> remain <code>PENDING_RECENT</code> (mostly 2024 to 2026 applications still in agency review), <strong>8</strong> were withdrawn after CB8M approval, and <strong>1,403</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Verification Source Track (17 Total)</th>
+                <th>Verification Method</th>
+                <th class="num">Resolutions Verified</th>
+                <th>Primary Domain Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>sla_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">1,408</td><td class="wrap">NYS SLA Active, Inactive &amp; Pending liquor license approvals</td></tr>
+              <tr><td><code>cafe_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">996</td><td class="wrap">Dining Out NYC, legacy DCA SWC.CSV &amp; historical sidewalk cafes</td></tr>
+              <tr><td><code>phase1_lpc_2015_2026</code></td><td>Exact docket + Decision PDF clause check</td><td class="num">419</td><td class="wrap">Landmarks Preservation Commission decisions with direct PDFs (2015 to 2026)</td></tr>
+              <tr><td><code>legislation_all</code></td><td>Legistar / NYS Open Legislation / public record</td><td class="num">285</td><td class="wrap">City Council bills, NYS legislation, and citywide policy resolutions</td></tr>
+              <tr><td><code>transport_rem</code></td><td>DOT Open Data + archival &amp; street-project check</td><td class="num">252</td><td class="wrap">DOT curb rules, bus/bike lanes, crossings, and street redesigns (historical)</td></tr>
+              <tr><td><code>lpc_pre2015_app_batch</code></td><td>Deterministic permit-table match</td><td class="num">238</td><td class="wrap">Pre-2015 LPC uncontested permit approvals via NYC Open Data</td></tr>
+              <tr><td><code>sapo_approvals_det</code></td><td>Deterministic event/date/street match</td><td class="num">214</td><td class="wrap">Street Activity Permit Office block parties and street fairs</td></tr>
+              <tr><td><code>parks_all</code></td><td>Parks Capital Tracker + public design records</td><td class="num">205</td><td class="wrap">Esplanade, Central Park, Carl Schurz Park, and playground capital requests</td></tr>
+              <tr><td><code>lpc_pre2015_deep</code></td><td>Targeted archival &amp; permit verification</td><td class="num">147</td><td class="wrap">Pre-2015 contested LPC disapprovals and conditional land-use votes</td></tr>
+              <tr><td><code>revocable_deep</code></td><td>CROL notices + DCWP / ACRIS verification</td><td class="num">134</td><td class="wrap">Newsstands, stoops, planters, and DOT revocable consents</td></tr>
+              <tr><td><code>phase1_ulurp</code></td><td>DCP ZAP project ID + live ZAP API milestones</td><td class="num">116</td><td class="wrap">ULURP rezonings, special permits, and citywide zoning text amendments</td></tr>
+              <tr><td><code>phase1_bsa</code></td><td>BSA calendar ID + Decision PDF clause check</td><td class="num">95</td><td class="wrap">Board of Standards and Appeals variances and special permits</td></tr>
+              <tr><td><code>phase1_transport</code></td><td>DOT Sign Orders + corridor Open Data check</td><td class="num">94</td><td class="wrap">Recent &amp; high-leverage Transportation Committee requests</td></tr>
+              <tr><td><code>cafe_deep</code></td><td>Targeted Dining Out / DCA &amp; concession audit</td><td class="num">59</td><td class="wrap">Contested sidewalk/roadway cafe disapprovals and table-cap disputes</td></tr>
+              <tr><td><code>phase1_sla_disapprovals</code></td><td>SLA cross-check + stipulation / withdrawal check</td><td class="num">45</td><td class="wrap">Contested SLA disapprovals (tracking withdrawals and negotiated returns)</td></tr>
+              <tr><td><code>ocm_all</code></td><td>NYS OCM registry + operational status match</td><td class="num">43</td><td class="wrap">Adult-use retail cannabis dispensary notifications (2023 to 2026)</td></tr>
+              <tr><td><code>sapo_deep</code></td><td>Targeted SAPO permit &amp; event-history audit</td><td class="num">25</td><td class="wrap">Contested street fair and block party disapprovals</td></tr>
+              <tr style="background:#eef1f5;font-weight:700;">
+                <td>Total across all 17 source tracks</td>
+                <td>99.7% of 4,791 adopted resolutions</td>
+                <td class="num">4,775</td>
+                <td>3,265 decided &middot; 99 pending &middot; 8 withdrawn post-approval &middot; 1,403 unverifiable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="lakehouse">
+        <h3>1.2 The 115,765-Row NYC &amp; NYS Public-Records Lakehouse</h3>
+        <p>
+          Rather than scraping websites ad hoc or relying on memory, the ingestion script (<code>build_lakehouse.py</code>) materializes an indexed local SQLite lakehouse of official NYC and NYS Open Data datasets and static agency decision registries, storing snapshot timestamps and exact filter metadata for every table. Across <strong>18 populated local tables</strong> (<strong>115,767 exact cached rows</strong>, cited in summary materials as the 115,765-row lakehouse) plus five on-demand agency API endpoints queried directly by address, docket, or project ID, every structured municipal domain is covered without API keys or paywalls.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Agency / Domain</th>
+                <th>Official Dataset / Feed</th>
+                <th>Dataset ID / Source</th>
+                <th>Geographic / Domain Filter</th>
+                <th class="num">Cached Rows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>NYC LPC</strong></td><td>LPC Permit Application Information (1974 to 2026)</td><td><code>dpm2-m9mq</code></td><td>Manhattan CB8 (MN-08 / CD 108)</td><td class="num">42,138</td></tr>
+              <tr><td><strong>NYC LPC</strong></td><td>LPC Decisions Index with Direct PDF URLs (2015 to 2026)</td><td><code>lpc/js/decisions.js</code></td><td>Citywide static index (filtered locally)</td><td class="num">3,878</td></tr>
+              <tr><td><strong>NYS SLA</strong></td><td>Liquor Authority Active Licenses</td><td><code>9s3h-dpkz</code></td><td>New York County (Manhattan)</td><td class="num">9,942</td></tr>
+              <tr><td><strong>NYS SLA</strong></td><td>Liquor Authority Inactive Licenses (1981 to 2026)</td><td><code>6dg3-2z7i</code></td><td>New York County (Manhattan)</td><td class="num">10,476</td></tr>
+              <tr><td><strong>NYS SLA</strong></td><td>Liquor Authority Pending Licenses</td><td><code>f8i8-k2gm</code></td><td>New York County (Manhattan)</td><td class="num">638</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>Dining Out NYC Locations (2024 to 2026)</td><td><code>fpeh-f7ci</code></td><td>Manhattan (filtered to CD 108)</td><td class="num">1,626</td></tr>
+              <tr><td><strong>NYC DCA (Legacy)</strong></td><td>Legacy Sidewalk Cafe Snapshot (frozen ~May 2020)</td><td><code>dca/SWC.CSV</code></td><td>Manhattan Community Districts</td><td class="num">785</td></tr>
+              <tr><td><strong>NYC DCA (Legacy)</strong></td><td>Historical Sidewalk Cafe Licenses &amp; Applications</td><td><code>qcdj-rwhu</code></td><td>Community District 108</td><td class="num">45</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>NYC Bike Routes</td><td><code>mzxg-pwib</code></td><td>Manhattan (<code>boro='1'</code>)</td><td class="num">7,942</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>Bus Lanes (Local Streets)</td><td><code>ycrg-ses3</code></td><td>Manhattan (<code>boro='MAN'</code>)</td><td class="num">1,304</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>Parking Regulation Locations &amp; Signs</td><td><code>nfid-uabd</code></td><td>On-demand street &amp; block queries</td><td class="num">On-demand</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>Street Sign Work Orders</td><td><code>qt6m-xctn</code></td><td>On-demand order &amp; street queries</td><td class="num">On-demand</td></tr>
+              <tr><td><strong>NYC DOT</strong></td><td>Open Streets Locations</td><td><code>uiay-nctu</code></td><td>On-demand corridor queries</td><td class="num">On-demand</td></tr>
+              <tr><td><strong>NYC DCP</strong></td><td>ZAP / ULURP Project Data</td><td><code>hgx4-8ukb</code></td><td>Manhattan, Citywide, or MN08</td><td class="num">12,625</td></tr>
+              <tr><td><strong>NYC DCP</strong></td><td>Live ZAP Project Milestones API</td><td><code>zap.planning.nyc.gov</code></td><td>On-demand per active ULURP project ID</td><td class="num">On-demand</td></tr>
+              <tr><td><strong>NYC BSA</strong></td><td>BSA Applications Status (1986 to 2025) &amp; Decision PDFs</td><td><code>yvxd-uipr</code></td><td>Manhattan CB8</td><td class="num">247</td></tr>
+              <tr><td><strong>NYS OCM</strong></td><td>Current Cannabis Retail Licenses</td><td><code>jskf-tt3q</code></td><td>New York County (Manhattan)</td><td class="num">180</td></tr>
+              <tr><td><strong>NYC SAPO</strong></td><td>NYC Permitted Event Information (Historical)</td><td><code>bkfu-528j</code></td><td>Manhattan CB8 street/block/fair events</td><td class="num">22,658</td></tr>
+              <tr><td><strong>NYC SAPO</strong></td><td>NYC Permitted Event Information (Current)</td><td><code>tvpp-9vvx</code></td><td>Manhattan CB8</td><td class="num">105</td></tr>
+              <tr><td><strong>NYC Parks</strong></td><td>Parks Capital Project Tracker</td><td><code>4hcv-tc5r</code></td><td>Manhattan</td><td class="num">700</td></tr>
+              <tr><td><strong>NYC DCAS</strong></td><td>City Record Online (CROL) DOT Notices</td><td><code>dg92-zbpx</code></td><td>DOT revocable consents, cafes, newsstands</td><td class="num">147</td></tr>
+              <tr><td><strong>NYC DCWP</strong></td><td>Issued Licenses (Newsstands &amp; Regulated Businesses)</td><td><code>w7w3-xahh</code></td><td>Manhattan newsstand &amp; street licenses</td><td class="num">331</td></tr>
+              <tr><td><strong>NYC OTI</strong></td><td>LinkNYC Kiosk Locations</td><td><code>xp25-gxux</code></td><td>On-demand siting &amp; street-address queries</td><td class="num">On-demand</td></tr>
+              <tr style="background:#eef1f5;font-weight:700;">
+                <td colspan="4">Total cached rows in local SQLite lakehouse (18 populated snapshot tables + 5 on-demand API feeds)</td>
+                <td class="num">115,767</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pipeline">
+        <h3>1.3 Three-Stage Verification Pipeline &amp; Independent QA Audit</h3>
+        <p>
+          To maximize primary-source accuracy while keeping AI usage strictly bounded, historical verification runs as a three-stage funnel where deterministic record matching handles bulk structured volume and targeted review handles only contested or non-structured cases.
+        </p>
+
+        <div class="pipeline-steps">
+          <div class="step-card">
+            <span class="step-badge">Stage 1</span>
+            <h4>Extraction, BBL Geocoding &amp; Case Clustering</h4>
+            <p>
+              Each resolution's verbatim text is parsed for domain, board stance (<code>approve</code>, <code>approve_with_conditions</code>, <code>disapprove</code>, <code>proactive_request</code>, policy stances), target agency, explicit conditions, and external IDs (LPC docket, ULURP number, BSA calendar number, bill number). Street addresses are geocoded via NYC GeoSearch to exact 10-digit Borough-Block-Lot (BBL) identifiers (<strong>3,528</strong> resolutions geocoded), and related multi-year votes on the same site or street corridor are grouped into <strong>3,070</strong> distinct case threads.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">Stage 2</span>
+            <h4>Deterministic Exact-Key Matching ($0 LLM Risk)</h4>
+            <p>
+              Open records in structured domains (SLA, Cafes, SAPO, LPC, BSA, ULURP, OCM) are matched deterministically against the SQLite lakehouse in priority order: (1) exact docket, ULURP, or BSA calendar ID; (2) exact BBL plus post-adoption date window; (3) normalized street address plus entity-name similarity threshold. Deterministic tracks cover the majority of the 23-year corpus with zero LLM hallucination risk and exact record-level citations.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">Stage 3</span>
+            <h4>Targeted Deep Verification &amp; 125-Case QA Audit</h4>
+            <p>
+              When CB8M disapproved or imposed conditions on an LPC or BSA filing, the pipeline downloads the official Decision PDF, extracts text with <code>pypdf</code>, and compares the agency's actual modification clauses against CB8M's objections. Proactive DOT, Parks, revocable consent, and legislative requests are checked against sign orders, capital trackers, Legistar/NYS bills, and public notices. An independent auditor then re-checked <strong>125 stratified decided verdicts</strong> blind to the original rationale.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Independent 125-case QA audit results:</strong> Blind re-evaluation across all 11 domains (oversampling contested pushback votes) confirmed <strong>98.4%</strong> stance extraction accuracy (123 / 125), <strong>90.4%</strong> same-project/entity match accuracy (113 / 125), <strong>81.6%</strong> exact outcome-code agreement (102 / 125), and <strong>83.2%</strong> directional agreement (104 / 125). Of the 21 disagreements, <strong>16 (76.2%)</strong> were conservative flags suggesting an older match be marked <code>UNVERIFIABLE</code> rather than decided; only <strong>5 of 125 (4.0%)</strong> flipped win vs. loss direction (3 win-to-loss, 2 loss-to-win, net bias -0.8%).
+        </div>
+      </section>
+
+      <section id="hygiene">
+        <h3>1.4 Production Data Hygiene Invariants (<code>normalize_for_production.py</code>)</h3>
+        <p>
+          Raw open-data queries work for internal analysis but fail on a public government website if links open unformatted JSON blobs or display pre-adoption license dates. Before any verdict is exported to Airtable or <code>cb8m.com</code>, deterministic validators in <code>normalize_for_production.py</code> enforce four strict invariants across all 4,775 verdicts:
+        </p>
+
+        <div class="two-col">
+          <div class="panel panel-good">
+            <h3>1. Human-Readable Portal &amp; Auto-Filtered Socrata URLs</h3>
+            <ul>
+              <li><strong>Zero raw <code>.json</code> endpoints on public pages:</strong> Machine queries (Socrata <code>/resource/&lt;4x4&gt;.json</code>, MTA GTFS JSON, Citi Bike GBFS JSON, and internal ZAP API URLs) are archived strictly in off-Airtable SQLite (<code>external_api_url</code>) and never written to Airtable's public URL field.</li>
+              <li><strong>Direct agency record deep-links:</strong> Known portals rewrite automatically to canonical human pages: CROL (<code>dg92-zbpx</code>) &rarr; <code>a856-cityrecord.nyc.gov/RequestDetail/&lt;ID&gt;</code>; ACRIS (<code>bnx9-e6tj</code>) &rarr; <code>DocumentImageView</code>; DOB BIS (<code>ic3t-wcy2</code>) &rarr; <code>JobsQueryByNumberServlet</code>; Parks Capital Tracker (<code>4hcv-tc5r</code>) &rarr; <code>nycgovparks.org/.../project/&lt;ID&gt;</code>; and ZAP API &rarr; <code>zap.planning.nyc.gov/projects/&lt;ID&gt;</code>.</li>
+              <li><strong>Auto-filtered Socrata Explore views with explicit columns:</strong> All remaining NYC/NYS Open Data queries rewrite to <code>https://&lt;host&gt;/&lt;canonical-slug&gt;/explore/query/&lt;SOQL&gt;/page/filter</code>. Because Socrata's Explore Grid UI renders a blank table on <code>SELECT *</code>, the normalizer injects cached explicit column projections and live-verified data types (numeric <code>`col` = N</code> for integer fields such as <code>fpeh-f7ci.bbl</code>, <code>bkfu-528j.event_id</code>, <code>uiay-nctu.object_id</code>, and <code>4hcv-tc5r.trackerid</code>; case-insensitive <code>caseless_one_of(`col`, "VAL")</code> for text fields such as <code>9s3h-dpkz.licensepermitid</code> and <code>nfid-uabd.on_street</code>).</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>2. Strict ISO Dates &amp; the 35-Day Pre-Adoption Guard</h3>
+            <ul>
+              <li><strong>Strict <code>YYYY-MM-DD</code> normalization:</strong> Mixed agency date formats (<code>MM/DD/YYYY</code>, full ISO timestamps) normalize to strict <code>YYYY-MM-DD</code>. Partial or unparseable values (<code>unknown</code>, <code>N/A</code>, <code>YYYY-MM</code>) clear cleanly to <code>null</code> so Airtable <code>Date</code> writes never reject a batch.</li>
+              <li><strong>Status-quo &amp; non-terminal clearing:</strong> Any date earlier than CB8M's adoption date is blanked when the record reflects an unchanged prior DOT Sign Order (status quo preserved) or a non-terminal state (<code>Outcome pending</code>, <code>No action taken on CB8M resolution</code>, or <code>UNVERIFIABLE</code>).</li>
+              <li><strong>35-day pre-adoption guard:</strong> Any agency date more than <strong>35 days earlier</strong> than CB8M's Full Board meeting date is cleared to <code>null</code> (preserving the raw value off-Airtable in <code>external_decision_date_raw</code>). This prevents renewal resolutions from displaying a restaurant's original 2014 license issuance date as if it were the 2025 decision date, while preserving legitimate 0-to-35-day committee-before-Full-Board windows (for example, an LPC Tuesday public hearing held just before CB8M's Wednesday Full Board ratification).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 2                                                                -->
+      <!-- ===================================================================== -->
+      <div class="part-banner" id="part-2">
+        <div class="part-num">Part 2 of 3</div>
+        <h2>Running the System Autonomously Going Forward</h2>
+        <p>A lightweight, self-healing recurring pipeline that tracks new and open resolutions automatically at near-zero cost and zero recurring manual entry.</p>
+      </div>
+
+      <section id="architecture">
+        <h3>2.1 End-to-End Autonomous Architecture</h3>
+        <p>
+          Ongoing operations reuse the exact same matching engine built for the 23-year historical study, wrapped in a state-machine worker that separates heavy public-record storage from CB8M's clean staff-facing Airtable workspace.
+        </p>
+
+        <div class="diagram-wrap" role="img" aria-label="End-to-end automated CB8M Resolution Outcome Tracker architecture diagram">
+          <svg viewBox="0 0 980 330" width="980" height="330" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+            <defs>
+              <marker id="arr-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a4a" />
+              </marker>
+              <marker id="arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c9962c" />
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534" />
+              </marker>
+            </defs>
+
+            <!-- Column 1: Airtable Resolutions -->
+            <rect x="14" y="24" width="182" height="114" rx="6" fill="#ffffff" stroke="#0f2a4a" stroke-width="2" />
+            <rect x="14" y="24" width="182" height="28" rx="5" fill="#0f2a4a" />
+            <text x="105" y="42" text-anchor="middle" fill="#f7f4ee" font-size="11.5" font-weight="700">1. Airtable Resolutions</text>
+            <text x="105" y="69" text-anchor="middle" fill="#162336" font-size="11" font-weight="600">CB8M Source of Truth</text>
+            <text x="105" y="86" text-anchor="middle" fill="#526173" font-size="10.2">8 plain-English outcome fields</text>
+            <text x="105" y="101" text-anchor="middle" fill="#526173" font-size="10.2">Show outcome on website</text>
+            <text x="105" y="116" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="600">Outcome Lock manual guard</text>
+
+            <!-- Column 1 Bottom: NYC/NYS Open Data -->
+            <rect x="14" y="182" width="182" height="122" rx="6" fill="#f7f4ee" stroke="#c9962c" stroke-width="1.8" />
+            <rect x="14" y="182" width="182" height="26" rx="5" fill="#c9962c" />
+            <text x="105" y="199" text-anchor="middle" fill="#081729" font-size="11" font-weight="700">NYC &amp; NYS Public Feeds</text>
+            <text x="105" y="224" text-anchor="middle" fill="#162336" font-size="10.3" font-weight="600">Keyless Open Data ($0)</text>
+            <text x="105" y="240" text-anchor="middle" fill="#526173" font-size="9.9">LPC decisions.js + Permits</text>
+            <text x="105" y="255" text-anchor="middle" fill="#526173" font-size="9.9">SLA, Dining Out NYC, OCM</text>
+            <text x="105" y="270" text-anchor="middle" fill="#526173" font-size="9.9">ZAP/ULURP, BSA, SAPO</text>
+            <text x="105" y="285" text-anchor="middle" fill="#526173" font-size="9.9">DOT Signs/Lanes, Parks, CROL</text>
+
+            <!-- Column 2: Automated Worker -->
+            <rect x="258" y="24" width="248" height="174" rx="6" fill="#ffffff" stroke="#0f2a4a" stroke-width="2" />
+            <rect x="258" y="24" width="248" height="28" rx="5" fill="#0f2a4a" />
+            <text x="382" y="42" text-anchor="middle" fill="#c9962c" font-size="11.5" font-weight="700">2. Automated Outcome Worker</text>
+
+            <rect x="270" y="61" width="224" height="36" rx="4" fill="#ecfdf3" stroke="#166534" stroke-width="1" />
+            <text x="382" y="76" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700">Weekly Tier-1 Deterministic Sync</text>
+            <text x="382" y="90" text-anchor="middle" fill="#162336" font-size="9.6">~90s runtime, $0 match (docket/BBL/addr)</text>
+
+            <rect x="270" y="105" width="224" height="36" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1" />
+            <text x="382" y="120" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">Event-Driven Contested PDF Check</text>
+            <text x="382" y="134" text-anchor="middle" fill="#162336" font-size="9.6">Only new LPC/BSA PDFs (~2-5/mo)</text>
+
+            <rect x="270" y="149" width="224" height="38" rx="4" fill="#fffbeb" stroke="#c9962c" stroke-width="1" />
+            <text x="382" y="164" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">Monthly Tier-2 Proactive Check</text>
+            <text x="382" y="179" text-anchor="middle" fill="#162336" font-size="9.6">~20-40 open DOT/Parks/Policy/Revocable</text>
+
+            <!-- Column 2 Bottom: Off-Airtable SQLite Lakehouse & State Machine -->
+            <rect x="258" y="222" width="248" height="82" rx="6" fill="#f8fafc" stroke="#0f2a4a" stroke-width="1.6" stroke-dasharray="5,3" />
+            <text x="382" y="242" text-anchor="middle" fill="#0f2a4a" font-size="11" font-weight="700">3. Off-Airtable SQLite Lakehouse</text>
+            <text x="382" y="259" text-anchor="middle" fill="#526173" font-size="10">BBLs, docket keys, raw API URLs, snapshots</text>
+            <text x="382" y="274" text-anchor="middle" fill="#526173" font-size="10">SHA-256 diff hashes &amp; URL/date validators</text>
+            <text x="382" y="291" text-anchor="middle" fill="#166534" font-size="10" font-weight="600">State machine freezes terminal verdicts</text>
+
+            <!-- Column 3 Top: Diff-Gated Airtable PATCH -->
+            <rect x="564" y="24" width="184" height="104" rx="6" fill="#ffffff" stroke="#166534" stroke-width="1.8" />
+            <rect x="564" y="24" width="184" height="26" rx="5" fill="#166534" />
+            <text x="656" y="41" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">4. Diff-Gated PATCH</text>
+            <text x="656" y="66" text-anchor="middle" fill="#162336" font-size="10.3" font-weight="600">Writes ~5-25 rows/week</text>
+            <text x="656" y="82" text-anchor="middle" fill="#526173" font-size="9.8">Skips unchanged SHA-256</text>
+            <text x="656" y="97" text-anchor="middle" fill="#526173" font-size="9.8">Respects Outcome Lock</text>
+            <text x="656" y="112" text-anchor="middle" fill="#526173" font-size="9.8">Batch=10, narrow-scope PAT</text>
+
+            <!-- Column 3 Middle: Existing S3 Sync & cb8m.com -->
+            <rect x="786" y="24" width="180" height="148" rx="6" fill="#0f2a4a" stroke="#0f2a4a" stroke-width="2" />
+            <text x="876" y="48" text-anchor="middle" fill="#c9962c" font-size="11.5" font-weight="700">5. Existing S3 Sync</text>
+            <text x="876" y="66" text-anchor="middle" fill="#f7f4ee" font-size="11" font-weight="600">&amp; Live cb8m.com</text>
+            <line x1="802" y1="77" x2="950" y2="77" stroke="rgba(247,244,238,0.22)" stroke-width="1" />
+            <text x="876" y="96" text-anchor="middle" fill="#f7f4ee" font-size="10.1">Exports verified items where</text>
+            <text x="876" y="111" text-anchor="middle" fill="#c9962c" font-size="10.1" font-weight="600">Show outcome = true</text>
+            <text x="876" y="131" text-anchor="middle" fill="#cbd5e1" font-size="9.8">Agency Action card + list</text>
+            <text x="876" y="146" text-anchor="middle" fill="#cbd5e1" font-size="9.8">badge &amp; filter (index +</text>
+            <text x="876" y="160" text-anchor="middle" fill="#cbd5e1" font-size="9.8">on-demand year shards)</text>
+
+            <!-- Column 3 Bottom: Monthly Review Digest -->
+            <rect x="564" y="202" width="402" height="102" rx="6" fill="#fffbeb" stroke="#c9962c" stroke-width="1.8" />
+            <rect x="564" y="202" width="402" height="26" rx="5" fill="#c9962c" />
+            <text x="765" y="219" text-anchor="middle" fill="#081729" font-size="11" font-weight="700">6. Monthly High-Salience Review Digest (5 to 15 items/mo)</text>
+            <text x="765" y="245" text-anchor="middle" fill="#162336" font-size="10.5" font-weight="600">Delivered to CB8M Officers &amp; Staff (omits routine approvals)</text>
+            <text x="765" y="263" text-anchor="middle" fill="#526173" font-size="10">Highlights overrides, partial modifications, major ULURP/Parks/DOT updates,</text>
+            <text x="765" y="278" text-anchor="middle" fill="#526173" font-size="10">and items crossing 12 months with no action. One-click Airtable edit or</text>
+            <text x="765" y="293" text-anchor="middle" fill="#92400e" font-size="10" font-weight="600">Outcome Lock overrides propagate automatically on next S3 sync.</text>
+
+            <!-- Arrows -->
+            <!-- Airtable -> Worker -->
+            <path d="M 196 66 L 255 66" stroke="#0f2a4a" stroke-width="1.8" fill="none" marker-end="url(#arr-navy)" />
+            <text x="226" y="59" text-anchor="middle" fill="#526173" font-size="9.3">New &amp; open</text>
+
+            <!-- Open Data -> Lakehouse -->
+            <path d="M 196 262 L 255 262" stroke="#c9962c" stroke-width="1.8" fill="none" marker-end="url(#arr-gold)" />
+            <text x="226" y="254" text-anchor="middle" fill="#526173" font-size="9.3">Bulk / delta</text>
+
+            <!-- Lakehouse <-> Worker -->
+            <path d="M 358 222 L 358 201" stroke="#0f2a4a" stroke-width="1.6" fill="none" marker-end="url(#arr-navy)" />
+            <path d="M 406 198 L 406 219" stroke="#0f2a4a" stroke-width="1.6" fill="none" marker-end="url(#arr-navy)" />
+
+            <!-- Worker -> Diff PATCH -->
+            <path d="M 506 76 L 561 76" stroke="#166534" stroke-width="1.8" fill="none" marker-end="url(#arr-green)" />
+            <text x="534" y="68" text-anchor="middle" fill="#166534" font-size="9.3">Validated</text>
+
+            <!-- Diff PATCH -> Airtable loop (clean top return arc) -->
+            <path d="M 656 24 L 656 8 L 105 8 L 105 21" stroke="#166534" stroke-width="1.6" stroke-dasharray="4,3" fill="none" marker-end="url(#arr-green)" />
+            <text x="382" y="17" text-anchor="middle" fill="#166534" font-size="9.3" font-weight="600">Updated records flow back to Airtable Resolutions (never overwriting Outcome Lock)</text>
+
+            <!-- Diff PATCH / Airtable -> S3 Sync -->
+            <path d="M 748 76 L 783 76" stroke="#0f2a4a" stroke-width="1.8" fill="none" marker-end="url(#arr-navy)" />
+
+            <!-- Worker -> Digest -->
+            <path d="M 506 164 L 534 164 L 534 252 L 561 252" stroke="#c9962c" stroke-width="1.8" fill="none" marker-end="url(#arr-gold)" />
+            <text x="534" y="156" text-anchor="middle" fill="#92400e" font-size="9.2">Monthly</text>
+          </svg>
+          <div class="diagram-caption">
+            Complete end-to-end automated loop: public datasets refresh into an off-Airtable SQLite lakehouse, diff-gated updates write only changed and unlocked records back to Airtable, and <code>cb8m.com</code> publishes verified outcomes through its existing static S3 export.
+          </div>
+        </div>
+      </section>
+
+      <section id="cost-mechanics">
+        <h3>2.2 Why Operating Cost &amp; Maintenance Stay Near Zero</h3>
+        <p>
+          Running a one-time 23-year historical backfill across 4,775 resolutions is a substantial project; keeping the system current going forward is tiny by comparison. Four empirical properties from the 2022 to 2026 corpus keep both API bills and staff time near zero:
+        </p>
+        <ul>
+          <li><strong>85.1% of recent resolutions fall into keyless structured open-data feeds:</strong> Across 2024 to 2026 (<strong>722 / 848</strong> resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in official keyless NYC and NYS Open Data APIs or static agency indexes. Matching them deterministically costs <strong>$0 in LLM spend</strong>.</li>
+          <li><strong>Modest steady-state inflow (~200 to 260 resolutions/year):</strong> Outside unusual one-off regulatory surges (such as 452 resolutions in 2025 during the Dining Out NYC rollout), CB8M adopts roughly <strong>17 to 22 new resolutions per month</strong>.</li>
+          <li><strong>Only ~120 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions), only <strong>120</strong> items remain open (99 <code>PENDING_RECENT</code> + 21 <code>NO_ACTION_STALLED</code>). The other 728 have already reached a terminal state.</li>
+          <li><strong>State-machine freezing stops unnecessary polling:</strong> Once a resolution matches a verified final agency decision (or ages past its domain monitoring window), the local SQLite state machine freezes that record permanently so it consumes zero future API or AI calls unless manually unlocked.</li>
+        </ul>
+
+        <div class="diagram-wrap" role="img" aria-label="Resolution state-machine lifecycle showing automatic freezing">
+          <svg viewBox="0 0 920 155" width="920" height="155" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+            <defs>
+              <marker id="sm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a4a" />
+              </marker>
+            </defs>
+
+            <rect x="12" y="48" width="150" height="58" rx="5" fill="#0f2a4a" />
+            <text x="87" y="72" text-anchor="middle" fill="#c9962c" font-size="11" font-weight="700">New Ingest</text>
+            <text x="87" y="90" text-anchor="middle" fill="#f7f4ee" font-size="9.8">~17-22 new / mo</text>
+
+            <!-- Branch 1: Structured -->
+            <rect x="234" y="10" width="222" height="44" rx="5" fill="#ecfdf3" stroke="#166534" stroke-width="1.5" />
+            <text x="345" y="29" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700">Open: Deterministic Referral</text>
+            <text x="345" y="44" text-anchor="middle" fill="#162336" font-size="9.5">Weekly $0 check (freeze after 24-36 mo)</text>
+
+            <!-- Branch 2: Proactive -->
+            <rect x="234" y="64" width="222" height="44" rx="5" fill="#fffbeb" stroke="#c9962c" stroke-width="1.5" />
+            <text x="345" y="83" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">Open: Proactive / Policy</text>
+            <text x="345" y="98" text-anchor="middle" fill="#162336" font-size="9.5">30d &rarr; 90d &rarr; 180d taper (freeze at 60 mo)</text>
+
+            <!-- Branch 3: Symbolic -->
+            <rect x="234" y="116" width="222" height="30" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+            <text x="345" y="135" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Symbolic / Non-Trackable (skip immediately)</text>
+
+            <!-- Stalled intermediate -->
+            <rect x="524" y="64" width="142" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+            <text x="595" y="83" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="700">Stalled (&gt;12 mo)</text>
+            <text x="595" y="98" text-anchor="middle" fill="#526173" font-size="9.3">Quarterly / semi-annual</text>
+
+            <!-- Terminal / Frozen -->
+            <rect x="728" y="24" width="180" height="106" rx="6" fill="#081729" stroke="#c9962c" stroke-width="1.8" />
+            <text x="818" y="52" text-anchor="middle" fill="#c9962c" font-size="11.5" font-weight="700">Terminal / Frozen</text>
+            <text x="818" y="74" text-anchor="middle" fill="#f7f4ee" font-size="10.3">0 future polling</text>
+            <text x="818" y="92" text-anchor="middle" fill="#cbd5e1" font-size="9.4">Verified final decision or</text>
+            <text x="818" y="107" text-anchor="middle" fill="#cbd5e1" font-size="9.4">aged past window</text>
+
+            <!-- Connector arrows -->
+            <path d="M 162 64 L 231 32" stroke="#0f2a4a" stroke-width="1.5" fill="none" marker-end="url(#sm-arr)" />
+            <path d="M 162 77 L 231 86" stroke="#0f2a4a" stroke-width="1.5" fill="none" marker-end="url(#sm-arr)" />
+            <path d="M 162 92 L 231 131" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#sm-arr)" />
+
+            <path d="M 456 32 L 725 52" stroke="#166534" stroke-width="1.6" fill="none" marker-end="url(#sm-arr)" />
+            <text x="595" y="34" text-anchor="middle" fill="#166534" font-size="9.2">Agency match / PDF</text>
+
+            <path d="M 456 86 L 521 86" stroke="#92400e" stroke-width="1.5" fill="none" marker-end="url(#sm-arr)" />
+            <path d="M 666 86 L 725 86" stroke="#0f2a4a" stroke-width="1.5" fill="none" marker-end="url(#sm-arr)" />
+            <path d="M 456 131 L 725 112" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#sm-arr)" />
+          </svg>
+          <div class="diagram-caption">
+            Resolution state-machine lifecycle: polling workload stays bounded at ~120 open records regardless of how large the historical archive grows.
+          </div>
+        </div>
+      </section>
+
+      <section id="cadences">
+        <h3>2.3 Three-Cadence Recurring Schedule</h3>
+        <div class="cadence-grid">
+          <div class="cadence-card cadence-green">
+            <span class="pill pill-green">Weekly &middot; Sunday Night</span>
+            <h4>1. Tier-1 Deterministic Sync</h4>
+            <div class="cadence-meta">~90 seconds runtime &middot; $0 matching spend &middot; ~5 to 25 Airtable rows patched/week</div>
+            <ul>
+              <li><strong>New resolution ingest:</strong> Fetches new Airtable records not yet indexed in local SQLite (~5 to 20 after each Full Board), runs regex + NYC GeoSearch BBL lookup + lightweight single-pass key extraction, and caches lookup keys locally.</li>
+              <li><strong>Lakehouse refresh:</strong> Pulls static LPC <code>decisions.js</code> (~520 KB), incremental deltas for SLA, Dining Out NYC, BSA, OCM, SAPO, DOT Sign Orders/Lanes, Parks Capital, and CROL, plus live ZAP API checks for the ~5 to 15 open ULURP projects.</li>
+              <li><strong>Event-driven PDF check:</strong> Runs bounded LLM clause comparison <em>only</em> when a newly published LPC or BSA Decision PDF appears on a contested CB8M disapproval or conditional vote (~2 to 5 PDFs/month).</li>
+              <li><strong>Diff-gated PATCH:</strong> Computes a SHA-256 content hash per record, skips unchanged records and any record with <code>Outcome Lock = true</code>, and patches only genuine deltas in batches of 10 within Airtable's 5 req/sec limit.</li>
+            </ul>
+          </div>
+
+          <div class="cadence-card cadence-gold">
+            <span class="pill pill-amber">Monthly &middot; 1st Sunday</span>
+            <h4>2. Tier-2 Proactive &amp; Policy Check</h4>
+            <div class="cadence-meta">~20 to 40 open items/month &middot; Tapering cooldown schedule</div>
+            <ul>
+              <li><strong>Scope:</strong> Open Transportation, Parks, Legislation/Policy, and Revocable Consent resolutions whose monitoring cooldown has elapsed.</li>
+              <li><strong>Tapering schedule:</strong> Checks every <strong>30 days</strong> in Months 0 to 12 post-adoption, every <strong>90 days</strong> in Months 12 to 24, and every <strong>180 days</strong> in Months 24 to 60, then freezes at 60 months.</li>
+              <li><strong>Structured-first lookup:</strong> Queries DOT Sign Orders, Parks Capital Tracker, NYC Legistar, NYS Open Legislation, and ACRIS revocable consents before using grounded public-record search as a fallback.</li>
+              <li><strong>Quality floor:</strong> Writes only verified primary-source verdicts (<code>Show outcome on website = true</code>); weak or unconfirmed items stay blank.</li>
+            </ul>
+          </div>
+
+          <div class="cadence-card">
+            <span class="pill pill-blue">Monthly &middot; After Tier-2 Run</span>
+            <h4>3. High-Salience Review Digest</h4>
+            <div class="cadence-meta">5 to 15 notable items/month &middot; Minutes to review</div>
+            <ul>
+              <li><strong>Zero noise:</strong> Intentionally omits routine SLA, Dining Out NYC, and uncontested LPC approvals so leadership never wades through dozens of boilerplate updates.</li>
+              <li><strong>What it surfaces:</strong> Every new <code>Outcome goes against CB8M resolution</code> or <code>Outcome partially aligns with CB8M resolution</code> update, major ULURP/BSA/Parks/Transportation/Policy changes, and proactive asks crossing 12 months with no recorded agency action.</li>
+              <li><strong>Actionable links:</strong> Each digest line includes direct links to the Airtable record and the official primary source so staff or officers can spot-check or lock an entry in seconds.</li>
+              <li><strong>Safe rollout:</strong> Reuses the gated SMTP mailer pattern from AutoMinutes for CB8M, starting in internal test mode before widening distribution to officers and staff.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="hosting">
+        <h3>2.4 Hosting &amp; Portability Options</h3>
+        <p>
+          Because the worker is a stateless-friendly Python package backed by a portable SQLite database and public HTTP APIs, CB8M is never locked into a single hosting provider.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hosting Option</th>
+                <th>Strengths</th>
+                <th>Trade-Offs</th>
+                <th>Recommended Stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A. Lightweight Scheduled Linux Runner</strong><br /><span style="font-size:11.5px;color:var(--muted);">(<code>systemd --user</code> timers mirroring AutoMinutes)</span></td>
+                <td class="wrap">Zero new cloud infrastructure; reuses existing Python virtualenv (<code>pypdf</code>, <code>requests</code>), persistent local SQLite lakehouse, and identical SMTP alerting and lockfile patterns. Weekly misses self-heal automatically on the next run.</td>
+                <td class="wrap">Single-machine dependency until handed off to shared board cloud infrastructure.</td>
+                <td><span class="pill pill-green">Phase 1 to 3 MVP</span></td>
+              </tr>
+              <tr>
+                <td><strong>B. GitHub Actions Scheduled Workflow</strong><br /><span style="font-size:11.5px;color:var(--muted);">(inside public <code>CB8M-tech</code> repo)</span></td>
+                <td class="wrap">Cloud-hosted with zero local uptime dependency; transparent run logs and pull-request workflow for future CB8M technical contributors; secrets stored in GitHub Actions vault.</td>
+                <td class="wrap">Requires persisting <code>lakehouse.sqlite</code> / <code>state.sqlite</code> via S3 or GitHub workflow cache between runs.</td>
+                <td><span class="pill pill-blue">Phase 4 Handoff</span></td>
+              </tr>
+              <tr>
+                <td><strong>C. AWS Lambda &amp; EventBridge</strong><br /><span style="font-size:11.5px;color:var(--muted);">(co-located with <code>cb8m.com</code> S3 bucket)</span></td>
+                <td class="wrap">Lives directly beside the existing <code>cb8m.com</code> S3 static site bucket and sync pipeline.</td>
+                <td class="wrap">Heavier deployment packaging for Python PDF/SQLite layers and ephemeral disk state; unnecessary complexity for a 90-second weekly batch job unless the website sync already runs on Lambda.</td>
+                <td><span class="pill">Optional Only</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 3                                                                -->
+      <!-- ===================================================================== -->
+      <div class="part-banner" id="part-3">
+        <div class="part-num">Part 3 of 3</div>
+        <h2>Displaying Outcomes on <code>cb8m.com</code> &amp; Integrating with Airtable</h2>
+        <p>Clean plain-English Airtable fields, resolution-anchored public badges, zero-bottleneck governance, and static S3 scaling for the full 23-year archive.</p>
+      </div>
+
+      <section id="airtable-schema">
+        <h3>3.1 Hybrid Airtable Schema (8 Plain-English Fields + Off-Airtable State)</h3>
+        <p>
+          CB8M's existing Airtable <code>Resolutions</code> table already controls publication cleanly using a <code>Review Status</code> (<code>Draft</code> / <code>Live</code>) gate. Rather than cluttering staff tables with raw geocodes, API URLs, or polling logs, this design adds exactly <strong>8 compact, plain-English fields</strong> directly on <code>Resolutions</code> and keeps all machine-only operational state (BBLs, normalized addresses, docket/ULURP/BSA IDs, case thread IDs, raw API query URLs, polling history, and SHA-256 diff hashes) off Airtable in the worker's SQLite database.
+        </p>
+        <p>
+          <strong>Why not a linked child <code>Outcome Events</code> table right away?</strong> Once the ~4,800 historical resolutions are loaded, logging every check or intermediate milestone in Airtable would add 15,000 to 30,000+ rows, risking Airtable plan row limits and forcing relational joins into the <code>cb8m.com</code> S3 sync script. Keeping flat summary fields on <code>Resolutions</code> keeps the sync simple, while leaving room to add an optional child table later purely for ~50 to 100 active multi-year ULURP or Parks capital projects if staff ever want Airtable-native timelines. Internally, the worker references immutable Airtable field IDs so UI column renames never break automation.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Field Name on <code>Resolutions</code></th>
+                <th>Airtable Type</th>
+                <th>Purpose &amp; Permitted Values</th>
+                <th>Updated By</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">1</td>
+                <td><code>Outcome Status</code></td>
+                <td>Single Select</td>
+                <td class="wrap">One of the 5 resolution-anchored plain-English status labels below (left blank if untracked or unverifiable).</td>
+                <td>Worker or Staff</td>
+              </tr>
+              <tr>
+                <td class="num">2</td>
+                <td><code>Outcome Summary</code></td>
+                <td>Long Text</td>
+                <td class="wrap">1 to 3 neutral, plain-English factual sentences stating the agency action, relevant docket/license/sign-order ID, and context.</td>
+                <td>Worker or Staff</td>
+              </tr>
+              <tr>
+                <td class="num">3</td>
+                <td><code>Outcome Date</code></td>
+                <td>Date</td>
+                <td class="wrap">Date of agency decision, permit issuance, order, or law enactment (strict <code>YYYY-MM-DD</code>; blank for pending or unchanged status-quo items).</td>
+                <td>Worker or Staff</td>
+              </tr>
+              <tr>
+                <td class="num">4</td>
+                <td><code>Outcome Source URL</code></td>
+                <td>URL</td>
+                <td class="wrap">Direct human-viewable primary link (Decision PDF, ZAP project page, direct agency portal record, or auto-filtered Socrata Explore link).</td>
+                <td>Worker or Staff</td>
+              </tr>
+              <tr>
+                <td class="num">5</td>
+                <td><code>Outcome Source Label</code></td>
+                <td>Single Line Text</td>
+                <td class="wrap">Clean link label rendered on <code>cb8m.com</code> (for example, <code>LPC Decision PDF (LPC-26-03782)</code> or <code>NY Open Data SLA License</code>).</td>
+                <td>Worker or Staff</td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td><code>Show outcome on website</code></td>
+                <td>Checkbox</td>
+                <td class="wrap"><strong>Default-true publish toggle.</strong> Set to checked whenever a verified primary-source match is written; uncheck to hide cleanly from <code>cb8m.com</code>. Internal control field (not emitted to public JSON).</td>
+                <td>Auto / Staff</td>
+              </tr>
+              <tr>
+                <td class="num">7</td>
+                <td><code>Outcome Last Checked</code></td>
+                <td>Date &amp; Time</td>
+                <td class="wrap">Timestamp of the most recent automated public-records check.</td>
+                <td>Worker</td>
+              </tr>
+              <tr>
+                <td class="num">8</td>
+                <td><code>Outcome Lock</code></td>
+                <td>Checkbox</td>
+                <td class="wrap"><strong>Permanent manual override guard.</strong> When checked by staff or officers, automated runs skip overwriting fields 1 to 6 permanently. Internal control field.</td>
+                <td>Staff / Officers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="status-labels">
+        <h3>3.2 Five Resolution-Anchored Public Status Labels</h3>
+        <p>
+          A common pitfall in civic trackers is using ambiguous one-word labels like "Approved" or "Denied," which leave residents unsure whether an agency approved the <em>applicant's project</em> or agreed with <em>CB8M's disapproval</em>. Every public status badge explicitly anchors itself to CB8M's adopted resolution:
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Public <code>Outcome Status</code> Label</th>
+                <th>Internal Study Codes Mapped</th>
+                <th>Public Display Behavior on <code>cb8m.com</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="status-chip chip-aligned">Outcome closely aligns with CB8M resolution</span></td>
+                <td><code>FULL_MATCH</code>, <code>WITHDRAWN_POST_OPPOSITION</code></td>
+                <td class="wrap">Displays green badge, factual summary (noting matching agency decision or applicant withdrawal after CB8M disapproval), decision date, and one-click primary source link.</td>
+              </tr>
+              <tr>
+                <td><span class="status-chip chip-partial">Outcome partially aligns with CB8M resolution</span></td>
+                <td><code>PARTIAL_OR_MODIFIED</code>, <code>NEGOTIATED_CONCESSION</code></td>
+                <td class="wrap">Displays amber badge, summary detailing which design modifications, stipulations, or conditions were adopted, decision date, and primary source link.</td>
+              </tr>
+              <tr>
+                <td><span class="status-chip chip-against">Outcome goes against CB8M resolution</span></td>
+                <td><code>OVERRIDDEN_OR_CONTRARY</code></td>
+                <td class="wrap">Displays neutral red-tinted badge, verbatim factual agency action and date without editorializing, and primary source link.</td>
+              </tr>
+              <tr>
+                <td><span class="status-chip chip-pending">Outcome pending</span></td>
+                <td><code>PENDING_RECENT</code></td>
+                <td class="wrap">Displays blue muted badge naming the target agency and last-checked date (decision date left blank).</td>
+              </tr>
+              <tr>
+                <td><span class="status-chip chip-none">No action taken on CB8M resolution</span></td>
+                <td><code>NO_ACTION_STALLED</code></td>
+                <td class="wrap">Displays slate muted badge noting that as of the last-checked date, no implementing action was found in public records (decision date left blank).</td>
+              </tr>
+              <tr>
+                <td><em>(Blank / <code>Show outcome</code> unchecked)</em></td>
+                <td><code>UNVERIFIABLE</code>, <code>WITHDRAWN_POST_APPROVAL</code> (0.17%)</td>
+                <td class="wrap"><strong>Clean omission:</strong> <code>Show outcome on website = false</code>. Renders nothing on <code>cb8m.com</code> so symbolic or unverifiable resolutions never show cluttered "unknown" boxes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="governance">
+        <h3>3.3 Governance &amp; Editorial Control Without Office Bottlenecks</h3>
+        <p>
+          CB8M's AI operating principle treats automated outputs as verifiable first drafts while keeping board staff and officers firmly in control of accuracy, public communications, and records retention. The governance model avoids creating a weekly approval queue for a three-person office:
+        </p>
+        <ul>
+          <li><strong>Publish-by-default with a strict primary-source floor:</strong> High- and medium-confidence verdicts backed by an official PDF, ZAP/BSA/Legistar decision, or exact-key Open Data match passing all URL and date validators write with <code>Show outcome on website = true</code>.</li>
+          <li><strong>Automatic omission of weak or symbolic items:</strong> Low-confidence, symbolic, or unverifiable records leave <code>Outcome Status</code> blank and <code>Show outcome on website = false</code> automatically, preventing speculative claims from reaching <code>cb8m.com</code>.</li>
+          <li><strong>Dedicated staff review view:</strong> An Airtable view named <strong>"Outcomes: Recent &amp; High-Salience"</strong> filters to <code>Outcome goes against CB8M resolution</code>, <code>Outcome partially aligns with CB8M resolution</code>, and <code>No action taken on CB8M resolution</code>, sorted by newest <code>Outcome Last Checked</code>, exposing one-click <code>Show outcome on website</code> and <code>Outcome Lock</code> checkboxes.</li>
+          <li><strong>Permanent one-click <code>Outcome Lock</code>:</strong> If staff or an officer refines wording, adds manual context, or hides an item and checks <code>Outcome Lock</code>, the worker respects that lock permanently and <code>cb8m.com</code> reflects the edit on the next S3 sync.</li>
+          <li><strong>Narrow-scoped credentials &amp; public/private separation:</strong> The tracker uses its own dedicated Airtable credential scoped strictly to CB8M's resolutions base (stored outside git with restricted permissions, leaving other tools such as AutoMinutes strictly read-only). Public website fields contain exclusively verifiable public-record facts, never private strategy notes or internal commentary.</li>
+        </ul>
+      </section>
+
+      <section id="web-scaling">
+        <h3>3.4 Website Integration, JSON Contract &amp; Static S3 Payload Scaling</h3>
+        <p>
+          Live inspection of <code>cb8m.com</code> confirms it is a fast static Vite + React + Tailwind single-page application hosted on Amazon S3 and fed by an automated Airtable-to-S3 JSON export (<code>/data/resolutions.json</code>). Adding outcomes requires minimal changes to the existing architecture:
+        </p>
+        <ul>
+          <li><strong>Resolution detail page (<code>/resolutions/&lt;number&gt;</code>):</strong> Add an <strong>Agency Action &amp; Outcome</strong> section directly below <em>Resolution PDF</em>, reusing the site's exact typography, bordered card style, and muted status pills. If <code>outcome</code> is <code>null</code>, render nothing.</li>
+          <li><strong>Resolutions list page (<code>/resolutions</code>):</strong> Display a compact one-line outcome chip and date on each list card when present, paired with a dropdown filter across the 5 <code>Outcome Status</code> values.</li>
+        </ul>
+
+        <div class="ui-preview-box" aria-label="Sample cb8m.com Agency Action and Outcome card">
+          <div class="ui-preview-kicker">Agency Action &amp; Outcome (Sample cb8m.com Card)</div>
+          <div class="ui-preview-header">
+            <span class="status-chip chip-partial">Outcome partially aligns with CB8M resolution</span>
+            <span class="ui-preview-date">January 6, 2026</span>
+          </div>
+          <p class="ui-preview-body">
+            CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, LPC approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Open Live Interactive cb8m.com Mockup &rarr;</a>
+            <a class="btn btn-secondary" href="https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf" target="_blank" rel="noopener noreferrer">View Sample LPC Decision PDF (LPC-26-03782)</a>
+          </div>
+          <div class="ui-preview-note">
+            Last checked December 1, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
+          </div>
+        </div>
+
+        <h4>Public JSON Contract (Emitted Only When <code>Show outcome on website = true</code>)</h4>
+        <p>
+          The existing Airtable-to-S3 sync adds an optional <code>outcome</code> object to each live resolution record only when <code>Show outcome on website</code> is checked and <code>Outcome Status</code> is non-empty. Internal governance checkboxes (<code>Show outcome on website</code>, <code>Outcome Lock</code>) are never exported to public JSON:
+        </p>
+
+        <pre class="code-block"><code>{
+  "number": "R142",
+  "title": "133 East 95th Street (Carnegie Hill Historic District) - Rear Yard Addition",
+  "adoptedDate": "2025-11-19",
+  "committee": "Landmarks",
+  "outcome": {
+    "status": "Outcome partially aligns with CB8M resolution",
+    "summary": "CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, LPC approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.",
+    "date": "2026-01-06",
+    "sourceUrl": "https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf",
+    "sourceLabel": "LPC Decision PDF (LPC-26-03782)",
+    "lastChecked": "2026-12-01"
+  }
+}</code></pre>
+
+        <h4>Critical Static S3 Payload Scaling Fix (Before Full 23-Year Archive Goes Live)</h4>
+        <p>
+          Today, <code>/data/resolutions.json</code> holds roughly <strong>125 Live resolutions</strong> in <strong>458 KB</strong> (~3.67 KB per record), which loads cleanly in a single request. However, as CB8M transitions its ~4,800 historical resolutions from <code>Draft</code> to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to <strong>~18 to 22 MB uncompressed</strong> (~4 to 5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
+        </p>
+        <div class="two-col">
+          <div class="panel panel-warn">
+            <h3>Monolithic Export at 4,800 Records (Avoid)</h3>
+            <ul>
+              <li>Single <code>/data/resolutions.json</code> file containing full body text, motions, and outcomes for every year since 2003.</li>
+              <li><strong>~18 to 22 MB</strong> uncompressed (~4 to 5 MB gzipped) downloaded on initial page visit.</li>
+              <li>Slow JSON parse and high memory usage on mobile browsers before search or filters respond.</li>
+            </ul>
+          </div>
+          <div class="panel panel-good">
+            <h3>Index + On-Demand Shards on Static S3 (Recommended)</h3>
+            <ul>
+              <li><code>/data/resolutions-index.json</code> (~1.2 MB raw / <strong>~250 KB gzipped</strong>): lightweight list fields only (<code>number</code>, <code>title</code>, <code>adoptedDate</code>, <code>committee</code>, <code>status</code>, <code>outcomeStatus</code>, <code>outcomeDate</code>) for instant client-side search and filtering.</li>
+              <li><code>/data/resolutions-by-year/&lt;YYYY&gt;.json</code> (~150 to 300 KB/year) or per-item <code>/data/resolutions/&lt;number&gt;.json</code>: full resolution text, roll-call motions, PDF link, and full <code>outcome</code> object fetched on demand when a visitor opens a specific resolution.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <h3>3.5 Four-Phase Rollout Roadmap</h3>
+        <p>
+          The rollout starts with a small, easily audited pilot on the ~125 resolutions already live on <code>cb8m.com</code> before enabling recurring automation or publishing the full 23-year archive.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Scope &amp; Key Deliverables</th>
+                <th>Estimated Effort</th>
+                <th>Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 1: Live-125 Pilot in Airtable</strong></td>
+                <td class="wrap">Add the 8 plain-English fields to Airtable <code>Resolutions</code> and create the <em>Outcomes: Recent &amp; High-Salience</em> staff view. Run dry-run and backfill solely for the ~125 resolutions currently Live on <code>cb8m.com</code>.</td>
+                <td>Small (1 session)</td>
+                <td class="wrap">All ~125 Live records populated with <code>Show outcome on website = true</code> on verified matches; 15 to 20 records spot-checked with board leadership and staff for tone, accuracy, and link quality.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2: <code>cb8m.com</code> Sync &amp; UI</strong></td>
+                <td class="wrap">Extend the existing Airtable-to-S3 sync to emit the optional <code>outcome</code> object when <code>Show outcome on website = true</code> and <code>Outcome Status</code> is non-empty; add the <em>Agency Action &amp; Outcome</em> card below <em>Resolution PDF</em> plus list-page chip and status filter.</td>
+                <td>Small (1 session)</td>
+                <td class="wrap">Verified outcomes live on <code>cb8m.com/resolutions/&lt;number&gt;</code>; unchecked or blank items render nothing; all primary links open clean human-readable PDFs or filtered Open Data grids.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3: Scheduled Automation &amp; Digest</strong></td>
+                <td class="wrap">Package the recurring worker, enable weekly Tier-1 deterministic sync and monthly Tier-2 proactive checks, enforce SHA-256 diff gating and <code>Outcome Lock</code>, and launch the monthly 5-to-15-item high-salience review digest in test mode first.</td>
+                <td>Medium (1 to 2 sessions)</td>
+                <td class="wrap">Two consecutive clean weekly runs with zero unintended overwrites, verified <code>Outcome Lock</code> and hide/unhide tests, and concise monthly digest approved before widening recipients.</td>
+              </tr>
+              <tr>
+                <td><strong>Phase 4: Full 23-Year Archive &amp; Payload Split</strong></td>
+                <td class="wrap">Join the 4,775 verified historical verdicts as legacy 2003 to 2024 resolutions move to Live; split static S3 export into <code>resolutions-index.json</code> (~250 KB gzipped) + on-demand year/item shards; optionally migrate scheduled runs to GitHub Actions for institutional continuity.</td>
+                <td>Medium (1 to 2 sessions)</td>
+                <td class="wrap">Full 2003 to 2026 CB8M archive live on <code>cb8m.com</code> with sub-second mobile page loads and transparent, verifiable public-record links across 23 years of history.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes
+      </div>
+      <div>
+        <a href="/resolution-outcomes/tracker.html">Impact Tracker</a> &middot;
+        <a href="/resolution-outcomes/effectiveness-study.html">Study Report</a> &middot;
+        <a href="/resolution-outcomes/mockup.html">UI Mockup</a> &middot;
+        <a href="/resolution-outcomes/">Resolution Outcomes Hub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

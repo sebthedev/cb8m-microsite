@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AutoMinutes for CB8M | cb8m.sebthedev.com</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    /* Page-specific styles for AutoMinutes showcase */
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin: 18px 0 30px;
+    }
+
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .sample-card:hover {
+      box-shadow: 0 8px 24px rgba(15, 42, 74, 0.08);
+    }
+
+    .sample-thumb-wrap {
+      background: #e9ecf1;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    .sample-thumb-link {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 42, 74, 0.18);
+      box-shadow: 0 4px 14px rgba(15, 42, 74, 0.12);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sample-thumb-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 42, 74, 0.18);
+    }
+
+    .sample-thumb-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sample-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .sample-card-body h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .sample-card-body p {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.52;
+    }
+
+    .sample-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sample-card-body .btn-row {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.8px;
+    }
+
+    /* Interactive Tabbed Excerpt Viewer */
+    .viewer-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin: 22px 0 32px;
+      box-shadow: 0 4px 18px rgba(15, 42, 74, 0.05);
+    }
+
+    .viewer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #eef1f5;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px 0;
+      gap: 4px;
+    }
+
+    .viewer-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 10px 15px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      bottom: -1px;
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+
+    .viewer-tab:hover {
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .viewer-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+      border-top: 2px solid var(--gold);
+    }
+
+    .viewer-panel {
+      display: none;
+      padding: 24px 26px 28px;
+    }
+
+    .viewer-panel.active {
+      display: block;
+    }
+
+    .viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .viewer-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    /* Official Document Preview Sheet */
+    .doc-sheet {
+      background: #fcfbf9;
+      border: 1px solid rgba(15, 42, 74, 0.16);
+      padding: 28px 32px;
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      color: #111827;
+      font-size: 15.2px;
+      line-height: 1.56;
+    }
+
+    .doc-sheet-header {
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 42, 74, 0.18);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .doc-sheet-header .doc-org {
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .doc-sheet-header .doc-body-title {
+      font-weight: 700;
+      font-size: 16.5px;
+      margin-top: 2px;
+    }
+
+    .doc-sheet-header .doc-sub {
+      font-size: 14px;
+      color: #374151;
+      margin-top: 3px;
+    }
+
+    .doc-sheet h4 {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111827;
+      margin: 18px 0 8px;
+    }
+
+    .doc-sheet h5 {
+      font-family: "Times New Roman", Georgia, Cambria, serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin: 14px 0 6px;
+      padding-left: 18px;
+    }
+
+    .doc-sheet p {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .doc-sheet ul {
+      margin: 6px 0 12px 26px;
+      font-size: 14.8px;
+    }
+
+    .doc-sheet li {
+      margin-bottom: 5px;
+    }
+
+    .doc-indent-1 {
+      padding-left: 22px;
+    }
+
+    .doc-indent-2 {
+      padding-left: 42px;
+      border-left: 2px solid rgba(15, 42, 74, 0.14);
+      margin: 10px 0 14px 12px;
+    }
+
+    .doc-motion-box {
+      background: #ffffff;
+      border: 1px solid rgba(15, 42, 74, 0.14);
+      border-left: 3px solid var(--navy);
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+    }
+
+    .doc-motion-box p {
+      margin-bottom: 5px;
+      font-size: 14.4px;
+    }
+
+    .doc-motion-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .doc-vote-pass {
+      color: #166534;
+      font-weight: 700;
+    }
+
+    .doc-vote-fail {
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .yt-link {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid rgba(29, 78, 216, 0.24);
+      border-radius: 3px;
+      padding: 1px 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: baseline;
+    }
+
+    .yt-link:hover {
+      background: #dbeafe;
+      text-decoration: underline;
+    }
+
+    .verify-hl {
+      background: #fef08a;
+      color: #713f12;
+      padding: 0 4px;
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 12.2px;
+      font-weight: 600;
+    }
+
+    .doc-advisory {
+      font-style: italic;
+      font-size: 14px;
+      color: #374151;
+      border: 1px solid rgba(15, 42, 74, 0.12);
+      background: #ffffff;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .doc-res-clause {
+      margin: 8px 0 8px 20px;
+      font-size: 14.6px;
+    }
+
+    .doc-inset {
+      margin-top: 20px;
+      background: #fffbeb;
+      border: 1px solid rgba(146, 64, 14, 0.28);
+      border-left: 4px solid var(--gold);
+      padding: 16px 20px;
+    }
+
+    .doc-inset-title {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    /* Review Queue List */
+    .rq-group {
+      margin-bottom: 22px;
+    }
+
+    .rq-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .rq-group-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-body);
+    }
+
+    .rq-group-head h4 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .sev-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .sev-critical {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid rgba(153, 27, 27, 0.25);
+    }
+
+    .sev-verify {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid rgba(146, 64, 14, 0.25);
+    }
+
+    .sev-info {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+    }
+
+    .rq-item {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.52;
+    }
+
+    .rq-item.is-critical {
+      border-left-color: #b42318;
+      background: #fffafa;
+    }
+
+    .rq-item.is-verify {
+      border-left-color: var(--gold);
+      background: #fffdf7;
+    }
+
+    .rq-item.is-info {
+      border-left-color: var(--blue);
+      background: #f8fbff;
+    }
+
+    .rq-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+
+    .rq-cat {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(15, 42, 74, 0.07);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .rq-source {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .rq-evidence {
+      margin-top: 6px;
+      font-size: 12.8px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    /* Five Pillars Grid */
+    .pillar-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .pillar-card:nth-child(even) {
+      border-left-color: var(--gold);
+    }
+
+    .pillar-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-card:nth-child(even) .pillar-num {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .pillar-body h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 18.5px;
+      color: var(--navy);
+    }
+
+    .pillar-body p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .pillar-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* Collapsible Styleguides Matrix */
+    details.matrix-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin: 20px 0 12px;
+    }
+
+    details.matrix-details summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.matrix-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.matrix-details summary::after {
+      content: "Expand table";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 3px;
+      background: var(--cream);
+    }
+
+    details.matrix-details[open] summary::after {
+      content: "Collapse table";
+    }
+
+    details.matrix-details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.matrix-details .table-scroll {
+      margin: 0;
+      border: none;
+    }
+
+    @media (max-width: 680px) {
+      .viewer-panel {
+        padding: 16px;
+      }
+      .doc-sheet {
+        padding: 18px 16px;
+        font-size: 14.2px;
+      }
+      .doc-indent-2 {
+        padding-left: 18px;
+        margin-left: 4px;
+      }
+      .pillar-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-strip">
+    <div class="notice-strip-inner">
+      <div>
+        <span class="notice-tag">Personal Concept</span>
+        Personal concepts, prototypes, and data analyses by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website or adopted position unless explicitly noted.
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-title">cb8m.sebthedev.com</span>
+        <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">All Projects</a>
+        <a href="/autominutes/" class="active">AutoMinutes</a>
+        <a href="/resolution-outcomes/">Resolution Outcomes</a>
+        <a href="/nlz-proposal/">Loading Zones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / AutoMinutes for CB8M</div>
+
+    <section class="hero">
+      <div class="kicker">Civic Workflow Automation &amp; First-Draft Engine</div>
+      <h1>AutoMinutes for CB8M</h1>
+      <p>
+        An automated first-draft meeting minutes and committee resolution engine for Manhattan Community Board 8. It combines read-only Airtable governance records with timestamped YouTube meeting transcripts and OCR'd application PDFs to produce auditable, CB8M-letterhead Word, PDF, and Markdown drafts for human review.
+      </p>
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="#see-the-output">See Sample Outputs &amp; Downloads</a>
+        <a class="btn btn-secondary" href="#how-it-works">How AutoMinutes Works</a>
+        <a class="btn btn-secondary" href="#styleguides">25 Committee Styleguides</a>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Page sections">
+      <strong style="color:var(--navy);">Jump to:</strong>
+      <a href="#preface">Preface &amp; Operating Principle</a> &middot;
+      <a href="#see-the-output">See the Output</a> &middot;
+      <a href="#interactive-viewer">Interactive Excerpt Viewer</a> &middot;
+      <a href="#how-it-works">Architecture &amp; 5 Technical Pillars</a> &middot;
+      <a href="#styleguides">25 Styleguide Profiles</a>
+    </nav>
+
+    <section class="metrics-grid" aria-label="Key AutoMinutes system metrics">
+      <div class="metric-box">
+        <div class="metric-val">25</div>
+        <div class="metric-lbl">CB8M styleguide profiles (Full Board + 24 committees and task forces)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">100%</div>
+        <div class="metric-lbl">Deterministic Airtable vote, tally, and attendance grounding</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">3-Tier + Whisper</div>
+        <div class="metric-lbl">Transcript cascade (Supadata, Block Party, local streaming Whisper)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">&lt; 1s</div>
+        <div class="metric-lbl">Deterministic DOCX/PDF re-render from edited <code>draft.json</code></div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">29/29</div>
+        <div class="metric-lbl">Automated synthetic unit tests passing (zero live PII in fixtures)</div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <section id="preface">
+        <h2>1. Preface: Why Automating First-Draft Minutes Matters</h2>
+        <p>
+          <strong>What Manhattan Community Board 8 (CB8M) meetings involve:</strong> Under Chapter 70 of the New York City Charter, CB8M is the municipal advisory body for Manhattan Community District 8 (the Upper East Side and Roosevelt Island). Fifty volunteer board members hold a monthly Full Board meeting alongside <strong>24 standing committees, governance committees, and task forces</strong> covering liquor licenses, outdoor dining cafes, historic-district alterations, zoning and land use, street safety, parks, sanitation, housing, budget priorities, and Roosevelt Island. All of those meetings, public hearings, notices, roll-call tallies, and published records are supported by a <strong>3-person staff office</strong>.
+        </p>
+        <p>
+          <strong>Why minutes drafting is a persistent bottleneck:</strong> Full Board meetings frequently run two-and-a-half to four hours, covering public comment from dozens of residents, elected official updates, officer elections, substitute motions, motions to reconsider, and roll-call tallies that must be drafted from scratch into official letterhead minutes. At the committee level, volunteer co-chairs face an even tighter turnaround: after a long evening meeting, they must summarize technical agency briefings and draft formal <code>WHEREAS ... THEREFORE, BE IT RESOLVED</code> resolution language in time for the next Full Board packet.
+        </p>
+        <div class="callout">
+          <strong>Core AI Operating Principle:</strong> AutoMinutes for CB8M produces reliable, auditable <strong>first drafts</strong>, never autonomous final records. Vote counts, roll-call lists, and attendance totals are rendered deterministically from official Airtable governance records (never invented by an LLM), every factual edge case is surfaced in a severity-ranked Review Queue with clickable YouTube timestamps, and CB8M staff, committee co-chairs, and board officers retain complete control over verification, legal compliance, and final publication.
+        </div>
+      </section>
+
+      <section id="see-the-output">
+        <h2>2. See the Output</h2>
+        <p>
+          Every AutoMinutes run generates publication-ready Microsoft Word (<code>.docx</code>) and vector PDF (<code>.pdf</code>) drafts replicating CB8M's official Times New Roman 3-column letterhead (dynamically resolved Board Chair and District Manager, NYC/CB8M seal, <code>Page X of Y</code> running footer on every page, and clickable YouTube timestamp links), alongside an editable <code>draft.json</code> and a severity-ranked Reviewer Queue.
+        </p>
+        <p>
+          Below are three real sample drafts audited for public publication. Click any page-1 preview to open the full vector PDF, or download the matching Word file.
+        </p>
+
+        <div class="sample-grid" aria-label="Sample AutoMinutes PDF and Word outputs">
+          <article class="sample-card">
+            <div class="sample-thumb-wrap">
+              <a class="sample-thumb-link" href="samples/full-board-nov-2026.pdf" target="_blank" rel="noopener" title="Open Full Board Nov 2026 PDF">
+                <img src="samples/full-board-nov-2026-p1.png" alt="Page 1 letterhead preview of CB8M Full Board November 18, 2026 draft minutes" width="760" height="984" loading="lazy" />
+              </a>
+            </div>
+            <div class="sample-card-body">
+              <div class="sample-meta">
+                <span class="pill pill-blue">Full Board</span>
+                <span>8 pages &middot; 12/12 motions</span>
+              </div>
+              <h3>Full Board (Nov 18, 2026)</h3>
+              <p>
+                5-tier chronological outline covering 16 Public Session speakers, 2027 officer elections, a 4-vote substitute/reconsider sequence on 130 East 80th Street, 14 clickable YouTube links, and inline <code>[VERIFY:]</code> review cues for OML virtual reasons.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="samples/full-board-nov-2026.pdf" target="_blank" rel="noopener">View PDF (8 pp.)</a>
+                <a class="btn btn-secondary btn-sm" href="samples/full-board-nov-2026.docx" download>Download .docx</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sample-card">
+            <div class="sample-thumb-wrap">
+              <a class="sample-thumb-link" href="samples/transportation-dec-2026.pdf" target="_blank" rel="noopener" title="Open Transportation Committee Dec 2026 PDF">
+                <img src="samples/transportation-dec-2026-p1.png" alt="Page 1 letterhead preview of CB8M Transportation Committee December 2, 2026 draft minutes" width="760" height="984" loading="lazy" />
+              </a>
+            </div>
+            <div class="sample-card-body">
+              <div class="sample-meta">
+                <span class="pill pill-green">Substantive Narrative</span>
+                <span>3 pages &middot; 0-vote session</span>
+              </div>
+              <h3>Transportation Committee (Dec 2, 2026)</h3>
+              <p>
+                Clean publication draft with multi-paragraph thematic prose on Neighborhood Loading Zones and curb management, 11 bulleted NYCDOT follow-ups, anonymized general residents per committee style, and zero-vote meeting handling.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="samples/transportation-dec-2026.pdf" target="_blank" rel="noopener">View PDF (3 pp.)</a>
+                <a class="btn btn-secondary btn-sm" href="samples/transportation-dec-2026.docx" download>Download .docx</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sample-card">
+            <div class="sample-thumb-wrap">
+              <a class="sample-thumb-link" href="samples/street-life-dec-2026.pdf" target="_blank" rel="noopener" title="Open Street Life Committee Dec 2026 PDF">
+                <img src="samples/street-life-dec-2026-p1.png" alt="Page 1 letterhead preview of CB8M Street Life Committee December 1, 2026 draft minutes" width="760" height="984" loading="lazy" />
+              </a>
+            </div>
+            <div class="sample-card-body">
+              <div class="sample-meta">
+                <span class="pill pill-amber">Resolution-Focused</span>
+                <span>6 pages &middot; 9 motions</span>
+              </div>
+              <h3>Street Life Committee (Dec 1, 2026)</h3>
+              <p>
+                Advisory banner, outcome-grouped index, 8-bullet SLA/DOT stipulations, lettered applications with Stage 2 drafted <code>WHEREAS / BE IT RESOLVED</code> clauses, flipped approval-to-disapproval votes, and Layovers section.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="samples/street-life-dec-2026.pdf" target="_blank" rel="noopener">View PDF (6 pp.)</a>
+                <a class="btn btn-secondary btn-sm" href="samples/street-life-dec-2026.docx" download>Download .docx</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 id="interactive-viewer">Interactive Excerpt Viewer</h3>
+        <p>
+          Switch tabs below to inspect real sanitized excerpts from all three sample drafts plus the severity-ranked Reviewer Queue. Every blue timestamp badge opens the exact moment on CB8M's public YouTube recording.
+        </p>
+
+        <div class="viewer-shell">
+          <div class="viewer-tabs" role="tablist" aria-label="Sample AutoMinutes excerpts">
+            <button class="viewer-tab" role="tab" id="tab-fb" aria-selected="true" aria-controls="panel-fb" type="button">
+              1. Full Board Minutes (Nov 2026)
+            </button>
+            <button class="viewer-tab" role="tab" id="tab-trans" aria-selected="false" aria-controls="panel-trans" type="button" tabindex="-1">
+              2. Transportation Committee (Dec 2026)
+            </button>
+            <button class="viewer-tab" role="tab" id="tab-sl" aria-selected="false" aria-controls="panel-sl" type="button" tabindex="-1">
+              3. Street Life Committee (Dec 2026)
+            </button>
+            <button class="viewer-tab" role="tab" id="tab-rq" aria-selected="false" aria-controls="panel-rq" type="button" tabindex="-1">
+              4. Reviewer Queue &amp; QA Flags
+            </button>
+          </div>
+
+          <!-- TAB 1: Full Board -->
+          <div class="viewer-panel active" id="panel-fb" role="tabpanel" aria-labelledby="tab-fb">
+            <div class="viewer-bar">
+              <div class="viewer-bar-left">
+                <span class="pill pill-blue">Profile: full_board (minimal_video_linked)</span>
+                <span>Meeting: Nov 18, 2026 &middot; 12/12 Airtable Motions Placed</span>
+              </div>
+              <div>
+                <a href="samples/full-board-nov-2026.pdf" target="_blank" rel="noopener">Open full 8-page PDF</a>
+              </div>
+            </div>
+
+            <div class="doc-sheet">
+              <div class="doc-sheet-header">
+                <div class="doc-org">The City of New York &middot; Community Board 8 Manhattan</div>
+                <div class="doc-body-title">Full Board | PUBLIC HEARING &middot; MEETING MINUTES</div>
+                <div class="doc-sub">Wednesday, November 18, 2026 - 6:30 PM &middot; Hybrid (Northeastern University, 221 East 71st Street &amp; Zoom)</div>
+              </div>
+
+              <p><strong>Community Board Members Present (39):</strong> Bill Angelos, Elizabeth Ashby, Danielle Avissar, P. Gayle Baron, Michele Jane Birnbaum, Lori Ann Bores, Ta&iacute;na Borrero, Alida Camp, Saundrea I. Coleman, Lindsey Cormack, Felice Farber, Miles Fink, Sebastian Hallum Clarke, Edward Hartzog, David Paul Helpern, Bradley Hershenson, Sahar Husain, Paul Krikler, Craig Lader, Lavinia Mancuso, Valerie S. Mason, Evan Meyerson, Jennifer Michaels, Jane Parshall, John G. Philips, Sharon Pope-Marshall, Margaret Price, Elizabeth Rose, Barbara Rudder, Will Sanchez, Judy Schneider, Robin Seligson, Sacha Sellam, Kimberly Selway, Dayne Slay, Russell Squire, Marco Antonio Tamayo, Adam Wald, and Sam Weinberger.</p>
+              <p><strong>Community Board Members Attending Virtually (8):</strong> Sarah Chu (<span class="verify-hl">[VERIFY: OML reason]</span>), DJ Falkson (<span class="verify-hl">[VERIFY: OML reason]</span>), Wilma Johnson (<span class="verify-hl">[VERIFY: OML reason]</span>), Addeson Lehv (<span class="verify-hl">[VERIFY: OML reason]</span>), Gopi Malathi (<span class="verify-hl">[VERIFY: OML reason]</span>), Abraham Salcedo (<span class="verify-hl">[VERIFY: OML reason]</span>), Todd Stein (<span class="verify-hl">[VERIFY: OML reason]</span>), and Charles S. Warren (<span class="verify-hl">[VERIFY: OML reason]</span>).</p>
+              <p><strong>Community Board Members Absent (Excused):</strong> None. &nbsp;|&nbsp; <strong>Absent (Unexcused):</strong> Michael Anderson, Anthony Cohn, and John McClement.</p>
+              <p><strong>Total Board Member Attendance:</strong> 47 (of which 8 virtual)</p>
+              <p>Chair Valerie S. Mason called the meeting to order at 6:30 PM. <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=47" target="_blank" rel="noopener">YouTube Timestamp 0:47</a></p>
+
+              <h4>1. Public Session (Excerpt) <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=104" target="_blank" rel="noopener">YouTube Timestamp 1:44</a></h4>
+              <ul>
+                <li>Matt Bauer, representing Madison Avenue BID, shared updates on holiday lighting, the 40th annual Miracle on Madison event, new store openings, and a new printed map.</li>
+                <li>Rachel Skinner-O'Neill, representing New York Public Library, Webster Branch, announced the New York Public Library's Best Books of the Year selections and encouraged residents to visit the Webster Branch.</li>
+                <li>Hayley Battipaglia, representing Bluestone Lane, reported that Bluestone Lane removed its unpermitted outdoor dining setup and is pursuing proper permits alongside its indoor liquor license application. <span class="verify-hl">[VERIFY: confirm speaker name; transcript heard 'Kaylee Dattilo']</span></li>
+                <li>Dylan Jeronimo Kennedy spoke in favor of the Transportation Committee's Sammy's Law resolution to lower speed limits near district schools.</li>
+              </ul>
+
+              <h4>8. Election of 2027 Board Officers <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=4463" target="_blank" rel="noopener">YouTube Timestamp 1:14:23</a></h4>
+              <p class="doc-indent-1">Elections Committee Chair John G. Philips conducted roll-call elections for 2027 Board Officers. The Board elected three unopposed Secretaries (including Kimberly Selway and Sebastian Hallum Clarke; third secretary name pending verification from the Elections Committee record), Sacha Sellam as Second Vice Chair (unopposed), Craig Lader as First Vice Chair (unopposed), and Lindsey Cormack as Chair over Elizabeth Rose by a vote of 25-18 with 4 abstentions.</p>
+
+              <h4>9. Committee Reports and Action Items (Excerpt) <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=6427" target="_blank" rel="noopener">YouTube Timestamp 1:47:07</a></h4>
+              <h5>B. Landmarks Committee: Anthony Cohn, David Paul Helpern, and Jane Parshall, Co-Chairs <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=6673" target="_blank" rel="noopener">YouTube Timestamp 1:51:13</a></h5>
+
+              <div class="doc-indent-2">
+                <p><strong>Motion M413:</strong> The Board considered a substitute motion to approve the Landmarks Preservation Commission application for 130 East 80th Street (Individual Landmark), which had been recommended for disapproval at the November 2026 Landmarks Committee meeting:</p>
+                <p><strong>T384/Resolution R187:</strong> 130 East 80th Street (Individual Landmark), a Neoclassic building designed by Mott B. Schmidt constructed in 1927. Application is to request that the Landmarks Preservation Commission issue a favorable report to the City Planning Commission regarding the continuing maintenance program for the landmark in connection with a transfer of development rights pursuant to Section 75-42 of the Zoning Resolution.</p>
+                <div class="doc-motion-box">
+                  <p><strong>M413: Approve 130 East 80th Street LPC Application (Substitute Motion)</strong></p>
+                  <p class="doc-vote-fail">Motion Failed (16-21-2-2)</p>
+                  <p><strong>Yes (16):</strong> Bores, Borrero, Falkson, Farber, Hallum Clarke, Helpern, Hershenson, Krikler, Lader, Lehv, Michaels, Sellam, Squire, Stein, Warren, Weinberger</p>
+                  <p><strong>No (21):</strong> Angelos, Ashby, Avissar, Baron, Birnbaum, Camp, Coleman, Cormack, Husain, Mancuso, Meyerson, Parshall, Philips, Pope-Marshall, Price, Rose, Salcedo, Schneider, Seligson, Selway, Tamayo</p>
+                  <p><strong>Abstained (2):</strong> Fink, Slay &nbsp;|&nbsp; <strong>Not voting for cause (2):</strong> Mason, Wald</p>
+                </div>
+
+                <p><em>Followed chronologically by Motion M420 (Original Disapproval, Failed 16-21-1-2), a floor Motion to Table (Withdrawn, captured from transcript with a Review Queue flag), Motion M421 (Motion to Reconsider, Passed 23-16-0-2), and the final adoption vote:</em></p>
+
+                <div class="doc-motion-box">
+                  <p><strong>M423: Approve 130 East 80th Street LPC Application</strong></p>
+                  <p class="doc-vote-pass">Motion Passed (23-15-1-2)</p>
+                  <p><strong>Yes (23):</strong> Angelos, Avissar, Bores, Borrero, Falkson, Farber, Fink, Hallum Clarke, Helpern, Husain, Krikler, Lader, Lehv, Mancuso, Meyerson, Michaels, Philips, Sellam, Slay, Squire, Stein, Warren, Weinberger</p>
+                  <p><strong>No (15):</strong> Ashby, Baron, Birnbaum, Camp, Coleman, Hershenson, Parshall, Pope-Marshall, Price, Rose, Salcedo, Schneider, Seligson, Selway, Tamayo</p>
+                  <p><strong>Abstained (1):</strong> Cormack &nbsp;|&nbsp; <strong>Not voting for cause (2):</strong> Mason, Wald</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Transportation Committee -->
+          <div class="viewer-panel" id="panel-trans" role="tabpanel" aria-labelledby="tab-trans">
+            <div class="viewer-bar">
+              <div class="viewer-bar-left">
+                <span class="pill pill-green">Profile: transportation (substantive_narrative)</span>
+                <span>Dec 2, 2026 Discussion Draft + Nov 4, 2026 Stage 2 Resolution Sample</span>
+              </div>
+              <div>
+                <a href="samples/transportation-dec-2026.pdf" target="_blank" rel="noopener">Open full 3-page PDF</a>
+              </div>
+            </div>
+
+            <div class="doc-sheet">
+              <div class="doc-sheet-header">
+                <div class="doc-org">The City of New York &middot; Community Board 8 Manhattan</div>
+                <div class="doc-body-title">Transportation Committee &middot; MEETING MINUTES</div>
+                <div class="doc-sub">Wednesday, December 2, 2026 - 6:30 PM &middot; Conducted remotely via Zoom</div>
+              </div>
+
+              <p><strong>Present:</strong> Michele Jane Birnbaum, Lori Ann Bores, DJ Falkson, Sebastian Hallum Clarke, Craig Lader, Lavinia Mancuso, Judy Schneider, Charles S. Warren, Sam Weinberger<br />
+              <strong>Absent:</strong> Miles Fink, Paul Krikler, Gopi Malathi, Valerie S. Mason, John McClement, John G. Philips, Todd Stein<br />
+              <strong>Approximate Number of Public Attendees:</strong> 5</p>
+              <p>The meeting was called to order at 6:30 PM.</p>
+
+              <h4>Item 1: Discussion of Potential Strategies to Expand Curbside Access to Sidewalks for Passenger Drop-Off/Pick-Up Activity <a class="yt-link" href="https://youtu.be/sZ6Vpf18mTk?t=72" target="_blank" rel="noopener">YouTube Timestamp 1:12</a></h4>
+              <p>Co-Chairs Charles S. Warren and Craig Lader welcomed back NYCDOT Community Liaison Colleen Chattergoon, who returned to cover CB8M after Borough Planner Rafael Escano Quezada's retirement. Lader framed the discussion around passenger pickup and drop-off on crosstown streets, where buildings frequently request restricted zones for seniors and wheelchair users. Displaying a district map, he noted CB8M's existing Neighborhood Loading Zones (NLZs) sit almost entirely in the 70s and 90s, with only one near East 85th Street and East End Avenue and none in the 60s. He asked what curbside tools NYCDOT expects to advance beyond NLZs.</p>
+              <p>Chattergoon described NYCDOT's curb management work across roughly 6,300 street miles and three million parking spaces under the Office of Curb Management, established in April 2026. She reviewed four key tools: NLZs for active short-term residential loading, avenue truck loading zones, three-hour metered commercial parking, and permitted microhub pilots including an Amazon site on Third Avenue in the 90s. She reported 690 NLZs exist citywide, targeting narrow residential streets under 35 feet wide with dense housing while avoiding firehouses and precincts.</p>
+              <p>Several committee members supported expanding NLZs as a shared block-wide alternative to single-building no-standing zones. DJ Falkson cited Local Law 168 of 2021, which mandates annual citywide and neighborhood loading-zone targets, and asked whether NYCDOT is meeting those goals; Chattergoon agreed to check. Sebastian Hallum Clarke noted the feedback portal shows multiple requests in the 60s despite zero installed zones there, and requested a list of previously studied, approved, and denied CB8M sites so members can propose new locations without duplicating NYCDOT's work.</p>
+
+              <h4>Item 2: NYCDOT Updates (Excerpt) <a class="yt-link" href="https://youtu.be/sZ6Vpf18mTk?t=3286" target="_blank" rel="noopener">YouTube Timestamp 54:46</a></h4>
+              <ul>
+                <li><strong>East 63rd Street and Second Avenue (Ed Koch Queensboro Bridge Off-Ramp):</strong> A resident, Charles S. Warren, and Judy Schneider reported persistent congestion, horn honking, driver noncompliance, and undersized signage following NYCDOT's lane and split-signal changes. Chattergoon noted ongoing discussions with Manhattan Borough Commissioner Danielle Zuckerman and agreed to schedule a site visit with the project manager.</li>
+                <li><strong>Fifth Avenue (East 59th to East 96th Streets):</strong> Andrew Fine, Vice President of the East 86th Street Association, asked about Fifth Avenue's transit and bike lane priority designation in the new NYC Streets Plan. Chattergoon said no design exists yet and pledged full outreach to community boards, elected officials, and BIDs before any proposal advances.</li>
+              </ul>
+
+              <div class="doc-inset">
+                <div class="doc-inset-title">Stage 2 Resolution Synthesis Companion Example (Nov 4, 2026 Transportation Committee, Motion M399)</div>
+                <p style="font-family:var(--font-body);font-size:13px;color:#526173;margin-bottom:10px;">
+                  The December 2, 2026 session above had zero formal votes. When a policy committee adopts a motion, Stage 2 Tier 3 synthesis drafts formal <code>WHEREAS</code> and <code>THEREFORE, BE IT RESOLVED</code> clauses grounded in the debate and prior adopted CB8M resolutions, flagged for co-chair review:
+                </p>
+                <p class="doc-res-clause"><strong>WHEREAS,</strong> Sammy's Law, signed in April 2024, authorizes New York City to reduce speed limits to 15 miles per hour near schools; and</p>
+                <p class="doc-res-clause"><strong>WHEREAS,</strong> Community Board 8 Manhattan previously supported NYCDOT 15 MPH school slow zones for private schools in Resolutions R38 and R140; and</p>
+                <p class="doc-res-clause"><strong>WHEREAS,</strong> requesting individual NYCDOT proposals preserves Community Board 8 Manhattan's case-by-case oversight of street geometry, effective hours, and local traffic impacts;</p>
+                <p class="doc-res-clause"><strong>THEREFORE, BE IT RESOLVED,</strong> that Community Board 8 Manhattan calls on the New York City Department of Transportation (NYCDOT) to present proposals to Community Board 8 Manhattan to lower speed limits in front of as many schools in Community District 8 as possible, as soon as possible.</p>
+                <div class="doc-motion-box">
+                  <p><strong>Motion M399: Request NYCDOT Proposals to Lower Speed Limits in Front of Schools in Community District 8</strong></p>
+                  <p class="doc-vote-pass">Motion Passed (11-0-1-0)</p>
+                  <p><strong>Yes (11):</strong> Bores, Falkson, Hallum Clarke, Krikler, Lader, Mancuso, Mason, Pope-Marshall, Schneider, Warren, Weinberger &nbsp;|&nbsp; <strong>Abstained (1):</strong> Birnbaum</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Street Life Committee -->
+          <div class="viewer-panel" id="panel-sl" role="tabpanel" aria-labelledby="tab-sl">
+            <div class="viewer-bar">
+              <div class="viewer-bar-left">
+                <span class="pill pill-amber">Profile: street_life (resolution_focused)</span>
+                <span>Meeting: Dec 1, 2026 &middot; 7 Applications, 9 Motions</span>
+              </div>
+              <div>
+                <a href="samples/street-life-dec-2026.pdf" target="_blank" rel="noopener">Open full 6-page PDF</a>
+              </div>
+            </div>
+
+            <div class="doc-sheet">
+              <div class="doc-sheet-header">
+                <div class="doc-org">The City of New York &middot; Community Board 8 Manhattan</div>
+                <div class="doc-body-title">Street Life Committee | PUBLIC HEARING &middot; MEETING MINUTES</div>
+                <div class="doc-sub">Tuesday, December 1, 2026 - 6:30 PM &middot; Conducted remotely via Zoom</div>
+              </div>
+
+              <div class="doc-advisory">
+                PLEASE NOTE: The Street Life Committee recommends a Resolution to the full Community Board, which votes on a Resolution to be sent to the appropriate governing agency. These Resolutions are advisory; the decision of the governing agency is binding.
+              </div>
+
+              <p><strong>Resolutions for Approval:</strong><br />
+              <strong>Unanimous Approvals:</strong> T413 (1A) &nbsp;|&nbsp; <strong>Non-unanimous Approvals:</strong> T434 (1B); T442 (1C)<br />
+              <strong>Non-unanimous Disapprovals:</strong> T412 (2A); T436 (2B); T418 (2C); T437 (2D)</p>
+
+              <h4>1. Applications to the State Liquor Authority for Liquor Licenses</h4>
+              <p><em>Applications will only be approved based upon the applicants' agreement to the following stipulations (excerpt of 8 standard stipulations):</em></p>
+              <ul>
+                <li>Abide by the NYC bicycle laws and guidelines and make all reasonable efforts to ensure any third-party delivery service complies.</li>
+                <li>Not serve alcohol in any outdoor dining space (sidewalk cafe or roadway dining) beyond 10 PM, and cease use of any outdoor rear yard space no later than 10 PM.</li>
+                <li>Remove posted Street Life Committee meeting notices following the next applicable Full Board meeting.</li>
+              </ul>
+
+              <h5>A. T413: Calderwood LLC, dba The Hunterian, 413 East 70th Street (Between First Avenue and York Avenue) Corporate Change Application <a class="yt-link" href="https://youtu.be/Uk8ch8lTVAg?t=152" target="_blank" rel="noopener">YouTube Timestamp 2:32</a></h5>
+              <p class="doc-res-clause"><strong>WHEREAS</strong> this is a Corporate Change Application for an existing Liquor, Wine, Beer, and Cider license at a bar/pub establishment; and</p>
+              <p class="doc-res-clause"><strong>WHEREAS</strong> the existing principal, Michael Ferrie, is buying out minority investors to consolidate ownership with no proposed changes to the method of operation; and</p>
+              <p class="doc-res-clause"><strong>WHEREAS</strong> no members of the public appeared in opposition to the application and the Committee raised no objections or stipulations; therefore</p>
+              <p class="doc-res-clause"><strong>BE IT RESOLVED</strong> that the application is APPROVED.</p>
+              <div class="doc-motion-box">
+                <p><strong>Motion DRAFT-1: T413: Approve the Corporate Change Application for Calderwood LLC, dba The Hunterian</strong></p>
+                <p class="doc-vote-pass">Motion Passed Unanimously (11-0-0-0)</p>
+                <p><strong>Yes (11):</strong> Angelos, Cormack, Lehv, Meyerson, Parshall, Schneider (M.), Seligson, Sellam, Selway, Stein, Tamayo</p>
+              </div>
+
+              <h4>2. Applications to the Department of Transportation for a Roadway or Sidewalk Caf&eacute;</h4>
+              <h5>A. T412: Shoo Shoo East LLC, dba Shoo Shoo, 1477 Second Avenue (Between East 76th Street and East 77th Street) Year-Round Roadway Caf&eacute;, 36 Tables and 72 Chairs <a class="yt-link" href="https://youtu.be/Uk8ch8lTVAg?t=612" target="_blank" rel="noopener">YouTube Timestamp 10:12</a></h5>
+              <p class="doc-indent-1">Addeson Lehv made a motion to approve the application as presented, seconded by Kimberly Selway, which failed by a vote of 6 in favor, 7 opposed, and 0 abstentions (Motion DRAFT-4, <strong>Failed 6-7-0-0</strong>). Following the failed approval motion, the committee adopted a disapproval resolution:</p>
+              <p class="doc-res-clause"><strong>WHEREAS</strong> the proposed 60-foot caf&eacute; comprises a 20-foot and a 40-foot section, operating until 10:00 p.m. daily, alongside 26 tables and 70 seats indoors; and</p>
+              <p class="doc-res-clause"><strong>WHEREAS</strong> committee members objected that an unheated year-round roadway structure would remain a street obstruction for all 12 months even when not in use; therefore</p>
+              <p class="doc-res-clause"><strong>BE IT RESOLVED</strong> that the application is DISAPPROVED.</p>
+              <div class="doc-motion-box">
+                <p><strong>Motion DRAFT-5: T412: Disapprove the Year-Round Roadway Caf&eacute; Application for Shoo Shoo East LLC, dba Shoo Shoo</strong></p>
+                <p class="doc-vote-pass">Motion Passed (7-6-0-0)</p>
+                <p><strong>Yes (7):</strong> Cormack, Mason, Parshall, Schneider (M.), Seligson, Sellam, Stein &nbsp;|&nbsp; <strong>No (6):</strong> Angelos, Fink, Lehv, Meyerson, Selway, Tamayo</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Reviewer Queue & QA Flags -->
+          <div class="viewer-panel" id="panel-rq" role="tabpanel" aria-labelledby="tab-rq">
+            <div class="viewer-bar">
+              <div class="viewer-bar-left">
+                <span class="pill pill-amber">Severity-Ranked Verification Queue</span>
+                <span>Real sanitized flags across Full Board, Transportation, and Street Life runs</span>
+              </div>
+              <div>
+                <span>Designed so a human reviewer verifies edge cases in minutes, not hours</span>
+              </div>
+            </div>
+
+            <div class="rq-group">
+              <div class="rq-group-head">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+                <h4>Must Resolve Before Publishing (Missing Records, Unplaced Actions, or Tally Conflicts)</h4>
+              </div>
+
+              <div class="rq-item is-critical">
+                <div class="rq-item-top">
+                  <span class="rq-cat">ATTENDANCE</span>
+                  <span class="rq-source">Street Life Committee (Dec 1, 2026 initial live pass)</span>
+                </div>
+                No attendance records existed in Airtable for this meeting when the draft ran. Rather than silently marking every committee member absent, AutoMinutes paused false absences and surfaced the spoken headcount for staff entry.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/Uk8ch8lTVAg?t=112" target="_blank" rel="noopener">YouTube 1:52</a>
+                  <span>Transcript cue: <em>"by my count, we have eight members present."</em> (verified)</span>
+                </div>
+              </div>
+
+              <div class="rq-item is-critical">
+                <div class="rq-item-top">
+                  <span class="rq-cat">TALLY</span>
+                  <span class="rq-source">Transportation Committee (Nov 4, 2026, Motion M399)</span>
+                </div>
+                Spoken roll call named 11 committee members with 1 abstention (implying 10-0-1-0), whereas Airtable recorded <strong>Motion Passed (11-0-1-0)</strong> (12 voting members). Flagged so staff verify whether an additional member voted Yes before Full Board transmittal.
+                <div class="rq-evidence">
+                  <span>Deterministic Airtable vs. Transcript Tally Cross-Check</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rq-group">
+              <div class="rq-group-head">
+                <span class="sev-badge sev-verify">VERIFY</span>
+                <h4>Confirm Against Video or Official Records (OML Grounds, Phonetic Guard, Live Vote Switches, Drafted Resolutions)</h4>
+              </div>
+
+              <div class="rq-item is-verify">
+                <div class="rq-item-top">
+                  <span class="rq-cat">GOVERNANCE</span>
+                  <span class="rq-source">Full Board (Nov 18, 2026)</span>
+                </div>
+                Executive Session was entered before the public stream ended without stating a statutory ground under NY Public Officers Law Section 105 aloud, and adjournment time was not announced on video (estimated 9:17 PM from stream end).
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=9965" target="_blank" rel="noopener">YouTube 2:46:05</a>
+                  <span>Transcript cue: <em>"Okay, we're going to move to executive session."</em> (verified)</span>
+                </div>
+              </div>
+
+              <div class="rq-item is-verify">
+                <div class="rq-item-top">
+                  <span class="rq-cat">SPEAKER</span>
+                  <span class="rq-source">Full Board (Nov 18, 2026 &middot; Phonetic Similarity Guard)</span>
+                </div>
+                Possible colleague-for-registrant substitution detected: spoken transcript name <code>Kaylee Dattilo</code> mapped to registrant <code>Hayley Battipaglia</code> with phonetic similarity <code>0.40 &lt; 0.52</code>. Flagged for quick video confirmation.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=1880" target="_blank" rel="noopener">YouTube 31:20</a>
+                  <span>Transcript cue: <em>"I'm here as a representative from Bluestone Lane"</em> (verified)</span>
+                </div>
+              </div>
+
+              <div class="rq-item is-verify">
+                <div class="rq-item-top">
+                  <span class="rq-cat">TALLY</span>
+                  <span class="rq-source">Full Board (Nov 18, 2026, Motion M413)</span>
+                </div>
+                Live floor vote change reconciled automatically: initial spoken tally <code>15-21-3-2</code> shifted to <code>16-21-2-2</code> after a board member changed their vote to Yes aloud at the end of roll call, matching Airtable finalized <code>16-21-2-2</code>.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=7119" target="_blank" rel="noopener">YouTube 1:58:39</a>
+                  <span>Transcript cue: <em>"I'd like to make a substitute motion to approve the proposal as presented."</em> (verified)</span>
+                </div>
+              </div>
+
+              <div class="rq-item is-verify">
+                <div class="rq-item-top">
+                  <span class="rq-cat">RESOLUTION_DRAFT</span>
+                  <span class="rq-source">Street Life Committee (Dec 1, 2026, T434 Dorrians)</span>
+                </div>
+                Co-chair review required on Stage 2 drafted resolution: recording misheard outdoor closing time as <code>"10 a.m."</code> whereas the application lists <code>10:00 PM</code> daily. Draft uses 10:00 PM and flags missing DOT permit serial number from unreadable OCR scan.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/Uk8ch8lTVAg?t=332" target="_blank" rel="noopener">YouTube 5:32</a>
+                  <span>Transcript cue: <em>"The seating will close by 10 a.m."</em> (verified)</span>
+                </div>
+              </div>
+
+              <div class="rq-item is-verify">
+                <div class="rq-item-top">
+                  <span class="rq-cat">TRANSCRIPT_GAP</span>
+                  <span class="rq-source">Transportation Committee (Dec 2, 2026)</span>
+                </div>
+                Verify spoken NYCDOT correspondence reference number (<code>DOT-W2K7</code>, filed November 3 for missing East 62nd Street bike-lane delineators) before publication.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/sZ6Vpf18mTk?t=4632" target="_blank" rel="noopener">YouTube 1:17:12</a>
+                  <span>Transcript cue: <em>"W as in whiskey 2 k as in kilo 7"</em> (verified)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rq-group">
+              <div class="rq-group-head">
+                <span class="sev-badge sev-info">INFO</span>
+                <h4>Audit Context &amp; Non-Blocking Notes</h4>
+              </div>
+
+              <div class="rq-item is-info">
+                <div class="rq-item-top">
+                  <span class="rq-cat">SPEAKER</span>
+                  <span class="rq-source">Full Board (Nov 18, 2026)</span>
+                </div>
+                State Senator Liz Krueger's representative was not named aloud during Elected Officials' Reports, but was cross-referenced from an earlier introduction in the transcript as Audrey Tannen for staff verification.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/BmournL8nxQ?t=2965" target="_blank" rel="noopener">YouTube 49:25</a>
+                </div>
+              </div>
+
+              <div class="rq-item is-info">
+                <div class="rq-item-top">
+                  <span class="rq-cat">GOVERNANCE</span>
+                  <span class="rq-source">Transportation Committee (Dec 2, 2026)</span>
+                </div>
+                Airtable listed Topic T408 (marked Pending Staff Review), which was not on the official agenda and was not heard at this meeting; surfaced so staff can confirm scheduling for a future agenda.
+                <div class="rq-evidence">
+                  <a class="yt-link" href="https://youtu.be/sZ6Vpf18mTk?t=72" target="_blank" rel="noopener">YouTube 1:12</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works">
+        <h2>3. How AutoMinutes Works</h2>
+        <p>
+          AutoMinutes strictly separates <strong>probabilistic transcript extraction</strong> from <strong>deterministic governance grounding</strong>. Language models summarize discussion and draft structured resolution clauses from verified evidence, while deterministic Python modules control dates, attendance, roll-call tallies, sorted voter lists, privacy filtering, and official CB8M letterhead rendering.
+        </p>
+
+        <div class="diagram-wrap" role="img" aria-label="AutoMinutes for CB8M end-to-end architecture diagram showing read-only inputs, 3-tier transcript cascade with local Whisper, grounded styleguide drafting engine, editable draft.json, deterministic DOCX and PDF exporters, severity-ranked review queue, and gated delivery with git archiving">
+          <svg viewBox="0 0 980 420" width="980" height="420" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f2a4a" />
+              </marker>
+              <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b3801c" />
+              </marker>
+            </defs>
+
+            <!-- Column Headings -->
+            <text x="148" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#526173" letter-spacing="0.08em">1. READ-ONLY INPUTS</text>
+            <text x="488" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#526173" letter-spacing="0.08em">2. GROUNDED DRAFTING ENGINE</text>
+            <text x="822" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#526173" letter-spacing="0.08em">3. DETERMINISTIC OUTPUTS &amp; GATES</text>
+
+            <!-- INPUT 1: Airtable Read-Only -->
+            <rect x="14" y="38" width="268" height="106" rx="5" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.6" />
+            <rect x="14" y="38" width="268" height="24" rx="5" fill="#0f2a4a" />
+            <rect x="14" y="54" width="268" height="8" fill="#0f2a4a" />
+            <text x="26" y="54" font-size="11.5" font-weight="700" fill="#ffffff">Airtable Read-Only Governance (GET)</text>
+            <text x="26" y="79" font-size="11" fill="#162336">&bull; Events, Attendance, Dated Rosters</text>
+            <text x="26" y="96" font-size="11" fill="#162336">&bull; Motions M###, Tallies &amp; Voter Lists</text>
+            <text x="26" y="113" font-size="11" fill="#162336">&bull; Non-PII Topics &amp; 5-Field Entity Glossary</text>
+            <text x="26" y="130" font-size="10.5" fill="#166534" font-weight="600">Zero emails, phones, or home addresses</text>
+
+            <!-- INPUT 2: 3-Tier Transcript Cascade + Whisper -->
+            <rect x="14" y="158" width="268" height="132" rx="5" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.6" />
+            <rect x="14" y="158" width="268" height="24" rx="5" fill="#0f2a4a" />
+            <rect x="14" y="174" width="268" height="8" fill="#0f2a4a" />
+            <text x="26" y="174" font-size="11.5" font-weight="700" fill="#ffffff">3-Tier Transcript Cascade + Whisper</text>
+            <text x="26" y="199" font-size="11" fill="#162336">1. Local .vtt Cache (0 API credits)</text>
+            <text x="26" y="216" font-size="11" fill="#162336">2. Supadata Native Captions (1 credit)</text>
+            <text x="26" y="233" font-size="11" fill="#162336">3. Block Party MCB8 Automatic Fallback</text>
+            <text x="26" y="250" font-size="11" fill="#162336">4. Local Streaming Whisper (5-min chunks)</text>
+            <text x="26" y="274" font-size="10.5" fill="#92400e" font-weight="600">Pre-flight completeness check + auto audio delete</text>
+
+            <!-- INPUT 3: PDF / OCR Materials -->
+            <rect x="14" y="304" width="268" height="92" rx="5" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.6" />
+            <rect x="14" y="304" width="268" height="24" rx="5" fill="#0f2a4a" />
+            <rect x="14" y="320" width="268" height="8" fill="#0f2a4a" />
+            <text x="26" y="320" font-size="11.5" font-weight="700" fill="#ffffff">PDF / OCR Materials &amp; Prior Resolutions</text>
+            <text x="26" y="345" font-size="11" fill="#162336">&bull; Agenda &amp; Application PDFs (pypdf)</text>
+            <text x="26" y="362" font-size="11" fill="#162336">&bull; Scanned-page OCR (pypdfium2/RapidOCR)</text>
+            <text x="26" y="379" font-size="11" fill="#162336">&bull; Prior adopted resolutions (anti-leakage)</text>
+
+            <!-- Arrows: Inputs -> Engine -->
+            <path d="M 282 91 L 348 160" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+            <path d="M 282 224 L 348 224" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+            <path d="M 282 350 L 348 286" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+
+            <!-- CENTER: Grounded Styleguide Drafting Engine -->
+            <rect x="352" y="64" width="272" height="296" rx="6" fill="#f7f4ee" stroke="#c9962c" stroke-width="2.2" />
+            <rect x="352" y="64" width="272" height="30" rx="6" fill="#0f2a4a" />
+            <rect x="352" y="84" width="272" height="10" fill="#0f2a4a" />
+            <text x="488" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Grounded Styleguide Drafting Engine</text>
+
+            <!-- Sub-box A inside center -->
+            <rect x="366" y="108" width="244" height="68" rx="4" fill="#ffffff" stroke="#d0d7e2" stroke-width="1.2" />
+            <text x="378" y="126" font-size="11.2" font-weight="700" fill="#0f2a4a">Stage 1: Structured Proceedings</text>
+            <text x="378" y="143" font-size="10.5" fill="#334155">25 CB8M styleguide profiles, JSON schema</text>
+            <text x="378" y="159" font-size="10.5" fill="#334155">validation, 1-retry repair, phonetic guard</text>
+
+            <!-- Sub-box B inside center -->
+            <rect x="366" y="188" width="244" height="68" rx="4" fill="#ffffff" stroke="#d0d7e2" stroke-width="1.2" />
+            <text x="378" y="206" font-size="11.2" font-weight="700" fill="#0f2a4a">Stage 2: Committee Resolution Synthesis</text>
+            <text x="378" y="223" font-size="10.5" fill="#334155">4 synthesis tiers (templated, dossier/OCR,</text>
+            <text x="378" y="239" font-size="10.5" fill="#334155">policy, non-resolution) + chair review flag</text>
+
+            <!-- Sub-box C inside center -->
+            <rect x="366" y="268" width="244" height="78" rx="4" fill="#ecfdf3" stroke="#166534" stroke-width="1.3" />
+            <text x="378" y="286" font-size="11.2" font-weight="700" fill="#166534">Deterministic Reconciliation Layer</text>
+            <text x="378" y="303" font-size="10.5" fill="#162336">Locks Airtable tallies, voter lists &amp; dates;</text>
+            <text x="378" y="319" font-size="10.5" fill="#162336">catches unplaced motions, live vote flips,</text>
+            <text x="378" y="335" font-size="10.5" fill="#162336">and missing attendance automatically</text>
+
+            <!-- Arrows: Engine -> Outputs -->
+            <path d="M 624 132 L 682 86" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+            <path d="M 624 214 L 682 182" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+            <path d="M 624 268 L 682 268" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+            <path d="M 624 318 L 682 356" fill="none" stroke="#0f2a4a" stroke-width="1.7" marker-end="url(#arrow)" />
+
+            <!-- OUTPUT 1: draft.json + fast re-render -->
+            <rect x="686" y="38" width="280" height="78" rx="5" fill="#fffbeb" stroke="#c9962c" stroke-width="1.6" />
+            <text x="700" y="59" font-size="11.5" font-weight="700" fill="#92400e">Editable Intermediate: draft.json</text>
+            <text x="700" y="77" font-size="10.8" fill="#162336">Human edits re-render via CLI in &lt; 1s</text>
+            <text x="700" y="94" font-size="10.8" fill="#162336">Zero AI calls &middot; Phase 2 Web UI target</text>
+
+            <!-- Loop arrow draft.json -> DOCX/PDF -->
+            <path d="M 826 116 L 826 134" fill="none" stroke="#b3801c" stroke-width="1.6" marker-end="url(#arrow-gold)" />
+
+            <!-- OUTPUT 2: Official DOCX / PDF / MD -->
+            <rect x="686" y="138" width="280" height="82" rx="5" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.6" />
+            <text x="700" y="159" font-size="11.5" font-weight="700" fill="#0f2a4a">Deterministic DOCX / PDF / MD</text>
+            <text x="700" y="177" font-size="10.8" fill="#162336">&bull; CB8M 3-col letterhead, NYC seal, Page X/Y</text>
+            <text x="700" y="194" font-size="10.8" fill="#162336">&bull; Clickable YouTube links &amp; 5-tier outline</text>
+            <text x="700" y="210" font-size="10.4" fill="#166534" font-weight="600">Clean mode strips all [VERIFY:] markers</text>
+
+            <!-- OUTPUT 3: Severity-Ranked Review Queue -->
+            <rect x="686" y="232" width="280" height="74" rx="5" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.6" />
+            <text x="700" y="253" font-size="11.5" font-weight="700" fill="#0f2a4a">Severity-Ranked Review Queue</text>
+            <text x="700" y="271" font-size="10.8" fill="#162336">CRITICAL / VERIFY / INFO checklists</text>
+            <text x="700" y="288" font-size="10.8" fill="#162336">Exact transcript lines &amp; YouTube links</text>
+
+            <!-- OUTPUT 4: Gated Delivery & Git Archive -->
+            <rect x="686" y="318" width="280" height="82" rx="5" fill="#0f2a4a" stroke="#0f2a4a" stroke-width="1.6" />
+            <text x="700" y="339" font-size="11.5" font-weight="700" fill="#f7f4ee">Gated Delivery &amp; Git Archive</text>
+            <text x="700" y="357" font-size="10.6" fill="#e2e8f0">&bull; Emails .docx only (test/live + dry-run gates)</text>
+            <text x="700" y="373" font-size="10.6" fill="#e2e8f0">&bull; Exclusive state.lock + 24h stall alerts</text>
+            <text x="700" y="389" font-size="10.6" fill="#f0c869">&bull; Auto-archives transcripts &amp; sent drafts</text>
+          </svg>
+          <div class="diagram-caption">
+            End-to-end AutoMinutes architecture: strictly read-only governance inputs on the left, grounded two-stage extraction plus deterministic reconciliation in the center, and auditable letterhead outputs, review queues, and safety-gated delivery on the right.
+          </div>
+        </div>
+
+        <h3>Five Technical Pillars</h3>
+
+        <div class="pillar-list">
+          <article class="pillar-card">
+            <div class="pillar-num">1</div>
+            <div class="pillar-body">
+              <h3>Deterministic Airtable Grounding</h3>
+              <p>
+                Airtable is the sole authority for official meeting metadata, local <code>America/New_York</code> dates and times, dynamically resolved Board Chair and District Manager letterhead names as of the meeting date, attendance buckets and totals, and every <code>Motion M###</code> or <code>T###/Resolution R###</code> outcome, tally, and alphabetically sorted voter list.
+              </p>
+              <p>
+                The AI model never invents or alters vote counts. If an Airtable motion is not matched to a chronological floor section, a deterministic safety net appends it under <code>Unplaced Airtable Motions</code> with a <code>CRITICAL</code> flag so zero formal actions can be silently dropped. Likewise, empty Airtable attendance raises a <code>CRITICAL</code> flag rather than falsely marking members absent, and live floor vote switches (up to 2 votes with equal total cast) are reconciled transparently into a <code>VERIFY</code> item.
+              </p>
+              <div class="pillar-tags">
+                <span class="pill">Read-Only GET</span>
+                <span class="pill">Zero Silent Drops</span>
+                <span class="pill">Exact Sorted Roll Calls</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">2</div>
+            <div class="pillar-body">
+              <h3>Resilient Transcript Pipeline (+ Local Streaming Whisper)</h3>
+              <p>
+                Transcript acquisition cascades through four durable tiers so reruns spend zero API credits and missing or delayed YouTube auto-captions never stall minutes delivery: (1) local <code>.vtt</code> cache, (2) Supadata native YouTube captions (1 credit, no costly cloud audio fallback), (3) Block Party <code>MCB8</code> automatic fallback, and (4) a local streaming <code>faster-whisper</code> queue (<code>small.en</code>, <code>int8</code>) seeded with a bounded public-roster vocabulary prompt.
+              </p>
+              <p>
+                On low-memory servers (2 GB RAM), the transcriber streams 5-minute mono 16 kHz PyAV chunks (~1.28 GB peak RSS at 4.85x realtime), writes atomic <code>.vtt</code> files, and deletes temporary audio immediately upon completion. Before any AI call runs, a pre-flight completeness check inspects transcript duration and motion keyword coverage, evicting clipped YouTube auto-captions and automatically queuing full local Whisper transcription.
+              </p>
+              <div class="pillar-tags">
+                <span class="pill">Local Cache First</span>
+                <span class="pill">4.85x Realtime Whisper</span>
+                <span class="pill">Auto Temp-Audio Deletion</span>
+                <span class="pill">Clipped-Caption Rejection</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">3</div>
+            <div class="pillar-body">
+              <h3>25 Committee Styleguides &amp; Stage 2 Resolution Synthesis</h3>
+              <p>
+                Grounded in a forensic audit of 107 published CB8M minutes documents, 25 structured profiles (Full Board plus all 24 standing committees, governance committees, and task forces) preserve each body's established layout while applying CB8M's standardized Nov 2026 Meeting Manager roll-call format and clickable <code>[YouTube Timestamp]</code> links across Markdown, Word, and PDF.
+              </p>
+              <p>
+                For committee meetings where formal resolution prose has not yet been written, parallel Stage 2 synthesis routes each motion across four tiers: templated fast-path for routine Street Life and Street Fairs approvals, technical dossier synthesis for Landmarks and Zoning (with automatic local OCR fallback via <code>pypdfium2 + RapidOCR</code> on scanned application drawings), bespoke policy synthesis for Transportation and Parks grounded in prior adopted CB8M resolutions, and pass-through for non-resolution governance committees. Every AI-drafted resolution carries a mandatory <code>VERIFY</code> flag and a yellow-highlighted co-chair review banner in review Word drafts.
+              </p>
+              <div class="pillar-tags">
+                <span class="pill">25 Body Profiles</span>
+                <span class="pill">4 Synthesis Tiers</span>
+                <span class="pill">Scanned-PDF OCR Fallback</span>
+                <span class="pill">Mandatory Co-Chair Review Banner</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">4</div>
+            <div class="pillar-body">
+              <h3>Strict Privacy &amp; Anti-Leakage Firewalls</h3>
+              <p>
+                Runtime spelling accuracy for elected officials, agency liaisons, and board members is grounded through a strict 5-field allowlist (<code>name</code>, <code>title</code>, <code>organization</code>, <code>orgType</code>, <code>category</code>) enforced both at the Airtable <code>fields[]</code> query boundary and in client-side sanitization. Personal emails, phone numbers, office extensions, home addresses, and private notes never enter LLM prompts or generated artifacts.
+              </p>
+              <p>
+                Sanitized registration lists expose only public speaker name, public session topic, and affiliation, guarded by a phonetic similarity check (<code>&lt; 0.52</code> emits a <code>VERIFY</code> <code>SPEAKER</code> flag so a colleague speaking on behalf of a registrant is never silently misattributed). Prior-resolution lookups exclude current and future meetings to prevent leakage, and clean publication mode strips every <code>[VERIFY:]</code> marker and internal note automatically.
+              </p>
+              <div class="pillar-tags">
+                <span class="pill pill-green">5-Field Non-PII Glossary</span>
+                <span class="pill pill-green">Phonetic Speaker Guard</span>
+                <span class="pill pill-green">Clean Publication Stripping</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">5</div>
+            <div class="pillar-body">
+              <h3>Safe Scheduled Operation, &lt;1s Re-Rendering &amp; Phase 2 Web UI</h3>
+              <p>
+                Every drafting pass writes a structured <code>draft.json</code>. After human edits, <code>autominutes-cb8m render</code> deterministically regenerates official CB8M Word (<code>.docx</code>), vector PDF (<code>.pdf</code>), and Markdown outputs in under one second with zero AI calls, preserving 5-tier outline indentation, <code>keep_with_next</code> pagination guards, and <code>Page X of Y</code> footers.
+              </p>
+              <p>
+                Scheduled runs enforce three independent delivery gates (<code>mode: "test"</code> hard-locked to test recipients, explicit <code>sending_enabled</code>, and <code>--dry-run</code>), exclusive <code>fcntl.flock</code> locking (<code>state.lock</code>), deduplicated 24-hour stall and transcription-failure alerts, and automatic scoped git archiving of complete source transcripts and live-sent drafts. Scheduled review emails attach only the Word draft alongside a concise plain-English Review Queue. Planned <strong>Phase 2</strong> adds a thin browser UI over the exact same engine so staff and co-chairs can pick a meeting, resolve flagged items inline against <code>draft.json</code>, and export clean publication files in one click.
+              </p>
+              <div class="pillar-tags">
+                <span class="pill">&lt;1s Deterministic Render</span>
+                <span class="pill">Test-Mode Isolation</span>
+                <span class="pill">24h Stall Alerts</span>
+                <span class="pill">Auto Git Archive</span>
+                <span class="pill pill-blue">Phase 2 Web UI Planned</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="styleguides">
+        <h2>4. Complete 25-Profile CB8M Styleguide Coverage</h2>
+        <p>
+          Rather than forcing every committee into one generic summary template, AutoMinutes models all 25 active CB8M bodies (plus automatic joint-committee detection) across five narrative detail levels and four resolution synthesis tiers.
+        </p>
+
+        <details class="matrix-details">
+          <summary>View all 25 CB8M styleguide profiles (Full Board + 24 committees and task forces)</summary>
+          <div class="table-scroll table-scroll-tall">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>CB8M Body</th>
+                  <th>Detail Level</th>
+                  <th>Key Format Rules</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Full Board &amp; Joint Full Board / Land Use</strong></td>
+                  <td><code>minimal_video_linked</code></td>
+                  <td class="wrap">Chronological video-linked record (&le;22 words per Public Session speaker), 5-tier outline, zero debate recaps on voted motions.</td>
+                </tr>
+                <tr>
+                  <td><strong>Street Life Committee</strong></td>
+                  <td><code>resolution_focused</code></td>
+                  <td class="wrap">Advisory notice, outcome-grouped index, dual stipulations (SLA/DOT + OCM), agency-grouped lettered <code>WHEREAS / BE IT RESOLVED</code> items, Layovers section.</td>
+                </tr>
+                <tr>
+                  <td><strong>Landmarks Committee</strong></td>
+                  <td><code>resolution_focused</code></td>
+                  <td class="wrap">2-paragraph LPC advisory, post-attendance index, full architectural headings, 10 to 30+ technical <code>WHEREAS</code> clauses carrying the complete record.</td>
+                </tr>
+                <tr>
+                  <td><strong>Street Fairs Committee</strong></td>
+                  <td><code>resolution_focused</code></td>
+                  <td class="wrap">SAPO advisory, outcome-grouped index, corridor/date/hours headers, crisp templated approval or grounded disapproval resolutions.</td>
+                </tr>
+                <tr>
+                  <td><strong>Land Use Committee (Committee of the Whole)</strong></td>
+                  <td><code>resolution_focused</code></td>
+                  <td class="wrap">Full 4-bucket Board attendance, numbered ULURP/BSA/zoning headings, lettered resolution conditions (A, B, ...) and distinct substitute motions.</td>
+                </tr>
+                <tr>
+                  <td><strong>Transportation Committee</strong></td>
+                  <td><code>substantive_narrative</code></td>
+                  <td class="wrap">2 to 4 thematic prose paragraphs per item, bulleted NYCDOT updates, combined Old and New Business, formal <code>WHEREAS / THEREFORE, BE IT RESOLVED</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Zoning, Development, and Housing Committee</strong></td>
+                  <td><code>substantive_narrative</code></td>
+                  <td class="wrap">Preserves ULURP/BSA/ZR citations, FAR/bulk/height/AMI/unit-mix metrics, topical subheadings, and lettered Q&amp;A highlights.</td>
+                </tr>
+                <tr>
+                  <td><strong>Roosevelt Island Committee</strong></td>
+                  <td><code>substantive_narrative</code></td>
+                  <td class="wrap">Standing skeleton (RIOC, Library, Community Updates, Topic presentations), past-tense bulleted updates, and dedicated Community Q&amp;A.</td>
+                </tr>
+                <tr>
+                  <td><strong>Women and Families Committee</strong></td>
+                  <td><code>substantive_narrative</code></td>
+                  <td class="wrap">Framing intro, speaker roster, concise initiative overview, sequential speaker profiles with verified metrics, and thematic Q&amp;A.</td>
+                </tr>
+                <tr>
+                  <td><strong>Vendor Task Force</strong></td>
+                  <td><code>substantive_narrative</code></td>
+                  <td class="wrap">Names agency presenters (SBS/OSVS, DOHMH, DSNY, NYPD, Parks/PEP), enforcement metrics, and grouped constituent concerns.</td>
+                </tr>
+                <tr>
+                  <td><strong>Social Justice Committee</strong></td>
+                  <td><code>policy_brief</code></td>
+                  <td class="wrap">Deep policy-brief minutes (2 to 4 pages) with Presenter lines, bold topical subheadings, and anonymous Question/Response pairs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Youth, Education, and Libraries Committee</strong></td>
+                  <td><code>structured_outline</code></td>
+                  <td class="wrap">Structured lettered outline (a., b., c.) covering DOE/SCA/CEC2/NYPL/DYCD briefings, parent/board themes, and follow-up commitments.</td>
+                </tr>
+                <tr>
+                  <td><strong>Rules &amp; By-Laws Committee</strong></td>
+                  <td><code>legal_outline</code></td>
+                  <td class="wrap">Impersonal legal outline quoting exact Bylaw Article/Section amendment wording (no <code>WHEREAS</code> clauses) plus roll-call votes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Parks and Waterfront Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">1 to 3 concise third-person paragraphs on scope, timelines, and agency commitments plus standing NYC Parks manager reports.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sanitation and Environment Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Setup paragraph plus bulleted discussion points on DSNY operations, containerization, composting, rat mitigation, and resiliency.</td>
+                </tr>
+                <tr>
+                  <td><strong>Budget Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Crisp paragraphs preserving FY rankings, dollar figures, and IBO/OMB data, plus clean Executive Session notation for personnel budget.</td>
+                </tr>
+                <tr>
+                  <td><strong>Small Business Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Concise topic headings (stripping promotional flyer blurbs), 2 to 4 cohesive thematic third-person paragraphs, and thematic Q&amp;A.</td>
+                </tr>
+                <tr>
+                  <td><strong>Arts Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">1 to 2 concise paragraphs on exhibition logistics, venues, submissions, deadlines, and joint Communications items.</td>
+                </tr>
+                <tr>
+                  <td><strong>Communications Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Cohesive thematic paragraphs and brainstorm bullets; formal resolutions on substantive items, title-only blocks on procedural motions.</td>
+                </tr>
+                <tr>
+                  <td><strong>Voting Reform &amp; Charter Revision Task Force</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Explicit non-partisan scope note when stated; balanced summaries of ballot language, Yes vs. No effects, and grouped Q&amp;A.</td>
+                </tr>
+                <tr>
+                  <td><strong>Veterans Committee</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Names VA/DVS/nonprofit presenters with concise paragraphs and structured bullets on veteran benefits, eligibility, and Q&amp;A.</td>
+                </tr>
+                <tr>
+                  <td><strong>Health, Seniors, and Social Services Committee</strong></td>
+                  <td><code>ultra_brief</code></td>
+                  <td class="wrap">1-page executive summary (~180 to 350 words total); on large hearings, 3 to 5 question-theme bullets plus balanced anonymous summary sentences.</td>
+                </tr>
+                <tr>
+                  <td><strong>Executive Committee</strong></td>
+                  <td><code>ultra_brief</code></td>
+                  <td class="wrap">Terse numbered board-operations items and dedicated Executive Session notation citing NY OML Section 105 ground.</td>
+                </tr>
+                <tr>
+                  <td><strong>Elections Committee</strong></td>
+                  <td><code>ultra_brief</code></td>
+                  <td class="wrap">Procedural By-Laws compliance note deferring Q&amp;A to YouTube recording plus alphabetical candidate slate grouped by board office.</td>
+                </tr>
+                <tr>
+                  <td><strong>Fallback / Ad-Hoc Committees</strong></td>
+                  <td><code>concise_narrative</code></td>
+                  <td class="wrap">Clean 1 to 2 paragraph neutral summary per item plus grounded <code>WHEREAS / THEREFORE, BE IT RESOLVED</code> on voted motions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes
+      </div>
+      <div>
+        Official board website: <a href="https://cb8m.com" target="_blank" rel="noopener">cb8m.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.viewer-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.viewer-panel'));
+
+      function activateTab(nextTab, moveFocus) {
+        tabs.forEach(function (tab) {
+          var isSelected = tab === nextTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          var matches = panel.id === nextTab.getAttribute('aria-controls');
+          panel.classList.toggle('active', matches);
+        });
+        if (moveFocus) {
+          nextTab.focus();
+        }
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activateTab(tabs[(idx + 1) % tabs.length], true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            activateTab(tabs[0], true);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            activateTab(tabs[tabs.length - 1], true);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CB8M Resolution Outcomes: Effectiveness Study &amp; Automation Proposal | cb8m.sebthedev.com</title>
+  <title>CB8M Resolution Outcomes &amp; Effectiveness Hub | cb8m.sebthedev.com</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -18,8 +18,8 @@
   <div class="notice-strip">
     <div class="notice-strip-inner">
       <div>
-        <span class="notice-tag">Personal Concept &amp; Study</span>
-        Prepared by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary) for discussion. Not an official CB8M publication or adopted board position.
+        <span class="notice-tag">Personal Workspace</span>
+        Personal concepts, prototypes, and data analyses by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website or adopted position unless explicitly noted.
       </div>
     </div>
   </div>
@@ -30,10 +30,11 @@
         <span class="brand-title">cb8m.sebthedev.com</span>
         <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary navigation">
         <a href="/">All Projects</a>
+        <a href="/autominutes/">AutoMinutes</a>
         <a href="/resolution-outcomes/" class="active">Resolution Outcomes</a>
-        <a href="/nlz-proposal/">Loading Zones Proposal</a>
+        <a href="/nlz-proposal/">Loading Zones</a>
       </nav>
     </div>
   </header>
@@ -42,30 +43,96 @@
     <div class="breadcrumb"><a href="/">Home</a> / Resolution Outcomes</div>
 
     <section class="hero">
-      <div class="kicker">23-Year Empirical Study (2003 to 2026) &amp; Production Proposal</div>
-      <h1>CB8M Resolution Outcomes: What Works &amp; How to Track It Automatically</h1>
+      <div class="kicker">23-Year Empirical Audit (2003 to 2026) &middot; Project Hub</div>
+      <h1>CB8M Resolution Outcomes &amp; Effectiveness</h1>
       <p>
-        An empirical audit of 4,775 Manhattan Community Board 8 resolutions cross-checked against NYC and NYS government records, paired with a zero-backlog proposal to display verified agency outcomes automatically on <code>cb8m.com</code>.
+        A primary-source verification of 4,775 Manhattan Community Board 8 resolutions against official NYC and NYS agency records, paired with a practical playbook for resolution proposers and a zero-backlog architecture to publish verified outcomes automatically on <code>cb8m.com</code>.
       </p>
-      <div class="btn-row" style="margin-top:18px;">
-        <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>
-        <a class="btn btn-secondary" href="/resolution-outcomes/explorer.html">Full-Corpus Evidence Explorer (4,775 Records)</a>
-        <a class="btn btn-secondary" href="#automation-proposal">Jump to Automation Proposal</a>
-      </div>
     </section>
 
-    <nav class="toc" aria-label="Page sections">
-      <strong style="color:var(--navy);">Jump to:</strong>
-      <a href="#preface">Preface &amp; Context</a> &middot;
-      <a href="#what-works">What Works vs. What Doesn't</a> &middot;
-      <a href="#agency-leverage">Agency Leverage Tables</a> &middot;
-      <a href="#statistical-drivers">Statistical Drivers</a> &middot;
-      <a href="#bandwidth">Committee Bandwidth</a> &middot;
-      <a href="#qa-audit">QA Audit &amp; Limitations</a> &middot;
-      <a href="#automation-proposal">Durable Automation Proposal</a> &middot;
-      <a href="#airtable-web">Airtable &amp; Website Design</a> &middot;
-      <a href="#rollout">Rollout Roadmap</a>
-    </nav>
+    <section class="preface-box" aria-label="Project preface and background">
+      <p>
+        <strong>What CB8M resolutions are:</strong> Manhattan Community Board 8 (CB8M) is the local municipal advisory board for Manhattan Community District 8, covering the Upper East Side and Roosevelt Island under Chapter 70 of the New York City Charter. Supported by a three-person civil-service staff office, CB8M's 50 volunteer members review hundreds of local matters each year: State Liquor Authority (SLA) licenses, Dining Out NYC sidewalk and roadway cafes, Landmarks Preservation Commission (LPC) alterations, zoning changes (ULURP), Board of Standards and Appeals (BSA) variances, NYC Department of Transportation (DOT) street redesigns, park designs, and neighborhood policy requests.
+      </p>
+      <p>
+        <strong>Why tracking agency outcomes matters:</strong> Community board resolutions are legally advisory, though different statutes attach real practical leverage (such as mandatory public-interest hearings, notice periods, or agency review steps). Today, once CB8M votes and posts a resolution PDF on <code>cb8m.com</code>, the public trail stops: residents who testified rarely learn whether an agency adopted, modified, or overrode the board's position, and committees debate strategy without structured evidence on what works. This project audits 23 years of history (4,775 verified resolutions checked against 115,765 rows of official public records) and lays out how to close that feedback loop permanently without adding manual work for a three-person office.
+      </p>
+    </section>
+
+    <section class="card-grid" aria-label="Three core components of the Resolution Outcomes project">
+      <article class="card card-blue">
+        <div class="card-meta">
+          <span class="pill pill-blue">1 &middot; Primary-Source Ledger</span>
+          <span>2003 to 2026</span>
+        </div>
+        <h2>Resolution Impact Tracker</h2>
+        <p>
+          Searchable, filterable ledger of all 4,775 verified CB8M resolutions adopted from September 2003 through October 2026. Filter by committee, agency, board stance, leverage tier (separating routine approvals from contested pushback), and outcome verdict, with direct links to original CB8M resolution PDFs and official NYC and NYS agency records.
+        </p>
+        <div class="card-stats">
+          <div><strong>4,775</strong>Verified resolutions</div>
+          <div><strong>3,265</strong>Decided outcomes</div>
+          <div><strong>98.6%</strong>Primary-source URLs</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/resolution-outcomes/tracker.html">Open Impact Tracker</a>
+        </div>
+      </article>
+
+      <article class="card card-gold">
+        <div class="card-meta">
+          <span class="pill pill-amber">2 &middot; Guide for Proposers</span>
+          <span>Committee Playbook</span>
+        </div>
+        <h2>Effectiveness Study Report</h2>
+        <p>
+          Practical empirical guide for anyone proposing a CB8M resolution (board members, committee chairs, residents, and advocates). Breaks down what works versus what gets overridden across every major committee and resolution type, showing why conditional approvals, narrow legal hooks, and &ge;90% Full Board margins shift agency odds.
+        </p>
+        <div class="card-stats">
+          <div><strong>60.8%</strong>High-leverage win rate</div>
+          <div><strong>10&times;</strong>Conditional vs. blanket No</div>
+          <div><strong>2.45&times;</strong>Odds at &ge;90% Yes</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/resolution-outcomes/effectiveness-study.html">Read Effectiveness Study</a>
+        </div>
+      </article>
+
+      <article class="card card-green">
+        <div class="card-meta">
+          <span class="pill pill-green">3 &middot; Technical &amp; Ops Blueprint</span>
+          <span>Architecture &amp; Governance</span>
+        </div>
+        <h2>System &amp; Operations Guide</h2>
+        <p>
+          Complete technical and governance blueprint explaining how 23 years of historical data were gathered and QA-audited, how an automated pipeline can collect outcomes autonomously going forward at near-zero cost, and how verified statuses integrate cleanly into CB8M's Airtable database and <code>cb8m.com</code>.
+        </p>
+        <div class="card-stats">
+          <div><strong>85.1%</strong>Keyless open-data match</div>
+          <div><strong>8</strong>Airtable outcome fields</div>
+          <div><strong>4-Phase</strong>Rollout roadmap</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/resolution-outcomes/system-and-operations.html">Read System &amp; Ops Guide</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="featured-strip" aria-label="Interactive cb8m.com UI Mockup preview">
+      <div class="featured-strip-body">
+        <div class="card-meta" style="margin-bottom:6px;">
+          <span class="pill pill-amber">Interactive Prototype</span>
+          <span>6 real CB8M resolutions &middot; live <code>cb8m.com</code> design tokens</span>
+        </div>
+        <h2>Interactive cb8m.com UI Mockup</h2>
+        <p>
+          Preview the proposed public experience right away: click through both resolution detail pages and the full resolutions list across all five verified status labels, compare below-PDF versus top-card placement, and see how untracked resolutions stay cleanly omitted.
+        </p>
+      </div>
+      <div class="featured-strip-actions">
+        <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Open Interactive UI Mockup</a>
+      </div>
+    </section>
 
     <section class="metrics-grid" aria-label="Headline study and architecture metrics">
       <div class="metric-box">
@@ -85,437 +152,19 @@
         <div class="metric-lbl">Higher odds for conditional land-use approval vs. blanket No</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">2.45&times;</div>
-        <div class="metric-lbl">Higher odds when Full Board vote reaches &ge;90% Yes</div>
-      </div>
-      <div class="metric-box">
         <div class="metric-val">85.1%</div>
         <div class="metric-lbl">Recent resolutions verifiable via free, keyless open data</div>
       </div>
     </section>
-
-    <div class="prose">
-      <section id="preface">
-        <h2>1. Preface: Why Track Resolution Outcomes?</h2>
-        <p>
-          <strong>Background for readers unfamiliar with NYC Community Boards:</strong> Manhattan Community Board 8 (CB8M) is the local municipal advisory body for Manhattan Community District 8, covering the Upper East Side and Roosevelt Island. Its 50 volunteer board members, supported by a 3-person staff office, review hundreds of neighborhood matters each year under Chapter 70 of the New York City Charter: liquor licenses, outdoor dining cafes, historic-district building alterations, zoning changes (ULURP), Board of Standards and Appeals (BSA) variances, street safety and bus/bike projects, park designs, and local policy requests.
-        </p>
-        <p>
-          <strong>The feedback gap:</strong> Legally, community board resolutions are advisory, though several statutes create mandatory notice windows, public-interest hearings, or agency review steps. Today, once CB8M adopts a resolution and posts a PDF, the public trail largely stops. Residents who testified at a committee hearing rarely learn whether the Landmarks Preservation Commission (LPC) scaled back a rooftop addition, whether NYC DOT left street signage unchanged, or whether the State Liquor Authority (SLA) issued a license. Inside the board, committees make high-stakes tactical decisions without structured data on which approaches actually move agencies.
-        </p>
-        <p>
-          <strong>What this project does:</strong> First, we tested whether agency outcomes can be verified reliably at scale by auditing 23 years of CB8M history (<strong>4,927</strong> indexed resolutions from 2003 to 2026; <strong>4,791</strong> adopted in scope; <strong>4,775</strong> verified against <strong>115,765</strong> rows of official NYC and NYS public records). Second, we analyzed what actually predicts whether an agency adopts, modifies, or overrides a CB8M resolution. Third, we designed a lightweight, automated pipeline to keep verified outcomes updated on <code>cb8m.com</code> permanently without creating recurring manual work for a three-person office.
-        </p>
-        <div class="card-grid" style="margin-top:20px;">
-          <article class="card card-gold">
-            <div class="card-meta">
-              <span class="pill pill-amber">Interactive UI Prototype</span>
-              <span>6 real CB8M examples</span>
-            </div>
-            <h2>cb8m.com Outcome Tracker Mockup</h2>
-            <p>
-              Click through how verified outcomes would appear on live <code>cb8m.com</code> resolution detail and list pages across all five status labels, including top-vs-bottom placement controls and clean omission for untracked items.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Open UI Mockup</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta">
-              <span class="pill pill-green">Auditable Primary Records</span>
-              <span>4,775 verified verdicts</span>
-            </div>
-            <h2>Full-Corpus Evidence Explorer</h2>
-            <p>
-              Search and filter every verified CB8M resolution from 2003 to 2026 by domain, board stance, agency outcome, and leverage tier. Every decided row links directly to the CB8M resolution PDF and external agency source.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="/resolution-outcomes/explorer.html">Open Evidence Explorer</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="what-works">
-        <h2>2. Empirical Findings: What Makes Resolutions Effective (and What Doesn't)</h2>
-        <p>
-          <strong>First, separate real leverage from the base-rate illusion.</strong> At first glance, CB8M looks extraordinarily effective: across all <strong>3,265</strong> decided resolutions from 2003 to 2026, external outcomes aligned broadly with CB8M <strong>88.6%</strong> of the time (95% CI: 87.4% to 89.6%; <strong>77.8%</strong> strict match). However, <strong>78.7% (3,757 / 4,775)</strong> of CB8M's adopted resolutions are routine approvals (<code>LOW_BASE_RATE_AGREEMENT</code>) of liquor licenses, sidewalk cafes, street fairs, and uncontested filings that agencies approve <strong>96.2%</strong> of the time regardless of the community board.
-        </p>
-        <p>
-          To measure where CB8M genuinely changes real-world outcomes, we isolated the <strong>True High-Leverage Pushback</strong> set (<strong>937</strong> total resolutions; <strong>663</strong> decided): every disapproval or opposition vote, every non-boilerplate conditional or split land-use vote, and every local proactive request. On those 663 decided high-leverage cases, CB8M moved the needle <strong>60.8%</strong> of the time (403 / 663: <strong>31.2%</strong> strict win, <strong>39.2%</strong> overridden or stalled). When CB8M explicitly said "No" (<code>Disapprove</code> or <code>Oppose</code>, 374 decided cases), CB8M achieved a broad win <strong>45.7%</strong> of the time (<strong>28.9%</strong> strict) and was overridden <strong>54.3%</strong> of the time (203 / 374).
-        </p>
-
-        <div class="two-col">
-          <div class="panel panel-good">
-            <h3>What Works Most Effectively</h3>
-            <ul>
-              <li><strong>Conditional or split approvals on Land Use (94.1% broad success):</strong> Across LPC, ULURP, and BSA, conditional or split approvals moved agencies <strong>94.1%</strong> of the time (32 / 34) compared with <strong>41.3%</strong> (85 / 206) for blanket disapprovals. On ULURP specifically, conditional approvals succeeded broadly <strong>100% (20 / 20)</strong> vs. <strong>8.7% (2 / 23)</strong> for blanket "No" votes. Controlling for domain, era, and vote margin, conditional approval carries <strong>10&times; higher odds</strong> than blanket disapproval.</li>
-              <li><strong>Using statutory bargaining leverage in Street Life &amp; Permits:</strong> Disapprovals carry real teeth where state or city law gives applicants a reason to negotiate: <strong>SLA Liquor Licenses (76.5%, 26 / 34)</strong>, split evenly between 13 withdrawals and 13 return-and-concede stipulation agreements; <strong>OCM Cannabis (75.0%, 3 / 4 early decided)</strong>; <strong>SAPO Street Fairs (66.7%, 8 / 12)</strong>; and <strong>Sidewalk/Roadway Cafes (62.2%, 23 / 37)</strong>, plus <strong>91.7% compliance (188 / 205)</strong> on verified table-count caps.</li>
-              <li><strong>Building &ge;90% Full Board supermajorities:</strong> Controlling for domain, stance, and era, votes with at least 90% Yes support carry <strong>2.45&times; higher odds</strong> of broad effectiveness (64.7% vs. 52.9%, <code>p &lt; 0.001</code>) and <strong>1.81&times; higher odds</strong> of strict wins. On contested LPC and ULURP votes, divided boards (&lt;90%) recorded <strong>0 strict wins out of 45 votes</strong>.</li>
-              <li><strong>Persistent proactive local campaigns (Transportation &amp; Parks):</strong> Across 206 decided local proactive requests, CB8M achieved <strong>66.5%</strong> broad adoption, led by <strong>Transportation (67.9%, 89 / 131)</strong> and <strong>Parks (60.0%, 21 / 35)</strong>, typically delivered over 2-to-8-year multi-resolution arcs backed by agency follow-up.</li>
-            </ul>
-          </div>
-
-          <div class="panel panel-warn">
-            <h3>What Works Least Effectively</h3>
-            <ul>
-              <li><strong>Blanket "No" on ULURP, BSA, and Revocable Consents:</strong> Outright disapprovals are overridden <strong>88.0%</strong> of the time on ULURP/Zoning (22 / 25), <strong>88.9%</strong> on BSA variances (8 / 9), <strong>75.0%</strong> on Revocable Consents and Newsstands (12 / 16), and <strong>100%</strong> on Parks disapprovals (3 / 3).</li>
-              <li><strong>Expecting outright denial from Landmarks (LPC):</strong> Across 174 decided LPC disapprovals (2003 to 2026), LPC denied the application outright only <strong>6.3%</strong> of the time (11 / 174) and approved without modification <strong>52.9%</strong> of the time (91 / 174). CB8M's real LPC leverage is design modification: <strong>31.6%</strong> modified (55) and <strong>9.2%</strong> withdrawn or redesigned (16), for <strong>47.1%</strong> broad effectiveness.</li>
-              <li><strong>Rhetoric alone without structural posture:</strong> Citing legal or technical grounds (<code>OR = 1.01, z = +0.04</code>) or citing public opposition (<code>OR = 1.01, z = +0.04</code>) shows zero independent lift once statutory forum, conditional vs. blanket posture, and vote unity are controlled for.</li>
-              <li><strong>Symbolic or non-local policy resolutions:</strong> <strong>302 resolutions (6.3%)</strong> took positions on citywide, state, or federal policy where CB8M is 1 of 59 community boards with no local statutory hook (47.9% broad occurrence, 14.1% strict, low causal attribution).</li>
-              <li><strong>Ignoring recent era erosion (2022 to 2026):</strong> Even holding domain, stance, and vote margin constant, CB8M's pushback odds in 2022 to 2026 fell by more than half compared to 2003 to 2013 (<code>OR = 0.48, p &lt; 0.01</code> broad; <code>OR = 0.37, p &lt; 0.001</code> strict).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>Key institutional takeaway:</strong> CB8M is neither powerless nor a veto body; its influence is sharply asymmetric by statutory forum and tactical posture. Replacing likely-to-be-overridden blanket "No" motions with concrete conditional approvals (or structured split Part A/B votes), unifying at &ge;90% before Full Board, and sustaining multi-year follow-up on local Transportation and Parks requests produce the largest measurable gains.
-        </div>
-      </section>
-
-      <section id="agency-leverage">
-        <h2>3. Agency Leverage Ranking &amp; Full-Corpus Domain Breakdown</h2>
-        <p>
-          <em>Definitions:</em> <code>Decided</code> excludes <code>PENDING_RECENT</code> (99), <code>WITHDRAWN_POST_APPROVAL</code> (8), and <code>UNVERIFIABLE</code> (1,403). <strong>Broad Eff.</strong> includes full matches, partial/modified approvals adopting CB8M concerns, negotiated concessions, and withdrawals after CB8M opposition. <strong>Strict Win</strong> excludes partial modifications.
-        </p>
-
-        <h3>3A. Agency Leverage Ranking: Where CB8M Explicitly Said "No" (Disapprove / Oppose)</h3>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Domain</th>
-                <th class="num">Total "No"</th>
-                <th class="num">Decided</th>
-                <th class="num">Broad Eff.</th>
-                <th class="num">Strict Win</th>
-                <th class="num">Overridden</th>
-                <th>Key Breakdown (Decided Cases)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>SLA Liquor Licenses</strong></td><td class="num">45</td><td class="num">34</td><td class="num"><strong>76.5%</strong></td><td class="num"><strong>76.5%</strong></td><td class="num">23.5%</td><td class="wrap">13 Withdrawn, 13 Negotiated Concession, 8 Overridden</td></tr>
-              <tr><td><strong>Cannabis (OCM)</strong></td><td class="num">15</td><td class="num">4</td><td class="num"><strong>75.0%</strong></td><td class="num"><strong>75.0%</strong></td><td class="num">25.0%</td><td class="wrap">1 Denied, 1 Negotiated, 1 Withdrawn, 1 Overridden (11 pending/unv.)</td></tr>
-              <tr><td><strong>Street Fairs (SAPO)</strong></td><td class="num">14</td><td class="num">12</td><td class="num"><strong>66.7%</strong></td><td class="num"><strong>66.7%</strong></td><td class="num">33.3%</td><td class="wrap">7 Blocked/Denied, 1 Withdrawn, 4 Overridden</td></tr>
-              <tr><td><strong>Sidewalk &amp; Roadway Cafes</strong></td><td class="num">49</td><td class="num">37</td><td class="num"><strong>62.2%</strong></td><td class="num"><strong>59.5%</strong></td><td class="num">37.8%</td><td class="wrap">11 Negotiated Concession, 10 Withdrawn, 1 Denied, 1 Partial, 14 Overridden</td></tr>
-              <tr><td><strong>Landmarks (LPC, 2003 to 2026)</strong></td><td class="num">239</td><td class="num">174</td><td class="num"><strong>47.1%</strong></td><td class="num">15.5%</td><td class="num">52.9%</td><td class="wrap">55 Partial/Mod, 13 Withdrawn, 11 Denied, 3 Negotiated, 91 Overridden</td></tr>
-              <tr><td><strong>Transportation</strong></td><td class="num">28</td><td class="num">22</td><td class="num">40.9%</td><td class="num">27.3%</td><td class="num">59.1%</td><td class="wrap">6 Full Match, 3 Partial/Mod, 12 Overridden, 1 Stalled</td></tr>
-              <tr><td><strong>Legislation &amp; Policy</strong></td><td class="num">50</td><td class="num">38</td><td class="num">31.6%</td><td class="num">26.3%</td><td class="num">68.4%</td><td class="wrap">7 Full Match, 3 Withdrawn, 2 Partial, 25 Overridden</td></tr>
-              <tr><td><strong>Revocable Consents / Newsstands</strong></td><td class="num">36</td><td class="num">16</td><td class="num">25.0%</td><td class="num">25.0%</td><td class="num">75.0%</td><td class="wrap">4 Blocked/Denied, 12 Overridden</td></tr>
-              <tr><td><strong>ULURP / Zoning</strong></td><td class="num">25</td><td class="num">25</td><td class="num">12.0%</td><td class="num">4.0%</td><td class="num"><strong>88.0%</strong></td><td class="wrap">1 Withdrawn, 2 Partial/Mod, 22 Overridden</td></tr>
-              <tr><td><strong>BSA Variances</strong></td><td class="num">10</td><td class="num">9</td><td class="num">11.1%</td><td class="num">11.1%</td><td class="num"><strong>88.9%</strong></td><td class="wrap">1 Withdrawn, 8 Overridden</td></tr>
-              <tr><td><strong>Parks &amp; Waterfront</strong></td><td class="num">10</td><td class="num">3</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num"><strong>100.0%</strong></td><td class="wrap">3 Overridden</td></tr>
-              <tr style="background:#f3f5f8;"><td><strong>All Disapprovals / Opposition</strong></td><td class="num"><strong>521</strong></td><td class="num"><strong>374</strong></td><td class="num"><strong>45.7%</strong></td><td class="num"><strong>28.9%</strong></td><td class="num"><strong>54.3%</strong></td><td class="wrap"><strong>171 Broad Wins vs. 203 Overridden/Stalled</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>3B. All Verified Adopted Resolutions by Domain (All Stances Combined)</h3>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Domain Track</th>
-                <th class="num">Total Assessed</th>
-                <th class="num">Decided</th>
-                <th class="num">Broad Eff.</th>
-                <th class="num">Strict Win</th>
-                <th class="num">Overridden / Stalled</th>
-                <th>Dominant Mechanism</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>SLA Liquor Licenses</strong></td><td class="num">1,460</td><td class="num">999</td><td class="num">98.9%</td><td class="num">98.8%</td><td class="num">1.1%</td><td class="wrap">96.4% routine approval; 76.5% teeth on disapprovals</td></tr>
-              <tr><td><strong>Sidewalk &amp; Roadway Cafes</strong></td><td class="num">1,055</td><td class="num">625</td><td class="num">97.4%</td><td class="num">96.2%</td><td class="num">2.6%</td><td class="wrap">94.3% routine approval; 91.7% table-cap compliance</td></tr>
-              <tr><td><strong>Landmarks (LPC)</strong></td><td class="num">804</td><td class="num">617</td><td class="num">82.7%</td><td class="num">60.5%</td><td class="num">17.3%</td><td class="wrap">Approvals matched 99%; disapprovals drive modifications</td></tr>
-              <tr><td><strong>Transportation &amp; Transit</strong></td><td class="num">346</td><td class="num">259</td><td class="num">71.0%</td><td class="num">38.2%</td><td class="num">29.0%</td><td class="wrap">Strong on proactive bike, bus, and safety campaigns (67.9%)</td></tr>
-              <tr><td><strong>Legislation &amp; Policy</strong></td><td class="num">278</td><td class="num">176</td><td class="num">56.8%</td><td class="num">21.0%</td><td class="num">43.2%</td><td class="wrap">Mostly non-local advocacy with low causal attribution</td></tr>
-              <tr><td><strong>Street Fairs (SAPO)</strong></td><td class="num">239</td><td class="num">187</td><td class="num">97.3%</td><td class="num">96.3%</td><td class="num">2.7%</td><td class="wrap">Routine approvals plus 66.7% teeth on disapprovals</td></tr>
-              <tr><td><strong>Parks &amp; Waterfront (DPR)</strong></td><td class="num">205</td><td class="num">146</td><td class="num">82.2%</td><td class="num">64.4%</td><td class="num">17.8%</td><td class="wrap">High alignment on DPR/CPC reviews and capital asks (60.0%)</td></tr>
-              <tr><td><strong>Revocable Consents &amp; Newsstands</strong></td><td class="num">134</td><td class="num">44</td><td class="num">68.2%</td><td class="num">68.2%</td><td class="num">31.8%</td><td class="wrap">Approvals align; disapprovals overridden 75%</td></tr>
-              <tr><td><strong>ULURP / Zoning (DCP)</strong></td><td class="num">116</td><td class="num">101</td><td class="num">71.3%</td><td class="num">44.6%</td><td class="num">28.7%</td><td class="wrap">Conditional approvals win 100%; blanket No overridden 88%</td></tr>
-              <tr><td><strong>BSA Variances &amp; Special Permits</strong></td><td class="num">95</td><td class="num">86</td><td class="num">89.5%</td><td class="num">86.0%</td><td class="num">10.5%</td><td class="wrap">Approvals 98.6%; disapprovals overridden 88.9%</td></tr>
-              <tr><td><strong>Cannabis (OCM)</strong></td><td class="num">43</td><td class="num">25</td><td class="num">80.0%</td><td class="num">76.0%</td><td class="num">20.0%</td><td class="wrap">Recent 2023 to 2026 cohort; many still in process</td></tr>
-              <tr style="background:#f3f5f8;"><td><strong>All Verified Adopted</strong></td><td class="num"><strong>4,775</strong></td><td class="num"><strong>3,265</strong></td><td class="num"><strong>88.6%</strong></td><td class="num"><strong>77.8%</strong></td><td class="num"><strong>11.4%</strong></td><td class="wrap"><strong>78.7% is routine base-rate agreement</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="statistical-drivers">
-        <h2>4. Multivariate Statistical Drivers (n = 663 Decided High-Leverage Cases)</h2>
-        <p>
-          To test which factors independently predict success rather than merely correlating with easier domains, we fit a ridge-regularized logistic regression across all <strong>663 decided True High-Leverage Pushback</strong> cases (excluding routine approvals and symbolic non-local resolutions), controlling simultaneously for stance, vote margin, legal/technical grounding, public opposition cited, mayoral era, and domain (reference baseline: conditional/split approval, vote &lt;90%, 2003 to 2013, LPC).
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Predictor</th>
-                <th class="num">Broad OR (95% CI)</th>
-                <th class="num">z-score</th>
-                <th class="num">Strict OR (95% CI)</th>
-                <th class="num">z-score</th>
-                <th>Interpretation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Disapprove / Oppose</strong> (vs. Conditional/Split)</td><td class="num"><strong>0.10</strong> [0.05, 0.19]</td><td class="num"><strong>-6.66 **</strong></td><td class="num"><strong>0.39</strong> [0.21, 0.70]</td><td class="num"><strong>-3.15 **</strong></td><td class="wrap">Blanket "No" cuts odds of moving agency by 10&times;</td></tr>
-              <tr><td><strong>Proactive Request</strong> (vs. Conditional/Split)</td><td class="num"><strong>0.24</strong> [0.12, 0.50]</td><td class="num"><strong>-3.91 **</strong></td><td class="num"><strong>0.20</strong> [0.11, 0.38]</td><td class="num"><strong>-5.10 **</strong></td><td class="wrap">Harder than conditional referrals, still 2.4&times; better than blanket No</td></tr>
-              <tr><td><strong>Vote Margin &ge;90% Yes</strong> (vs. &lt;90%)</td><td class="num"><strong>2.45</strong> [1.51, 3.98]</td><td class="num"><strong>+3.63 **</strong></td><td class="num"><strong>1.81</strong> [1.03, 3.17]</td><td class="num"><strong>+2.07 *</strong></td><td class="wrap">Supermajority unity more than doubles broad win odds</td></tr>
-              <tr><td><strong>Legal / Technical Grounding Cited</strong></td><td class="num">1.01 [0.63, 1.61]</td><td class="num">+0.04</td><td class="num">0.57 [0.35, 0.93]</td><td class="num">-2.28 *</td><td class="wrap">Prose framing alone adds no lift (correlates with harder contested cases)</td></tr>
-              <tr><td><strong>Public Opposition Cited</strong></td><td class="num">1.01 [0.55, 1.85]</td><td class="num">+0.04</td><td class="num">1.22 [0.66, 2.25]</td><td class="num">+0.64</td><td class="wrap">No independent lift beyond vote margin and statutory forum</td></tr>
-              <tr><td><strong>Era: 2014 to 2021</strong> (vs. 2003 to 2013)</td><td class="num">0.67 [0.45, 1.01]</td><td class="num">-1.91</td><td class="num">0.75 [0.49, 1.15]</td><td class="num">-1.31</td><td class="wrap">Moderate decline compared to 2003 to 2013</td></tr>
-              <tr><td><strong>Era: 2022 to 2026</strong> (vs. 2003 to 2013)</td><td class="num"><strong>0.48</strong> [0.29, 0.80]</td><td class="num"><strong>-2.80 **</strong></td><td class="num"><strong>0.37</strong> [0.20, 0.67]</td><td class="num"><strong>-3.30 **</strong></td><td class="wrap">Statistically significant erosion even controlling for domain &amp; stance</td></tr>
-              <tr><td><strong>Domain: SLA</strong> (vs. LPC)</td><td class="num"><strong>4.15</strong> [1.57, 10.98]</td><td class="num"><strong>+2.87 **</strong></td><td class="num"><strong>11.25</strong> [4.13, 30.59]</td><td class="num"><strong>+4.74 **</strong></td><td class="wrap">Highest statutory bargaining power</td></tr>
-              <tr><td><strong>Domain: Sidewalk/Roadway Cafes</strong></td><td class="num"><strong>2.38</strong> [1.00, 5.65]</td><td class="num"><strong>+1.97 *</strong></td><td class="num"><strong>4.89</strong> [2.01, 11.88]</td><td class="num"><strong>+3.51 **</strong></td><td class="wrap">High bargaining power plus 91.7% table-cap compliance</td></tr>
-              <tr><td><strong>Domain: Transportation</strong></td><td class="num">0.98 [0.50, 1.94]</td><td class="num">-0.05</td><td class="num"><strong>2.23</strong> [1.09, 4.56]</td><td class="num"><strong>+2.20 *</strong></td><td class="wrap">Significantly higher strict wins than LPC</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="font-size:13px;color:var(--muted);"><em>* p &lt; 0.05, ** p &lt; 0.01.</em></p>
-      </section>
-
-      <section id="bandwidth">
-        <h2>5. Bandwidth Allocation &amp; Committee Leverage Map</h2>
-        <p>
-          Looking at how CB8M spends its agenda time across 23 years shows a stark bandwidth skew: <strong>78.7% (3,757)</strong> of adopted resolutions are routine base-rate approvals, <strong>6.3% (302)</strong> are symbolic or non-local policy positions, and only <strong>15.0% (716)</strong> represent high-leverage local inflection points (312 <code>HIGH_COUNTERFACTUAL</code> + 404 <code>MODERATE_CONTRIBUTION</code>). Streamlining routine consent items frees meeting time for high-leverage negotiations and multi-year Transportation and Parks initiatives.
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Committee of Origin</th>
-                <th class="num">Total Res.</th>
-                <th class="num">True Pushback</th>
-                <th class="num">Pushback Decided</th>
-                <th class="num">Pushback Broad Eff.</th>
-                <th class="num">Pushback Strict Win</th>
-                <th>Profile</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Street Life Committee</strong></td><td class="num">1,839 (38.5%)</td><td class="num">129</td><td class="num">84</td><td class="num"><strong>69.0%</strong></td><td class="num"><strong>64.3%</strong></td><td class="wrap">High routine volume; strongest teeth when it pushes back</td></tr>
-              <tr><td><strong>Landmarks Committee</strong></td><td class="num">729 (15.3%)</td><td class="num">247</td><td class="num">184</td><td class="num">51.1%</td><td class="num">17.9%</td><td class="wrap">Highest contested volume; moves designs via modifications, rarely denials</td></tr>
-              <tr><td><strong>Land Use Committee</strong></td><td class="num">720 (15.1%)</td><td class="num">102</td><td class="num">75</td><td class="num">58.7%</td><td class="num">30.7%</td><td class="wrap">Conditional ULURP wins; blanket ULURP/BSA disapprovals overridden ~88%</td></tr>
-              <tr><td><strong>Transportation Committee</strong></td><td class="num">411 (8.6%)</td><td class="num">221</td><td class="num">162</td><td class="num"><strong>67.3%</strong></td><td class="num">30.2%</td><td class="wrap">Highest-impact proactive engine (bus lanes, bike lanes, curb &amp; safety)</td></tr>
-              <tr><td><strong>Parks &amp; Waterfront</strong></td><td class="num">287 (6.0%)</td><td class="num">85</td><td class="num">60</td><td class="num"><strong>70.0%</strong></td><td class="num">36.7%</td><td class="wrap">Strong capital and design alignment (Esplanade, Central Park, playgrounds)</td></tr>
-              <tr><td><strong>Zoning, Dev. &amp; Housing</strong></td><td class="num">40 (0.8%)</td><td class="num">19</td><td class="num">16</td><td class="num">43.8%</td><td class="num">18.8%</td><td class="wrap">Heavily exposed to citywide zoning overrides</td></tr>
-              <tr><td><strong>Sanitation &amp; Environment</strong></td><td class="num">43 (0.9%)</td><td class="num">16</td><td class="num">11</td><td class="num">36.4%</td><td class="num">0.0%</td><td class="wrap">Proactive asks frequently stall without an agency partner</td></tr>
-              <tr><td><strong>Roosevelt Island</strong></td><td class="num">30 (0.6%)</td><td class="num">18</td><td class="num">9</td><td class="num">44.4%</td><td class="num">22.2%</td><td class="wrap">Split across RIOC, MTA, and DOT; slower capital cycles</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="qa-audit">
-        <h2>6. Independent 125-Case QA Audit &amp; Explicit Limitations</h2>
-        <p>
-          To verify reliability and guard against AI over-claiming, an independent second-pass auditor re-evaluated <strong>125 stratified decided verdicts</strong> across all 11 domains (oversampling contested pushback cases) directly against CB8M resolution text and external records without relying on the original rationale:
-        </p>
-        <ul>
-          <li><strong>Overall audit accuracy:</strong> <strong>81.6%</strong> exact code agreement (102 / 125) and <strong>83.2%</strong> directional agreement (104 / 125), with <strong>98.4%</strong> stance extraction accuracy (123 / 125) and <strong>90.4%</strong> same-project/entity match accuracy (113 / 125).</li>
-          <li><strong>Near-zero net directional bias:</strong> Of the 21 disagreements, <strong>16 (76.2%)</strong> were conservative flags suggesting a case should be marked <code>UNVERIFIABLE</code> rather than decided (mostly older pre-2015 routine license matches). Only <strong>5 of 125 (4.0%)</strong> flipped win vs. loss direction (3 win-to-loss, 2 loss-to-win, net -0.8%).</li>
-        </ul>
-        <p><strong>Three explicit study limitations:</strong></p>
-        <ol>
-          <li><strong>SLA post-issuance enforcement gap:</strong> NY Open Data confirms liquor license issuance and status, but does not expose whether venue-specific Method of Operation stipulations (closing hours, windows, music) were enforced afterward.</li>
-          <li><strong>Pre-2015 LPC PDFs:</strong> LPC's online <code>decisions.js</code> archive with full Decision PDFs starts in 2015; pre-2015 LPC cases rely on NYC Open Data permit outcomes (<code>dpm2-m9mq</code>) plus archival records, resulting in a slightly higher unverifiable rate before 2015.</li>
-          <li><strong>Right-censoring on 2024 to 2026 proactive requests:</strong> DOT street redesigns, Parks capital projects, and Dining Out NYC or OCM licenses routinely take 1 to 5 years; recent unresolved items are separated cleanly into <code>PENDING_RECENT</code> (n = 99).</li>
-        </ol>
-      </section>
-
-      <section id="automation-proposal">
-        <h2>7. Proposal: Making Resolution Outcome Tracking Durable &amp; Automated</h2>
-        <p>
-          A one-time historical study is useful, but the real payoff comes from turning this into a durable, low-maintenance piece of CB8M infrastructure that updates automatically after every Full Board meeting and creates <strong>zero recurring manual data entry</strong> for CB8M's three-person staff office.
-        </p>
-
-        <div class="diagram-wrap" role="img" aria-label="Automated Outcome Tracker architecture diagram">
-          <svg viewBox="0 0 920 225" width="920" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a4a" />
-              </marker>
-            </defs>
-
-            <!-- Box 1: Airtable -->
-            <rect x="14" y="34" width="176" height="84" rx="6" fill="#ffffff" stroke="#0f2a4a" stroke-width="2" />
-            <rect x="14" y="34" width="176" height="24" rx="5" fill="#0f2a4a" />
-            <text x="102" y="50" text-anchor="middle" fill="#f7f4ee" font-size="11.5" font-weight="700">1. CB8M Airtable</text>
-            <text x="102" y="76" text-anchor="middle" fill="#162336" font-size="11.5" font-weight="600">Resolutions Table</text>
-            <text x="102" y="94" text-anchor="middle" fill="#526173" font-size="10.5">+ 8 plain-English fields</text>
-            <text x="102" y="109" text-anchor="middle" fill="#526173" font-size="10.5">&amp; Outcome Lock guard</text>
-
-            <!-- Box 2: Public Records -->
-            <rect x="14" y="138" width="176" height="72" rx="6" fill="#f7f4ee" stroke="#c9962c" stroke-width="1.8" />
-            <text x="102" y="158" text-anchor="middle" fill="#0f2a4a" font-size="11.5" font-weight="700">NYC &amp; NYS Open Data</text>
-            <text x="102" y="175" text-anchor="middle" fill="#526173" font-size="10.5">LPC, SLA, Dining Out NYC,</text>
-            <text x="102" y="190" text-anchor="middle" fill="#526173" font-size="10.5">ZAP/ULURP, BSA, OCM, DOT,</text>
-            <text x="102" y="204" text-anchor="middle" fill="#526173" font-size="10.5">Parks, SAPO, CROL ($0)</text>
-
-            <!-- Box 3: Automated Worker -->
-            <rect x="266" y="42" width="218" height="136" rx="6" fill="#ffffff" stroke="#0f2a4a" stroke-width="2" />
-            <rect x="266" y="42" width="218" height="26" rx="5" fill="#0f2a4a" />
-            <text x="375" y="59" text-anchor="middle" fill="#c9962c" font-size="11.5" font-weight="700">2. Automated Outcome Worker</text>
-            <text x="375" y="85" text-anchor="middle" fill="#162336" font-size="11" font-weight="600">Weekly Tier-1 Sync (~90s, $0 match)</text>
-            <text x="375" y="101" text-anchor="middle" fill="#526173" font-size="10.2">Deterministic docket/BBL/address match</text>
-            <line x1="282" y1="112" x2="468" y2="112" stroke="#e2e8f0" stroke-width="1" />
-            <text x="375" y="128" text-anchor="middle" fill="#162336" font-size="11" font-weight="600">Targeted AI + Monthly Tier-2</text>
-            <text x="375" y="144" text-anchor="middle" fill="#526173" font-size="10.2">Only new contested PDFs (2-5/mo) &amp;</text>
-            <text x="375" y="158" text-anchor="middle" fill="#526173" font-size="10.2">open DOT/Parks/Policy items (~20-40/mo)</text>
-            <text x="375" y="172" text-anchor="middle" fill="#166534" font-size="10" font-weight="600">Freezes once terminal decision reached</text>
-
-            <!-- Box 4: Diff-Gated Sync / Lakehouse -->
-            <rect x="556" y="34" width="154" height="78" rx="6" fill="#ffffff" stroke="#166534" stroke-width="1.8" />
-            <text x="633" y="55" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">3. Existing S3 Sync</text>
-            <text x="633" y="73" text-anchor="middle" fill="#526173" font-size="10.5">Exports items where</text>
-            <text x="633" y="88" text-anchor="middle" fill="#162336" font-size="10.5" font-weight="600">Show outcome = true</text>
-            <text x="633" y="103" text-anchor="middle" fill="#526173" font-size="10.2">(Index + year shards)</text>
-
-            <!-- Box 5: cb8m.com -->
-            <rect x="752" y="34" width="154" height="78" rx="6" fill="#0f2a4a" stroke="#0f2a4a" stroke-width="2" />
-            <text x="829" y="58" text-anchor="middle" fill="#c9962c" font-size="12" font-weight="700">4. Live cb8m.com</text>
-            <text x="829" y="76" text-anchor="middle" fill="#f7f4ee" font-size="10.8">Agency Action card</text>
-            <text x="829" y="92" text-anchor="middle" fill="#f7f4ee" font-size="10.8">List badge &amp; filter</text>
-            <text x="829" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9.8">1-click official PDF links</text>
-
-            <!-- Box 6: Staff Digest -->
-            <rect x="556" y="136" width="350" height="72" rx="6" fill="#fffbeb" stroke="#c9962c" stroke-width="1.8" />
-            <text x="731" y="156" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Monthly High-Salience Review Digest (5 to 15 items/mo)</text>
-            <text x="731" y="174" text-anchor="middle" fill="#162336" font-size="10.5">Highlights agency overrides, land-use modifications, &amp; stalled asks.</text>
-            <text x="731" y="191" text-anchor="middle" fill="#526173" font-size="10.2">Staff/officers can edit, uncheck Show outcome, or check Outcome Lock anytime.</text>
-
-            <!-- Arrows -->
-            <path d="M 190 66 L 264 78" stroke="#0f2a4a" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
-            <text x="227" y="62" text-anchor="middle" fill="#526173" font-size="9.5">Open rows</text>
-
-            <path d="M 264 98 L 192 98" stroke="#0f2a4a" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow)" />
-            <text x="227" y="112" text-anchor="middle" fill="#526173" font-size="9.5">Diff PATCH</text>
-
-            <path d="M 190 170 L 264 142" stroke="#c9962c" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
-            <text x="227" y="173" text-anchor="middle" fill="#526173" font-size="9.5">Keyless APIs</text>
-
-            <path d="M 484 74 L 554 74" stroke="#0f2a4a" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
-            <text x="519" y="66" text-anchor="middle" fill="#526173" font-size="9.5">Verified</text>
-
-            <path d="M 710 74 L 750 74" stroke="#0f2a4a" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
-
-            <path d="M 484 152 L 554 166" stroke="#c9962c" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
-          </svg>
-          <div class="diagram-caption">
-            End-to-end automated workflow: heavy matching and raw API snapshots stay off Airtable in a lightweight SQLite lakehouse; only 8 clean human-facing fields sync to Airtable and publish through <code>cb8m.com</code>'s existing static S3 pipeline.
-          </div>
-        </div>
-
-        <h3>Why Ongoing Operating Cost and Maintenance Stay Near Zero</h3>
-        <ul>
-          <li><strong>85.1% of recent resolutions come from structured, keyless government feeds:</strong> Across 2024 to 2026 (722 / 848 resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in public NYC/NYS Open Data APIs and static agency decision indexes. Checking them deterministically costs <strong>$0 in LLM spend</strong>.</li>
-          <li><strong>Tiny active open queue (~120 items at any moment):</strong> CB8M adopts roughly 200 to 260 resolutions per year (~17 to 22/month). Across all of 2024 to 2026 (848 resolutions), only <strong>120</strong> remain open (99 recent pending + 21 stalled); the other 728 already reached a terminal state.</li>
-          <li><strong>State-machine freezing prevents runaway polling:</strong> Once a resolution reaches a verified final agency decision (or ages past its domain monitoring window), the worker marks it terminal and never polls it again unless manually unlocked.</li>
-          <li><strong>Three-cadence schedule:</strong>
-            <ol style="margin-top:6px;">
-              <li><em>Weekly Tier-1 Deterministic Sync (~90 seconds, $0 matching):</em> Pulls newly adopted resolutions from Airtable, refreshes open-data feeds (LPC <code>decisions.js</code>, SLA, Dining Out NYC, ZAP, BSA, OCM, SAPO, DOT Sign Orders, Parks Capital Tracker), matches by exact docket/BBL/address, and runs targeted AI PDF comparison <em>only</em> when a newly published LPC or BSA Decision PDF arrives on a contested vote (~2 to 5 PDFs/month). Sends diff-gated Airtable updates (typically 5 to 25 records/week).</li>
-              <li><em>Monthly Tier-2 Proactive &amp; Policy Check (~20 to 40 open items):</em> Checks open Transportation, Parks, Legislation/Policy, and Revocable Consent items on a tapering schedule (every 30 days in year 1, every 90 days in year 2, every 180 days in years 3 to 5, then frozen).</li>
-              <li><em>Monthly Officer &amp; Staff Review Digest:</em> Sends a concise summary of only the <strong>5 to 15 high-salience updates</strong> (overrides, partial modifications, major ULURP/Parks/DOT updates, and items crossing 12 months with no action), omitting routine approvals so review takes minutes rather than hours.</li>
-            </ol>
-          </li>
-          <li><strong>Portable hosting path:</strong> Can start immediately as a lightweight scheduled job alongside existing CB8M automation tools (zero new cloud infrastructure, self-healing if a weekly run is missed) and later move cleanly to a scheduled GitHub Actions workflow or CB8M's AWS environment for long-term institutional handoff.</li>
-        </ul>
-      </section>
-
-      <section id="airtable-web">
-        <h2>8. Airtable Schema, Website UX &amp; Governance Guardrails</h2>
-
-        <h3>Hybrid Airtable Schema (8 Plain-English Fields)</h3>
-        <p>
-          Staff and committee chairs should never have to read raw system codes or API URLs. Only <strong>8 human-facing fields</strong> are added directly to CB8M's existing <code>Resolutions</code> table, while machine-only lookup keys (BBLs, normalized addresses, docket numbers, raw API queries, and check hashes) stay off Airtable in the worker's SQLite state database. This avoids inflating Airtable row limits and keeps the website sync simple.
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Field Name</th>
-                <th>Type</th>
-                <th>Purpose</th>
-                <th>Updated By</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>Outcome Status</code></td><td>Single Select</td><td class="wrap">One of 5 resolution-anchored plain-English labels (blank if untracked)</td><td>Worker or Staff</td></tr>
-              <tr><td><code>Outcome Summary</code></td><td>Long Text</td><td class="wrap">1 to 3 neutral factual sentences citing the agency action and docket/license/order ID</td><td>Worker or Staff</td></tr>
-              <tr><td><code>Outcome Date</code></td><td>Date</td><td class="wrap">Strict <code>YYYY-MM-DD</code> agency action date (blank for pending or unchanged status quo)</td><td>Worker or Staff</td></tr>
-              <tr><td><code>Outcome Source URL</code></td><td>URL</td><td class="wrap">Direct human-viewable Decision PDF, portal record, or auto-filtered Open Data view (zero raw JSON URLs)</td><td>Worker or Staff</td></tr>
-              <tr><td><code>Outcome Source Label</code></td><td>Single Line Text</td><td class="wrap">Clean button label rendered on <code>cb8m.com</code> (e.g., <code>LPC Decision PDF (LPC-26-03782)</code>)</td><td>Worker or Staff</td></tr>
-              <tr><td><code>Show outcome on website</code></td><td>Checkbox</td><td class="wrap">Checked by default when a verified primary-source match is written; uncheck to hide cleanly</td><td>Auto / Staff</td></tr>
-              <tr><td><code>Outcome Last Checked</code></td><td>Date &amp; Time</td><td class="wrap">Timestamp of the most recent automated public-records check</td><td>Worker</td></tr>
-              <tr><td><code>Outcome Lock</code></td><td>Checkbox</td><td class="wrap">Manual override guard: when checked, automated runs never overwrite fields 1 to 6</td><td>Staff / Officers</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Public-Facing Status Labels (Anchored to CB8M's Vote)</h3>
-        <p>
-          Every badge explicitly references the CB8M resolution so residents never confuse whether an applicant's proposal was approved with whether the agency agreed with CB8M:
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Public Status Badge on cb8m.com</th>
-                <th>What It Covers &amp; Display Behavior</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="status-chip chip-aligned">Outcome closely aligns with CB8M resolution</span></td><td class="wrap">Agency action matched CB8M's vote, or applicant withdrew after CB8M disapproval. Displays summary + date + official source link.</td></tr>
-              <tr><td><span class="status-chip chip-partial">Outcome partially aligns with CB8M resolution</span></td><td class="wrap">Agency approved with design modifications or applicant accepted negotiated conditions. Explains specifically what changed.</td></tr>
-              <tr><td><span class="status-chip chip-against">Outcome goes against CB8M resolution</span></td><td class="wrap">Neutral badge stating the contrary agency decision, date, and direct official source link.</td></tr>
-              <tr><td><span class="status-chip chip-pending">Outcome pending</span></td><td class="wrap">Recent filing still in active agency review; displays target agency and last-checked date.</td></tr>
-              <tr><td><span class="status-chip chip-none">No action taken on CB8M resolution</span></td><td class="wrap">Older request with no implementing agency record found as of the last-checked date.</td></tr>
-              <tr><td><em>(Blank / Show outcome unchecked)</em></td><td class="wrap">Unverifiable, low-confidence, or symbolic items render <strong>nothing</strong> on <code>cb8m.com</code> so pages stay clean.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Website Integration, Data Hygiene &amp; Scaling</h3>
-        <ul>
-          <li><strong>Zero-clutter website integration:</strong> <code>cb8m.com</code> is a static Vite/React SPA backed by an automated Airtable-to-S3 JSON export. Extending that export to include an optional <code>outcome</code> object when <code>Show outcome on website = true</code> lets each resolution page render the <strong>Agency Action &amp; Outcome</strong> card directly below <em>Resolution PDF</em> (previewable now in the <a href="/resolution-outcomes/mockup.html">interactive UI mockup</a>), plus a compact status tag and filter dropdown on the Resolutions list page.</li>
-          <li><strong>Mandatory pre-write hygiene validators:</strong> Before any Airtable write, deterministic validators convert raw API endpoints into direct agency portals (CROL, ACRIS, DOB BIS, Parks Capital Tracker) or auto-filtered Socrata Explore views, enforce strict ISO dates, and strip pre-adoption dates (such as original license dates on renewal votes).</li>
-          <li><strong>Scaling before the full 23-year archive goes live:</strong> Today's ~125 live resolutions fit in a single 458 KB JSON file, but publishing ~4,800 historical resolutions in one monolithic JSON file would balloon to ~18 to 22 MB. Splitting the static S3 export into a lightweight <code>resolutions-index.json</code> (~250 KB gzipped for instant search/filtering) plus on-demand year or per-resolution JSON files keeps page loads sub-second.</li>
-          <li><strong>Governance &amp; oversight without bottlenecks:</strong> Verified primary-source outcomes publish by default (eliminating a manual weekly approval queue), weak or unverified inferences are omitted automatically, and staff or officers retain full editorial control via the monthly high-salience digest and one-click <code>Outcome Lock</code>. Public pages show strictly verifiable public-record facts, never private strategy or commentary.</li>
-        </ul>
-      </section>
-
-      <section id="rollout">
-        <h2>9. Four-Phase Rollout Roadmap</h2>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Phase</th>
-                <th>Scope</th>
-                <th>Exit Criteria</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Phase 1: Small Pilot in Airtable</strong></td><td class="wrap">Add the 8 fields and a "Recent &amp; High-Salience Outcomes" staff view; backfill only the ~125 resolutions currently live on <code>cb8m.com</code>.</td><td class="wrap">15 to 20 records spot-checked with board leadership/staff to verify tone, accuracy, and source links.</td></tr>
-              <tr><td><strong>Phase 2: Turn On cb8m.com Display</strong></td><td class="wrap">Extend the Airtable-to-S3 sync and add the <em>Agency Action &amp; Outcome</em> card + list-page badge and outcome filter.</td><td class="wrap">Verified outcomes live on <code>cb8m.com/resolutions/&lt;number&gt;</code>; unchecked or blank items render nothing.</td></tr>
-              <tr><td><strong>Phase 3: Scheduled Automation &amp; Digest</strong></td><td class="wrap">Enable weekly Tier-1 deterministic sync, monthly Tier-2 proactive checks, <code>Outcome Lock</code> enforcement, and monthly review digest (starting in test mode).</td><td class="wrap">Two consecutive clean automated runs with zero unintended overwrites and concise review digest verified.</td></tr>
-              <tr><td><strong>Phase 4: Full 23-Year Archive &amp; Payload Split</strong></td><td class="wrap">Join the 4,775-verdict historical archive as legacy resolutions move to Live; split static JSON into index + on-demand shards.</td><td class="wrap">Full 2003 to 2026 record live on <code>cb8m.com</code> with fast mobile load times.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <div><strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes</div>
       <div>
-        <a href="/resolution-outcomes/mockup.html">UI Mockup</a> &middot;
-        <a href="/resolution-outcomes/explorer.html">Evidence Explorer</a> &middot;
-        <a href="/">Back to cb8m.sebthedev.com</a>
+        <strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes
+      </div>
+      <div>
+        Official board website: <a href="https://cb8m.com" target="_blank" rel="noopener">cb8m.com</a>
       </div>
     </div>
   </footer>
