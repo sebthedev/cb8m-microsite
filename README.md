@@ -6,11 +6,14 @@ Personal GitHub Pages microsite for sharing civic concepts, workflow prototypes,
 
 ## Structure
 
-- `/` (`index.html`): Unified project directory hub showcasing all 3 projects
+- `/` (`index.html`): Unified project directory hub showcasing all 4 projects
 - `/assets/site.css`: Shared design tokens, layout, card grids, tables, and responsive rules
 - `/autominutes/`: AutoMinutes for CB8M first-draft meeting minutes and committee resolution engine
   - `/autominutes/index.html`: Architecture overview, interactive excerpt viewer, 25 committee styleguide profiles, and Reviewer Queue preview
   - `/autominutes/samples/`: Sanitized sample PDF, Word (`.docx`), and page-1 preview outputs (Full Board, Transportation Committee, Street Life Committee)
+- `/resolutions-backfill/`: Historical CB8M Resolutions Backfill project (2003 to 2026)
+  - `/resolutions-backfill/index.html`: Searchable, filterable ledger of all 4,899 historical resolutions with live Airtable upload status and R-numbers, year-by-year progress table, and end-to-end acquisition/OCR/stamping pipeline summary
+  - `/resolutions-backfill/data/`: Sanitized JSON and CSV exports of all 4,899 historical resolutions
 - `/resolution-outcomes/`: 23-year CB8M Resolution Outcomes & Effectiveness project (2003 to 2026)
   - `/resolution-outcomes/index.html`: Resolution Outcomes project hub linking all 3 pillars and the UI mockup
   - `/resolution-outcomes/tracker.html`: Searchable Resolution Impact Tracker across 4,775 verified resolutions with primary-source PDF and agency links

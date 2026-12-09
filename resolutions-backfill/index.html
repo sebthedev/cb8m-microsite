@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CB8M Historical Resolutions Backfill (2003 to 2026) | cb8m.sebthedev.com</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <style>
+    /* Page-specific styles for Historical Resolutions Backfill */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 42, 74, 0.09);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preset-chip {
+      appearance: none;
+      border: 1px solid rgba(15, 42, 74, 0.2);
+      background: var(--cream);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .preset-chip:hover {
+      background: #ece6da;
+      border-color: var(--navy);
+    }
+
+    .preset-chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .preset-chip span {
+      opacity: 0.78;
+      font-weight: 500;
+      margin-left: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(145px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-grid-row2 {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 42, 74, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .ctrl-input,
+    .ctrl-select {
+      width: 100%;
+      border: 1px solid rgba(15, 42, 74, 0.22);
+      background: #ffffff;
+      color: var(--navy-dark);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+
+    .ctrl-input:focus,
+    .ctrl-select:focus {
+      outline: 2px solid rgba(201, 150, 44, 0.55);
+      border-color: var(--navy);
+    }
+
+    .inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .inline-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .inline-select-wrap select {
+      width: auto;
+      padding: 5px 8px;
+      font-size: 12.5px;
+    }
+
+    .results-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 12px 0;
+      font-size: 13.2px;
+      color: var(--muted);
+    }
+
+    .results-bar strong {
+      color: var(--navy);
+    }
+
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager button {
+      appearance: none;
+      border: 1px solid rgba(15, 42, 74, 0.22);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .pager button:hover:not(:disabled) {
+      background: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .pager button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .pager-info {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main interactive table */
+    .res-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    table.res-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.res-table th,
+    table.res-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(15, 42, 74, 0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.res-table th {
+      background: #eef1f5;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    table.res-table tbody tr.res-row {
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    table.res-table tbody tr.res-row:hover td {
+      background: #f8f9fb;
+    }
+
+    table.res-table tbody tr.res-row.expanded td {
+      background: #f5f2ea;
+      border-bottom-color: transparent;
+    }
+
+    .rnum-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(15, 42, 74, 0.24);
+      background: #eef3fa;
+      color: var(--navy);
+    }
+
+    a.rnum-badge:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .rnum-static {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: rgba(71, 85, 105, 0.25);
+    }
+
+    .rnum-empty {
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .st-chip {
+      display: inline-block;
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .st-uploaded {
+      background: #ecfdf3;
+      color: #166534;
+      border-color: rgba(22, 101, 52, 0.22);
+    }
+
+    .st-preexisting {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: rgba(29, 78, 216, 0.22);
+    }
+
+    .st-prior {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: rgba(71, 85, 105, 0.25);
+    }
+
+    .st-queued {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: rgba(146, 64, 14, 0.22);
+    }
+
+    .st-excluded {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: rgba(153, 27, 27, 0.22);
+    }
+
+    .wave-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px 5px;
+      margin-left: 4px;
+      border-radius: 2px;
+      background: var(--gold-soft);
+      color: #7c560d;
+      vertical-align: middle;
+    }
+
+    .title-cell {
+      min-width: 260px;
+      max-width: 440px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    .title-main {
+      font-weight: 500;
+      color: var(--navy-dark);
+    }
+
+    .micro-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .micro-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: rgba(15, 42, 74, 0.07);
+      color: var(--muted);
+    }
+
+    .date-cell,
+    .vote-cell {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .comm-cell {
+      min-width: 150px;
+      max-width: 210px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.38;
+    }
+
+    .src-cell {
+      white-space: nowrap;
+      font-size: 12.2px;
+    }
+
+    .src-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .pdf-link {
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .pdf-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Expandable detail row */
+    tr.detail-row td {
+      background: #fbfaf6;
+      padding: 14px 18px 16px;
+      border-bottom: 1px solid rgba(15, 42, 74, 0.16);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 22px;
+      font-size: 12.8px;
+    }
+
+    .detail-item-label {
+      font-size: 10.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .detail-item-val {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .detail-actions {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 42, 74, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Progress bars in Year table */
+    .pct-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 115px;
+    }
+
+    .pct-bar {
+      flex: 1;
+      height: 7px;
+      background: #e5e9f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pct-bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .pct-label {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      width: 40px;
+      text-align: right;
+    }
+
+    tr.year-click-row {
+      cursor: pointer;
+    }
+
+    tr.year-click-row:hover td {
+      background: #f5f2ea;
+    }
+
+    /* Pipeline step cards */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 18px 0 26px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 18px 20px;
+    }
+
+    .step-card.step-navy {
+      border-top-color: var(--navy);
+    }
+
+    .step-card.step-green {
+      border-top-color: var(--green);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--navy);
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+
+    .step-card p {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin: 0 0 8px;
+      line-height: 1.52;
+    }
+
+    .step-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-stat {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(15, 42, 74, 0.08);
+    }
+
+    .loading-box {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .title-cell {
+        min-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-strip">
+    <div class="notice-strip-inner">
+      <div>
+        <span class="notice-tag">Personal Workspace</span>
+        Personal archival engineering documentation and ledger by Sebastian Hallum Clarke (CB8M Member &amp; Co-Secretary). Not an official Manhattan Community Board 8 website; live adopted records are published at <a href="https://cb8m.com/resolutions" target="_blank" rel="noopener" style="color:#f7f4ee;">cb8m.com/resolutions</a>.
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-title">cb8m.sebthedev.com</span>
+        <span class="brand-sub">Civic concepts &amp; data prototypes for Manhattan Community District 8</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">All Projects</a>
+        <a href="/autominutes/">AutoMinutes</a>
+        <a href="/resolutions-backfill/" class="active">Resolutions Backfill</a>
+        <a href="/resolution-outcomes/">Resolution Outcomes</a>
+        <a href="/nlz-proposal/">Loading Zones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / Historical Resolutions Backfill</div>
+
+    <section class="hero">
+      <div class="kicker">Archival Digitization &amp; Airtable Migration (2003 to 2026) &middot; Live Airtable Sync Dec 8, 2026</div>
+      <h1>Historical Resolutions Backfill</h1>
+      <p>
+        Before 2026, 23 years of Manhattan Community Board 8 Full Board resolutions sat scattered across a legacy WordPress media library, multi-resolution monthly packets, Full Board minutes PDFs, and pre-WordPress Wayback Machine snapshots. This project gathered, OCR'd, deduplicated, titled, committee-classified, and prepared all <strong>4,899</strong> historical resolutions (September 2003 through October 2026) for CB8M's Airtable Resolutions database, with all 2024 to 2026 eligible resolutions already uploaded, archivally stamped, and live on <code>cb8m.com</code>.
+      </p>
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="#resolutions-table">Browse All 4,899 Resolutions</a>
+        <a class="btn btn-secondary" href="#how-we-gathered">How We Gathered &amp; Prepared the Data</a>
+        <a class="btn btn-secondary" href="/resolutions-backfill/data/historical_resolutions.csv" download>Download CSV (4,899 Rows)</a>
+        <a class="btn btn-secondary" href="/resolutions-backfill/data/historical_resolutions.json" target="_blank" rel="noopener">Raw JSON</a>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Backfill progress summary">
+      <div class="metric-box">
+        <div class="metric-val">4,899</div>
+        <div class="metric-lbl">Deduplicated historical resolutions cataloged (2003 to 2026; 100% PDF-backed)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val" style="color:var(--green);">752</div>
+        <div class="metric-lbl">Uploaded via backfill &amp; live in Airtable (<code>R191</code> to <code>R942</code>; 0 verification issues)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val" style="color:var(--amber);">3,993</div>
+        <div class="metric-lbl">Eligible 2003 to 2023 resolutions cleaned, titled, classified &amp; queued for upload</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val" style="color:var(--blue);">117</div>
+        <div class="metric-lbl">Already in Airtable prior to backfill (116 live native rows + 1 prior match)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">37</div>
+        <div class="metric-lbl">Excluded from upload (24 failed motions, 7 duplicates, 5 drafts/templates, 1 unknown)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">2,721</div>
+        <div class="metric-lbl">Unique source PDFs contributing resolutions (637 OCR'd; 121 re-OCR'd at 2.0&times;)</div>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Page sections">
+      <strong style="color:var(--navy);">Jump to:</strong>
+      <a href="#resolutions-table">1. Complete Historical Resolutions Table (4,899)</a> &middot;
+      <a href="#year-coverage">2. Coverage &amp; Upload Progress by Year</a> &middot;
+      <a href="#how-we-gathered">3. How We Gathered the Resolutions</a> &middot;
+      <a href="#data-preparation">4. How We Cleaned &amp; Prepared the Data</a> &middot;
+      <a href="#airtable-upload">5. Two-Round Airtable Upload &amp; PDF Stamping</a>
+    </nav>
+
+    <!-- SECTION 1: COMPLETE TABLE -->
+    <section id="resolutions-table" style="margin-top:28px;">
+      <div class="prose" style="margin-bottom:14px;">
+        <h2 style="margin-top:0;">1. Complete Historical Resolutions Table (4,899 Records)</h2>
+        <p>
+          Every deduplicated historical resolution gathered from September 2003 through October 2026, reconciled against live Airtable as of <strong>December 8, 2026</strong>. Click any <code>R###</code> badge to open the live resolution page on <code>cb8m.com</code>, or click any row to inspect its source filename, page span, excerpt note, OCR status, and provenance.
+        </p>
+      </div>
+
+      <div class="controls-panel" aria-label="Resolution table filters">
+        <div class="preset-bar">
+          <div class="preset-chips" id="statusChips" role="group" aria-label="Filter by Airtable upload status">
+            <button type="button" class="preset-chip active" data-status="all">All <span id="cntAll">4,899</span></button>
+            <button type="button" class="preset-chip" data-status="uploaded">Uploaded via Backfill <span id="cntUploaded">752</span></button>
+            <button type="button" class="preset-chip" data-status="queued">Queued for Upload <span id="cntQueued">3,993</span></button>
+            <button type="button" class="preset-chip" data-status="preexisting">Already in Airtable <span id="cntPreexisting">117</span></button>
+            <button type="button" class="preset-chip" data-status="excluded">Excluded <span id="cntExcluded">37</span></button>
+          </div>
+          <div class="inline-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnReset">Reset Filters</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">Export Filtered CSV</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field-group">
+            <label for="searchInput">Search R-Number, Title, Committee, Date, or Filename</label>
+            <input type="search" id="searchInput" class="ctrl-input" placeholder="e.g. R351, Second Avenue, Landmarks, 2018, bike lane..." autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="yearFilter">Year</label>
+            <select id="yearFilter" class="ctrl-select">
+              <option value="all">All Years (2003 to 2026)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="commFilter">Originating Committee</label>
+            <select id="commFilter" class="ctrl-select">
+              <option value="all">All Committees</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sourceFilter">Primary Archive Source</label>
+            <select id="sourceFilter" class="ctrl-select">
+              <option value="all">All 5 Sources</option>
+              <option value="bp">Block Party Archive (2,097)</option>
+              <option value="pkt">old.cb8m.com Resolution Packet (1,031)</option>
+              <option value="wp">old.cb8m.com Standalone PDF (1,011)</option>
+              <option value="min">old.cb8m.com Full Board Minutes (416)</option>
+              <option value="wb">Wayback Machine CDX (344)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-grid-row2">
+          <div class="inline-controls">
+            <label class="inline-select-wrap">
+              Sort by:
+              <select id="sortSelect" class="ctrl-select">
+                <option value="date_desc">Adoption Date (Newest First)</option>
+                <option value="date_asc">Adoption Date (Oldest First)</option>
+                <option value="rn_asc">R-Number (Ascending)</option>
+                <option value="rn_desc">R-Number (Descending)</option>
+                <option value="status">Airtable Status</option>
+                <option value="committee">Committee (A to Z)</option>
+              </select>
+            </label>
+            <label class="inline-select-wrap">
+              Rows per page:
+              <select id="perPageSelect" class="ctrl-select">
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+              </select>
+            </label>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted);">
+            Tip: Click any row to expand full provenance, page spans, and archival excerpt notes.
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <div id="resultsSummary">Loading 4,899 historical resolutions...</div>
+        <div class="pager" id="pagerTop" aria-label="Top pagination"></div>
+      </div>
+
+      <div class="res-table-wrap">
+        <table class="res-table" aria-label="Historical CB8M resolutions table">
+          <thead>
+            <tr>
+              <th>R-Number</th>
+              <th>Airtable Status</th>
+              <th>Adopted</th>
+              <th>Resolution Title</th>
+              <th>Committee</th>
+              <th>Vote</th>
+              <th>Source &amp; PDF</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="7" class="loading-box">Loading historical resolutions dataset...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="results-bar">
+        <div id="resultsSummaryBottom"></div>
+        <div class="pager" id="pagerBottom" aria-label="Bottom pagination"></div>
+      </div>
+
+      <div class="callout">
+        <strong>Live Airtable Reconciliation Note (Dec 8, 2026):</strong> CB8M's live Airtable Resolutions table holds <strong>908</strong> total records: <strong>752</strong> legacy backfill resolutions (<code>R191</code> to <code>R942</code>, all marked <code>Legacy Resolution = true</code> and <code>Review Status = Live</code>) plus <strong>156</strong> native 2025 to 2026 resolutions (<code>R4</code> to <code>R190</code>) entered directly through CB8M's current board workflow. Of those 156 native rows, <strong>115</strong> unique records match <strong>116</strong> rows in this historical catalog (two differently named <code>old.cb8m.com</code> PDFs for the same September 2026 Armani Ristorante resolution both matched <code>R156</code>), and <strong>41</strong> are newer or native-only 2026 records not present on <code>old.cb8m.com</code>. One April 2026 catalog record matched <code>R24</code> in the pre-backfill snapshot prior to cleanup in Airtable and is labeled <em>Prior Match (Archived)</em>.
+      </div>
+    </section>
+
+    <div class="prose">
+      <!-- SECTION 2: YEAR COVERAGE -->
+      <section id="year-coverage">
+        <h2>2. Coverage &amp; Upload Progress by Year (2003 to 2026)</h2>
+        <p>
+          Every eligible Full Board resolution from <strong>2024, 2025, and 2026</strong> is now live in Airtable (100% of eligible records across those three years, split between the 744 backfill records in 2024 to 2026 and 117 pre-existing native records). Eight additional resolutions from 2003 to 2023 were uploaded in the November 27 cross-era pilot (<code>R191</code> to <code>R198</code>), leaving <strong>3,993</strong> cleaned 2003 to 2023 records ready for staged upload. Click any year row below to filter the main table.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table" id="yearTable" aria-label="Historical resolutions by year and upload status">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Total</th>
+                <th class="num">Uploaded (Backfill)</th>
+                <th class="num">Already in Airtable</th>
+                <th class="num">Queued</th>
+                <th class="num">Excluded</th>
+                <th>Eligible In Airtable</th>
+                <th class="num">Block Party</th>
+                <th class="num">old.cb8m Standalone</th>
+                <th class="num">old.cb8m Packets</th>
+                <th class="num">old.cb8m Minutes</th>
+                <th class="num">Wayback CDX</th>
+              </tr>
+            </thead>
+            <tbody id="yearTableBody">
+              <tr><td colspan="12" class="loading-box">Loading year breakdown...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: HOW WE GATHERED -->
+      <section id="how-we-gathered">
+        <h2>3. How We Gathered the Historical Resolutions</h2>
+        <p>
+          CB8M's public web archive spanned three eras: a pre-WordPress site on <code>cb8m.com</code> (2003 to 2016, mostly surviving only in the Internet Archive), a WordPress site now archived at <code>old.cb8m.com</code> (2010 to 2026, storing standalone PDFs, monthly multi-resolution packets, and Full Board minutes across inconsistent URL structures), and the modern Airtable-backed <code>cb8m.com/resolutions</code> launched in 2026. No single source held a complete record. To recover the full 23-year history without missing years, we combined four independent primary feeds into one provenance-tracked catalog.
+        </p>
+
+        <div class="diagram-wrap" aria-label="Historical resolutions backfill pipeline diagram">
+          <svg viewBox="0 0 980 235" width="980" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-end backfill pipeline from four archival sources through OCR, deduplication, enrichment, and two-round Airtable upload">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f2a4a" />
+              </marker>
+            </defs>
+            <!-- Stage 1: Sources -->
+            <rect x="8" y="14" width="208" height="44" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3" />
+            <text x="112" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f2a4a">1. Block Party Archive</text>
+            <text x="112" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#526173">2,144 stubs &rarr; 1,462 PDFs (2,097 net)</text>
+
+            <rect x="8" y="68" width="208" height="44" rx="4" fill="#fffbeb" stroke="#c9962c" stroke-width="1.3" />
+            <text x="112" y="87" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f2a4a">2. old.cb8m.com WordPress</text>
+            <text x="112" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#526173">9,544 media + 2,309 events (2,458 net)</text>
+
+            <rect x="8" y="122" width="208" height="44" rx="4" fill="#f7f4ee" stroke="#0f2a4a" stroke-width="1.3" />
+            <text x="112" y="141" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f2a4a">3. Wayback Machine CDX</text>
+            <text x="112" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#526173">7,908 URLs &rarr; 93 pre-WP PDFs (344 net)</text>
+
+            <rect x="8" y="176" width="208" height="44" rx="4" fill="#ecfdf3" stroke="#166534" stroke-width="1.3" />
+            <text x="112" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f2a4a">4. Live Airtable Snapshot</text>
+            <text x="112" y="211" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#526173">158 pre-backfill rows (117 deduped)</text>
+
+            <!-- Connector lines to Stage 2 -->
+            <line x1="216" y1="36" x2="254" y2="116" stroke="#0f2a4a" stroke-width="1.2" opacity="0.6" />
+            <line x1="216" y1="90" x2="254" y2="116" stroke="#0f2a4a" stroke-width="1.2" opacity="0.6" />
+            <line x1="216" y1="144" x2="254" y2="116" stroke="#0f2a4a" stroke-width="1.2" opacity="0.6" />
+            <line x1="216" y1="198" x2="254" y2="116" stroke="#0f2a4a" stroke-width="1.2" opacity="0.6" />
+
+            <!-- Stage 2: Download & OCR -->
+            <rect x="256" y="42" width="194" height="148" rx="4" fill="#ffffff" stroke="#0f2a4a" stroke-width="1.5" />
+            <rect x="256" y="42" width="194" height="24" rx="3" fill="#0f2a4a" />
+            <text x="353" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">EXTRACT &amp; TWO-PASS OCR</text>
+            <text x="268" y="86" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 3,501 candidate PDFs fetched</text>
+            <text x="268" y="104" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 3,275 unique SHA-256 PDFs</text>
+            <text x="268" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 10,468 pages via pypdf</text>
+            <text x="268" y="140" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 637 scans via RapidOCR</text>
+            <text x="268" y="158" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 121 fused PDFs re-OCR'd 2.0&times;</text>
+            <text x="268" y="176" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#166534">0 failed downloads / 0 OCR errors</text>
+
+            <line x1="450" y1="116" x2="480" y2="116" stroke="#0f2a4a" stroke-width="1.6" marker-end="url(#arrow)" />
+
+            <!-- Stage 3: Split, Dedupe & Enrich -->
+            <rect x="484" y="42" width="218" height="148" rx="4" fill="#ffffff" stroke="#c9962c" stroke-width="1.5" />
+            <rect x="484" y="42" width="218" height="24" rx="3" fill="#c9962c" />
+            <text x="593" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">SPLIT, DEDUPE &amp; ENRICH</text>
+            <text x="496" y="86" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 368 packets/minutes split</text>
+            <text x="496" y="104" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 3,557 dup blocks/SHAs merged</text>
+            <text x="496" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,899 master records built</text>
+            <text x="496" y="140" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,871 stance-first titles</text>
+            <text x="496" y="158" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,752 committees mapped</text>
+            <text x="496" y="176" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#92400e">4,745 eligible for Airtable upload</text>
+
+            <line x1="702" y1="116" x2="732" y2="116" stroke="#0f2a4a" stroke-width="1.6" marker-end="url(#arrow)" />
+
+            <!-- Stage 4: Two-Round Upload -->
+            <rect x="736" y="42" width="236" height="148" rx="4" fill="#ffffff" stroke="#166534" stroke-width="1.5" />
+            <rect x="736" y="42" width="236" height="24" rx="3" fill="#166534" />
+            <text x="854" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">2-ROUND UPLOAD &amp; STAMP</text>
+            <text x="748" y="86" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R1: Create rows &rarr; get R### IDs</text>
+            <text x="748" y="104" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R2: Slice excerpts + stamp R###</text>
+            <text x="748" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R3: Read-back verification</text>
+            <text x="748" y="144" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#166534">Live: 752 uploaded (R191&ndash;R942)</text>
+            <text x="748" y="162" font-family="Inter, sans-serif" font-size="10.8" font-weight="600" fill="#92400e">Queued: 3,993 ready (2003&ndash;2023)</text>
+            <text x="748" y="179" font-family="Inter, sans-serif" font-size="10" fill="#526173">Atomic state ledger &middot; 0 duplicates</text>
+          </svg>
+          <div class="diagram-caption">End-to-end acquisition, OCR, deduplication, enrichment, and two-round Airtable upload architecture.</div>
+        </div>
+
+        <div class="pipeline-steps">
+          <div class="step-card step-navy">
+            <span class="step-badge">Source 1 &middot; 2010 to 2026</span>
+            <h3>Block Party NYC Archive</h3>
+            <p>
+              Queried the public Block Party archive (<code>blockparty.studio</code>) by year, indexing <strong>2,144</strong> resolution stubs and downloading all <strong>1,462</strong> unique underlying PDFs (190.5 MB total, 0 HTTP or network errors, including 53 shared multi-resolution packet PDFs). Merging 47 intra-source duplicates yielded <strong>2,097</strong> clean records.
+            </p>
+            <p>
+              Auditing yearly counts exposed a large ingestion gap in Block Party's coverage from 2017 to 2019 (only 8 resolutions in 2017, 1 in 2018, and 62 in 2019), confirming we needed direct primary-site crawling.
+            </p>
+            <div class="step-stat">Net contribution: 2,097 resolutions</div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">Source 2 &middot; 2005 to 2026</span>
+            <h3><code>old.cb8m.com</code> WordPress Crawl</h3>
+            <p>
+              Inventoried CB8M's legacy WordPress instance via its public REST APIs: <strong>9,544</strong> Media Library PDFs (<code>wp/v2/media</code>), <strong>2,309</strong> Events Calendar entries (1,734 with attached document links), <strong>130</strong> Pages (46 with document links), and <strong>812</strong> Posts (203 with document links). We also logged <strong>246</strong> external Google Drive links (115 on Full Board / Land Use pages, mostly pre-meeting application packets).
+            </p>
+            <p>
+              Filtering out agendas, newsletters, flyers, and PDFs already fetched via Block Party produced <strong>1,946</strong> net-new candidate PDFs, completely closing the 2017 to 2019 gap and capturing recent 2024 to 2026 standalone PDFs.
+            </p>
+            <div class="step-stat">Net contribution: 2,458 resolutions (1,011 standalone, 1,031 packets, 416 FB minutes)</div>
+          </div>
+
+          <div class="step-card step-navy">
+            <span class="step-badge">Source 3 &middot; 2003 to 2016</span>
+            <h3>Wayback Machine CDX Recovery</h3>
+            <p>
+              Queried the Internet Archive Wayback Machine CDX API for all archived PDFs under <code>cb8m.com/*</code>, returning <strong>7,908</strong> unique historical URLs (legacy <code>nyc.gov/html/mancb8/*</code> and <code>nyc.gov/site/manhattancb8/*</code> queries returned 0 PDFs).
+            </p>
+            <p>
+              After excluding 159 pre-WordPress files that had already migrated to <code>old.cb8m.com</code>, we downloaded <strong>93</strong> net-new pre-WordPress PDFs directly from Wayback snapshots (with raw <code>id_</code> replay URLs), recovering resolutions back to September 2003.
+            </p>
+            <div class="step-stat">Net contribution: 344 resolutions (extending archive 7 years earlier)</div>
+          </div>
+
+          <div class="step-card step-green">
+            <span class="step-badge">Source 4 &middot; Deduplication Baseline</span>
+            <h3>Live Airtable Cross-Reference</h3>
+            <p>
+              Pulled a read-only snapshot of CB8M's live Airtable Resolutions table prior to building the master catalog (158 native rows at snapshot time; 156 native non-legacy rows live as of Dec 8, 2026) and matched every incoming historical record by date, title similarity, and address/applicant tokens.
+            </p>
+            <p>
+              This flagged <strong>117</strong> historical records already entered natively in Airtable so the backfill uploader skips them automatically and never creates duplicate rows.
+            </p>
+            <div class="step-stat">Prevented 117 duplicate Airtable records</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: DATA PREPARATION -->
+      <section id="data-preparation">
+        <h2>4. How We Cleaned &amp; Prepared the Data for Airtable</h2>
+        <p>
+          Raw historical PDFs cannot be loaded directly into a public searchable database: hundreds were image-only scans, hundreds more were 10-to-36-page monthly packets or Full Board minutes combining dozens of resolutions in one file, filenames were inconsistent, and OCR text often contained fused words or letterhead headers. We built a six-stage deterministic preparation pipeline to bring every record up to live <code>cb8m.com</code> quality before uploading.
+        </p>
+
+        <div class="pipeline-steps">
+          <div class="step-card step-navy">
+            <span class="step-badge">Step 1 &middot; Text Extraction</span>
+            <h3>PDF Verification &amp; Digital Extraction</h3>
+            <p>
+              Downloaded all <strong>3,501</strong> candidate PDFs (1,462 Block Party + 2,039 supplemental) with <strong>0 failed downloads</strong>, verified <code>%PDF-</code> headers, and deduplicated by SHA-256 hash to <strong>3,275</strong> unique PDFs spanning <strong>10,468</strong> total pages.
+            </p>
+            <p>
+              Extracted embedded text layers page-by-page using <code>pypdf</code>, flagging any PDF whose pages lacked selectable text for the OCR queue.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">Step 2 &middot; Two-Pass Local OCR</span>
+            <h3>Prioritized RapidOCR &amp; 2.0&times; Re-OCR</h3>
+            <p>
+              Ran local <code>pypdfium2</code> + <code>RapidOCR</code> across <strong>637</strong> scanned PDFs (1,794 pages in the prioritized main pass, 0 failures; deliberately skipping 11 large scanned ULURP/BSA applicant packets that were not resolutions), recovering full text for <strong>817</strong> resolutions.
+            </p>
+            <p>
+              A follow-up quality script scanned every OCR'd body for fused words (<code>[A-Za-z]{22,}</code>) caused by lower-DPI scans and selectively re-OCR'd <strong>121</strong> affected PDFs at <code>2.0&times;</code> render scale, replacing pages only when word-fusion scores strictly improved.
+            </p>
+          </div>
+
+          <div class="step-card step-navy">
+            <span class="step-badge">Step 3 &middot; Splitting &amp; Deduplication</span>
+            <h3>Multi-Resolution Parsing &amp; Provenance</h3>
+            <p>
+              Split <strong>368</strong> multi-resolution monthly packets and Full Board minutes PDFs into individual resolutions while recording each resolution's exact <code>page_start..page_end</code> span and source provenance chain.
+            </p>
+            <p>
+              Logged and excluded <strong>116</strong> non-resolution PDFs, skipped <strong>22</strong> DRAFT minutes where FINAL minutes existed, merged <strong>54</strong> duplicate-SHA files and <strong>3,503</strong> duplicate resolution blocks across overlapping sources, and audited out <strong>7</strong> residual 2024 to 2025 minutes duplicates of standalone PDFs.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">Step 4 &middot; Archival Titles</span>
+            <h3>Stance-First Title Normalization</h3>
+            <p>
+              Generated <strong>4,871</strong> concise, consistent archival titles for Airtable's <code>Manual Title Override</code> field following live CB8M style: board stance first (<code>Approve ...</code>, <code>Disapprove ...</code>, <code>Support ...</code>, <code>Request ...</code>) followed by the applicant/DBA, address, or policy subject.
+            </p>
+            <p>
+              Verified stance directly against the adopted <code>BE IT RESOLVED</code> clause (never assuming approval from filenames), stripped agenda item prefixes (<code>Item 1D:</code>), and repaired OCR spacing typos.
+            </p>
+          </div>
+
+          <div class="step-card step-navy">
+            <span class="step-badge">Step 5 &middot; Taxonomy Mapping</span>
+            <h3>Originating Committee Classification</h3>
+            <p>
+              Mapped <strong>4,752</strong> eligible historical resolutions onto CB8M's <strong>28</strong> live Airtable Committee records (supporting single committees, genuine joint-committee resolutions, and direct Full Board items with no committee of origin).
+            </p>
+            <p>
+              Classification prioritized explicit primary signals first (linked <code>old.cb8m.com</code> calendar events and PDF filenames) before inspecting full resolution text, ensuring consistent filtering across 23 years of committee renames.
+            </p>
+          </div>
+
+          <div class="step-card step-green">
+            <span class="step-badge">Step 6 &middot; Pre-Upload QA Gate</span>
+            <h3>Eligibility Screen, Dates &amp; Markdown Body</h3>
+            <p>
+              Resolved <strong>100%</strong> of catalog records to valid <code>YYYY-MM-DD</code> adoption dates and parsed <strong>3,225</strong> vote tallies (3,112 numeric tallies plus 113 unanimous/acclamation votes). Stripped repeating letterhead addresses and page footers from Markdown body text.
+            </p>
+            <p>
+              Screened the 4,899-record master catalog down to <strong>4,745</strong> eligible adopted Full Board resolutions by excluding 117 pre-existing Airtable records, 24 failed motions, 7 audited duplicates, 5 unadopted drafts/templates, and 1 unknown-body document.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TWO-ROUND UPLOAD & PDF STAMPING -->
+      <section id="airtable-upload">
+        <h2>5. Two-Round Airtable Upload, Archival PDF Stamping &amp; Rollout Status</h2>
+        <p>
+          Because Airtable assigns each resolution's sequential <code>R###</code> number only after a row is created, uploading historical resolutions with stamped archival PDFs requires a strict, resumable two-round workflow (plus read-back verification) backed by an atomic local state ledger (<code>pending &rarr; created &rarr; stamped &rarr; uploaded &rarr; verified</code>). Every API call targets immutable Airtable field IDs rather than mutable column names, and the uploader defaults to <code>--dry-run</code> unless explicitly executed.
+        </p>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Round 1: Batched Record Creation</h3>
+            <ul>
+              <li>Creates Airtable rows in batches of 10 with <code>Legacy Resolution = true</code>, <code>Full Board Pass Date</code>, cleaned Markdown <code>Body</code>, <code>Manual Title Override</code>, linked <code>Originating Committee</code>, and a full provenance summary in <code>Notes</code> (original URL, Wayback backup, calendar event, parsed tally, and source SHA-256).</li>
+              <li>Captures Airtable's newly assigned sequential <code>R###</code> identifier immediately and records it in the local ledger so any network interruption resumes with zero duplicate rows.</li>
+            </ul>
+          </div>
+          <div class="panel panel-good">
+            <h3>Round 2 &amp; 3: Excerpt Slicing, Whitespace Stamping &amp; Verification</h3>
+            <ul>
+              <li><strong>Excerpt slicing:</strong> For resolutions embedded inside multi-resolution packets or Full Board minutes, extracts only the exact <code>page_start..page_end</code> pages and adds a clean archival citation footer (for example, <em>Excerpt from April 2026 Full Board Minutes (p. 13 of 15)</em>), applied to <strong>109</strong> of the 752 uploaded PDFs.</li>
+              <li><strong>Whitespace-aware R-number stamp:</strong> Renders page 1 at 72 DPI and uses pixel-level integral-image whitespace detection to stamp <code>CB8M Resolution R####</code> cleanly without colliding with letterheads or text (748 placed in the top-right margin, 3 in the upper-right band, 1 via extended top margin).</li>
+              <li><strong>Size compliance &amp; read-back QA:</strong> Recompresses any file above 4.9 MB to stay under Airtable's 5 MB upload limit (0 needed so far), uploads via Airtable's attachment endpoint, and reads back every created record to confirm field fidelity and valid PDF attachment (<strong>0</strong> verification issues across all 752 records).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Rollout Phases &amp; Current Status (Verified Dec 8, 2026)</h3>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Backfill rollout phases">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Date Executed</th>
+                <th>Scope</th>
+                <th class="num">Records</th>
+                <th>Assigned R-Numbers</th>
+                <th>Live Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 1: Cross-Era Pilot</strong></td>
+                <td>Nov 27, 2026</td>
+                <td class="wrap">10 representative resolutions spanning 2003 to 2026 across all 5 archive sources (testing OCR, packet slicing, stamping, and <code>cb8m.com</code> display)</td>
+                <td class="num"><strong>10</strong></td>
+                <td><code>R191</code> &ndash; <code>R200</code></td>
+                <td><span class="st-chip st-uploaded">Live &amp; Verified (10/10)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 2: 2024 to 2026 Wave</strong></td>
+                <td>Nov 30, 2026</td>
+                <td class="wrap">All remaining eligible adopted resolutions from 2024, 2025, and 2026 (completing 100% of eligible 2024 to 2026 coverage alongside 117 pre-existing native records)</td>
+                <td class="num"><strong>742</strong></td>
+                <td><code>R201</code> &ndash; <code>R942</code></td>
+                <td><span class="st-chip st-uploaded">Live &amp; Verified (744/744*)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 3: 2003 to 2023 Queue</strong></td>
+                <td>Queued</td>
+                <td class="wrap">All remaining eligible historical resolutions from September 2003 through December 2023 (fully cataloged, OCR'd, titled, and committee-classified)</td>
+                <td class="num"><strong>3,993</strong></td>
+                <td>Pending upload</td>
+                <td><span class="st-chip st-queued">Ready &amp; Queued</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.8px; color:var(--muted); margin-top:-12px;">
+          *The Phase 2 verification pass audited all 744 uploaded 2024 to 2026 records together (742 newly created plus 2025/2026 pilot records <code>R199</code> and <code>R200</code>), passing 744/744 with 0 issues.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <strong>Sebastian Hallum Clarke</strong> &middot; Personal CB8M concepts &amp; prototypes
+      </div>
+      <div>
+        Official board website: <a href="https://cb8m.com" target="_blank" rel="noopener">cb8m.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA_URL = "/resolutions-backfill/data/historical_resolutions.json";
+
+      var SOURCE_LABELS = {
+        bp: "Block Party",
+        wp: "old.cb8m.com PDF",
+        pkt: "old.cb8m.com Packet",
+        min: "old.cb8m.com Minutes",
+        wb: "Wayback CDX"
+      };
+
+      var SOURCE_FULL = {
+        bp: "Block Party NYC Archive",
+        wp: "old.cb8m.com Standalone PDF",
+        pkt: "old.cb8m.com Multi-Resolution Packet",
+        min: "old.cb8m.com Full Board / Land Use Minutes",
+        wb: "Wayback Machine CDX (Pre-WordPress)"
+      };
+
+      var STATUS_INFO = {
+        uploaded: { label: "Uploaded (Live)", cls: "st-uploaded", group: "uploaded", order: 1 },
+        preexisting: { label: "Already in Airtable", cls: "st-preexisting", group: "preexisting", order: 2 },
+        prior_match: { label: "Prior Match (Archived)", cls: "st-prior", group: "preexisting", order: 3 },
+        queued: { label: "Queued for Upload", cls: "st-queued", group: "queued", order: 4 },
+        excl_failed: { label: "Excluded: Failed Motion", cls: "st-excluded", group: "excluded", order: 5 },
+        excl_dup: { label: "Excluded: Duplicate", cls: "st-excluded", group: "excluded", order: 6 },
+        excl_draft: { label: "Excluded: Draft / Template", cls: "st-excluded", group: "excluded", order: 7 },
+        excl_unknown: { label: "Excluded: Unknown Body", cls: "st-excluded", group: "excluded", order: 8 }
+      };
+
+      var allRecords = [];
+      var filteredRecords = [];
+      var expandedIdx = null;
+
+      var state = {
+        status: "all",
+        search: "",
+        year: "all",
+        committee: "all",
+        source: "all",
+        sort: "date_desc",
+        page: 1,
+        perPage: 50
+      };
+
+      var els = {
+        statusChips: document.getElementById("statusChips"),
+        searchInput: document.getElementById("searchInput"),
+        yearFilter: document.getElementById("yearFilter"),
+        commFilter: document.getElementById("commFilter"),
+        sourceFilter: document.getElementById("sourceFilter"),
+        sortSelect: document.getElementById("sortSelect"),
+        perPageSelect: document.getElementById("perPageSelect"),
+        btnReset: document.getElementById("btnReset"),
+        btnExportCsv: document.getElementById("btnExportCsv"),
+        resultsSummary: document.getElementById("resultsSummary"),
+        resultsSummaryBottom: document.getElementById("resultsSummaryBottom"),
+        pagerTop: document.getElementById("pagerTop"),
+        pagerBottom: document.getElementById("pagerBottom"),
+        tableBody: document.getElementById("tableBody"),
+        yearTableBody: document.getElementById("yearTableBody")
+      };
+
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function rNumVal(rn) {
+        if (!rn) return 0;
+        var m = /^R(\d+)$/.exec(rn);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function fmtNum(n) {
+        return Number(n).toLocaleString("en-US");
+      }
+
+      function initFromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("status")) state.status = params.get("status");
+        if (params.get("q")) {
+          state.search = params.get("q");
+          els.searchInput.value = state.search;
+        }
+        if (params.get("year")) state.year = params.get("year");
+        if (params.get("committee")) state.committee = params.get("committee");
+        if (params.get("source")) state.source = params.get("source");
+        if (params.get("sort")) {
+          state.sort = params.get("sort");
+          els.sortSelect.value = state.sort;
+        }
+      }
+
+      function syncChipUI() {
+        var buttons = els.statusChips.querySelectorAll(".preset-chip");
+        buttons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-status") === state.status);
+        });
+      }
+
+      function populateDropdowns(data) {
+        data.by_year.forEach(function (y) {
+          var opt = document.createElement("option");
+          opt.value = y.year;
+          opt.textContent = y.year + " (" + fmtNum(y.total) + ")";
+          els.yearFilter.appendChild(opt);
+        });
+        if (state.year !== "all") els.yearFilter.value = state.year;
+
+        data.committees.forEach(function (c) {
+          var opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = c;
+          els.commFilter.appendChild(opt);
+        });
+        var directOpt = document.createElement("option");
+        directOpt.value = "__direct__";
+        directOpt.textContent = "Full Board Direct / Unspecified (12)";
+        els.commFilter.appendChild(directOpt);
+        if (state.committee !== "all") els.commFilter.value = state.committee;
+
+        if (state.source !== "all") els.sourceFilter.value = state.source;
+      }
+
+      function renderYearTable(byYear) {
+        var totals = {
+          total: 0, uploaded: 0, preexisting: 0, queued: 0, excluded: 0,
+          bp: 0, wp: 0, pkt: 0, min: 0, wb: 0
+        };
+        var rowsHtml = byYear.map(function (y) {
+          totals.total += y.total;
+          totals.uploaded += y.uploaded;
+          totals.preexisting += y.preexisting;
+          totals.queued += y.queued;
+          totals.excluded += y.excluded;
+          totals.bp += y.bp;
+          totals.wp += y.wp;
+          totals.pkt += y.pkt;
+          totals.min += y.min;
+          totals.wb += y.wb;
+
+          var denom = y.total - y.excluded;
+          var inAt = y.uploaded + y.preexisting;
+          var pct = denom > 0 ? Math.round((inAt / denom) * 1000) / 10 : 0;
+          var pctStr = pct === 100 ? "100%" : (pct === 0 ? "0%" : pct.toFixed(1) + "%");
+          return (
+            '<tr class="year-click-row" data-year="' + esc(y.year) + '" title="Click to filter main table to ' + esc(y.year) + '">' +
+            '<td><strong>' + esc(y.year) + '</strong></td>' +
+            '<td class="num"><strong>' + fmtNum(y.total) + '</strong></td>' +
+            '<td class="num" style="color:' + (y.uploaded ? 'var(--green)' : 'var(--muted)') + '; font-weight:' + (y.uploaded ? '600' : '400') + ';">' + fmtNum(y.uploaded) + '</td>' +
+            '<td class="num" style="color:' + (y.preexisting ? 'var(--blue)' : 'var(--muted)') + ';">' + fmtNum(y.preexisting) + '</td>' +
+            '<td class="num">' + fmtNum(y.queued) + '</td>' +
+            '<td class="num">' + fmtNum(y.excluded) + '</td>' +
+            '<td><div class="pct-bar-wrap"><div class="pct-bar"><div class="pct-bar-fill" style="width:' + Math.min(100, pct) + '%;"></div></div><span class="pct-label">' + pctStr + '</span></div></td>' +
+            '<td class="num">' + fmtNum(y.bp) + '</td>' +
+            '<td class="num">' + fmtNum(y.wp) + '</td>' +
+            '<td class="num">' + fmtNum(y.pkt) + '</td>' +
+            '<td class="num">' + fmtNum(y.min) + '</td>' +
+            '<td class="num">' + fmtNum(y.wb) + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        var totDenom = totals.total - totals.excluded;
+        var totInAt = totals.uploaded + totals.preexisting;
+        var totPct = totDenom > 0 ? Math.round((totInAt / totDenom) * 1000) / 10 : 0;
+        rowsHtml +=
+          '<tr style="background:#eef1f5; font-weight:700;">' +
+          '<td>Total</td>' +
+          '<td class="num">' + fmtNum(totals.total) + '</td>' +
+          '<td class="num" style="color:var(--green);">' + fmtNum(totals.uploaded) + '</td>' +
+          '<td class="num" style="color:var(--blue);">' + fmtNum(totals.preexisting) + '</td>' +
+          '<td class="num">' + fmtNum(totals.queued) + '</td>' +
+          '<td class="num">' + fmtNum(totals.excluded) + '</td>' +
+          '<td><div class="pct-bar-wrap"><div class="pct-bar"><div class="pct-bar-fill" style="width:' + totPct + '%;"></div></div><span class="pct-label">' + totPct.toFixed(1) + '%</span></div></td>' +
+          '<td class="num">' + fmtNum(totals.bp) + '</td>' +
+          '<td class="num">' + fmtNum(totals.wp) + '</td>' +
+          '<td class="num">' + fmtNum(totals.pkt) + '</td>' +
+          '<td class="num">' + fmtNum(totals.min) + '</td>' +
+          '<td class="num">' + fmtNum(totals.wb) + '</td>' +
+          '</tr>';
+
+        els.yearTableBody.innerHTML = rowsHtml;
+
+        els.yearTableBody.querySelectorAll("tr.year-click-row").forEach(function (tr) {
+          tr.addEventListener("click", function () {
+            var yr = tr.getAttribute("data-year");
+            state.year = yr;
+            els.yearFilter.value = yr;
+            state.page = 1;
+            applyFilters();
+            document.getElementById("resolutions-table").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function applyFilters() {
+        var q = state.search.trim().toLowerCase();
+        var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+        filteredRecords = allRecords.filter(function (r) {
+          var stInfo = STATUS_INFO[r.st] || { group: "excluded" };
+          if (state.status !== "all" && stInfo.group !== state.status) return false;
+          if (state.year !== "all" && r.d.slice(0, 4) !== state.year) return false;
+          if (state.source !== "all" && r.s !== state.source) return false;
+          if (state.committee !== "all") {
+            if (state.committee === "__direct__") {
+              if (r.c) return false;
+            } else {
+              if (!r.c || r.c.indexOf(state.committee) === -1) return false;
+            }
+          }
+          if (tokens.length > 0) {
+            var hay = r._hay;
+            for (var i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(tokens[i]) === -1) return false;
+            }
+          }
+          return true;
+        });
+
+        var sortMode = state.sort;
+        filteredRecords.sort(function (a, b) {
+          if (sortMode === "date_desc") {
+            if (a.d !== b.d) return a.d < b.d ? 1 : -1;
+            return rNumVal(b.rn) - rNumVal(a.rn);
+          }
+          if (sortMode === "date_asc") {
+            if (a.d !== b.d) return a.d > b.d ? 1 : -1;
+            return rNumVal(a.rn) - rNumVal(b.rn);
+          }
+          if (sortMode === "rn_asc") {
+            var ra = rNumVal(a.rn) || 999999;
+            var rb = rNumVal(b.rn) || 999999;
+            if (ra !== rb) return ra - rb;
+            return a.d < b.d ? 1 : -1;
+          }
+          if (sortMode === "rn_desc") {
+            var ra2 = rNumVal(a.rn);
+            var rb2 = rNumVal(b.rn);
+            if (ra2 !== rb2) return rb2 - ra2;
+            return a.d < b.d ? 1 : -1;
+          }
+          if (sortMode === "status") {
+            var oa = (STATUS_INFO[a.st] || { order: 99 }).order;
+            var ob = (STATUS_INFO[b.st] || { order: 99 }).order;
+            if (oa !== ob) return oa - ob;
+            return a.d < b.d ? 1 : -1;
+          }
+          if (sortMode === "committee") {
+            var ca = (a.c || "zzz").toLowerCase();
+            var cb = (b.c || "zzz").toLowerCase();
+            if (ca !== cb) return ca < cb ? -1 : 1;
+            return a.d < b.d ? 1 : -1;
+          }
+          return 0;
+        });
+
+        expandedIdx = null;
+        renderTable();
+      }
+
+      function buildPagerHtml(page, totalPages) {
+        return (
+          '<button type="button" data-act="first"' + (page <= 1 ? ' disabled' : '') + '>&laquo; First</button>' +
+          '<button type="button" data-act="prev"' + (page <= 1 ? ' disabled' : '') + '>&lsaquo; Prev</button>' +
+          '<span class="pager-info">Page ' + fmtNum(page) + ' of ' + fmtNum(totalPages) + '</span>' +
+          '<button type="button" data-act="next"' + (page >= totalPages ? ' disabled' : '') + '>Next &rsaquo;</button>' +
+          '<button type="button" data-act="last"' + (page >= totalPages ? ' disabled' : '') + '>Last &raquo;</button>'
+        );
+      }
+
+      function bindPager(container, totalPages) {
+        container.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var act = btn.getAttribute("data-act");
+            if (act === "first") state.page = 1;
+            else if (act === "prev" && state.page > 1) state.page -= 1;
+            else if (act === "next" && state.page < totalPages) state.page += 1;
+            else if (act === "last") state.page = totalPages;
+            expandedIdx = null;
+            renderTable();
+            document.getElementById("resolutions-table").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      }
+
+      function renderDetailRow(r) {
+        var stInfo = STATUS_INFO[r.st] || { label: r.st };
+        var isLiveWeb = r.rn && r.rs === "Live";
+        var cb8Url = isLiveWeb ? ("https://cb8m.com/resolutions/" + encodeURIComponent(r.rn)) : "";
+        var waveTxt = r.w === "pilot" ? "Phase 1 Cross-Era Pilot (Nov 27, 2026)" : (r.w === "wave1" ? "Phase 2 2024 to 2026 Wave (Nov 30, 2026)" : (r.st === "preexisting" ? "Entered natively in Airtable" : "Not yet uploaded"));
+        var revTxt = r.rs ? r.rs : "N/A";
+        return (
+          '<tr class="detail-row"><td colspan="7">' +
+            '<div class="detail-grid">' +
+              '<div><div class="detail-item-label">Airtable Upload Status</div><div class="detail-item-val">' + esc(stInfo.label) + (r.rn ? ' (' + esc(r.rn) + ')' : '') + '</div></div>' +
+              '<div><div class="detail-item-label">Upload Wave / Review Status</div><div class="detail-item-val">' + esc(waveTxt) + ' &middot; Review: ' + esc(revTxt) + '</div></div>' +
+              '<div><div class="detail-item-label">Meeting Body &amp; Outcome</div><div class="detail-item-val">' + esc(r.mb || "—") + ' &middot; ' + esc(r.o || "—") + (r.v ? ' (' + esc(r.v) + ')' : '') + '</div></div>' +
+              '<div><div class="detail-item-label">Primary Archive Source</div><div class="detail-item-val">' + esc(SOURCE_FULL[r.s] || r.s) + '</div></div>' +
+              '<div><div class="detail-item-label">Source PDF Filename</div><div class="detail-item-val"><code>' + esc(r.fn || "—") + '</code></div></div>' +
+              '<div><div class="detail-item-label">Page Span &amp; Text Extraction</div><div class="detail-item-val">Pages ' + esc(r.pg || "—") + ' &middot; ' + (r.ocr ? 'RapidOCR scan extraction' : 'Born-digital PDF text') + (r.exc ? '<br /><em>' + esc(r.exc) + '</em>' : '') + '</div></div>' +
+            '</div>' +
+            '<div class="detail-actions">' +
+              (cb8Url ? '<a class="btn btn-primary btn-sm" href="' + esc(cb8Url) + '" target="_blank" rel="noopener">Open Live on cb8m.com (' + esc(r.rn) + ')</a>' : '') +
+              '<a class="btn btn-secondary btn-sm" href="' + esc(r.u) + '" target="_blank" rel="noopener">Open Primary Source PDF</a>' +
+            '</div>' +
+          '</td></tr>'
+        );
+      }
+
+      function renderTable() {
+        var total = filteredRecords.length;
+        var totalPages = Math.max(1, Math.ceil(total / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        var start = (state.page - 1) * state.perPage;
+        var end = Math.min(total, start + state.perPage);
+        var slice = filteredRecords.slice(start, end);
+
+        var withRn = 0;
+        for (var i = 0; i < total; i++) {
+          if (filteredRecords[i].rn) withRn++;
+        }
+
+        var summaryHtml = total === 0
+          ? 'Showing <strong>0</strong> matching resolutions.'
+          : 'Showing <strong>' + fmtNum(start + 1) + '&ndash;' + fmtNum(end) + '</strong> of <strong>' + fmtNum(total) + '</strong> matching resolutions (<strong>' + fmtNum(withRn) + '</strong> with Airtable R-numbers)';
+        els.resultsSummary.innerHTML = summaryHtml;
+        els.resultsSummaryBottom.innerHTML = summaryHtml;
+
+        var pagerHtml = buildPagerHtml(state.page, totalPages);
+        els.pagerTop.innerHTML = pagerHtml;
+        els.pagerBottom.innerHTML = pagerHtml;
+        bindPager(els.pagerTop, totalPages);
+        bindPager(els.pagerBottom, totalPages);
+
+        if (slice.length === 0) {
+          els.tableBody.innerHTML = '<tr><td colspan="7" class="loading-box">No historical resolutions match the current filters. Try clearing a filter or broadening your search.</td></tr>';
+          return;
+        }
+
+        var htmlParts = [];
+        slice.forEach(function (r, localIdx) {
+          var globalIdx = start + localIdx;
+          var isExp = expandedIdx === globalIdx;
+          var stInfo = STATUS_INFO[r.st] || { label: r.st, cls: "st-prior" };
+
+          var rnHtml;
+          if (r.rn && r.rs === "Live") {
+            rnHtml = '<a class="rnum-badge" href="https://cb8m.com/resolutions/' + encodeURIComponent(r.rn) + '" target="_blank" rel="noopener" title="Open ' + esc(r.rn) + ' on cb8m.com" onclick="event.stopPropagation();">' + esc(r.rn) + '</a>';
+          } else if (r.rn) {
+            rnHtml = '<span class="rnum-badge rnum-static" title="Airtable Review Status: ' + esc(r.rs || "Unreviewed") + '">' + esc(r.rn) + '</span>';
+          } else {
+            rnHtml = '<span class="rnum-empty">&mdash;</span>';
+          }
+
+          var stHtml = '<span class="st-chip ' + stInfo.cls + '">' + esc(stInfo.label) + '</span>';
+          if (r.w === "pilot") {
+            stHtml += '<span class="wave-tag" title="Uploaded in Phase 1 Cross-Era Pilot (Nov 27, 2026)">Pilot</span>';
+          }
+
+          var tags = [];
+          if (r.ocr) tags.push('<span class="micro-tag" title="Extracted via local RapidOCR">OCR</span>');
+          if (r.ex) tags.push('<span class="micro-tag" title="Extracted from multi-resolution packet or minutes">Excerpt</span>');
+          var microHtml = tags.length ? '<span class="micro-tags">' + tags.join("") + '</span>' : "";
+
+          htmlParts.push(
+            '<tr class="res-row' + (isExp ? ' expanded' : '') + '" data-gidx="' + globalIdx + '">' +
+              '<td>' + rnHtml + '</td>' +
+              '<td>' + stHtml + '</td>' +
+              '<td class="date-cell">' + esc(r.d) + '</td>' +
+              '<td class="title-cell"><span class="title-main">' + esc(r.t) + '</span>' + microHtml + '</td>' +
+              '<td class="comm-cell">' + esc(r.c || "Full Board (Direct)") + '</td>' +
+              '<td class="vote-cell">' + esc(r.v || "—") + '</td>' +
+              '<td class="src-cell"><span class="src-label">' + esc(SOURCE_LABELS[r.s] || r.s) + '</span><a class="pdf-link" href="' + esc(r.u) + '" target="_blank" rel="noopener" onclick="event.stopPropagation();">Source PDF &nearr;</a></td>' +
+            '</tr>'
+          );
+
+          if (isExp) {
+            htmlParts.push(renderDetailRow(r));
+          }
+        });
+
+        els.tableBody.innerHTML = htmlParts.join("");
+
+        els.tableBody.querySelectorAll("tr.res-row").forEach(function (tr) {
+          tr.addEventListener("click", function () {
+            var idx = parseInt(tr.getAttribute("data-gidx"), 10);
+            expandedIdx = (expandedIdx === idx) ? null : idx;
+            renderTable();
+          });
+        });
+      }
+
+      function csvCell(val) {
+        var s = String(val === null || val === undefined ? "" : val);
+        if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function exportFilteredCsv() {
+        var header = ["r_number", "airtable_status", "review_status", "adoption_date", "title", "committee", "vote_tally", "outcome", "meeting_body", "primary_source", "source_pdf_url", "cb8m_url"];
+        var lines = [header.join(",")];
+        filteredRecords.forEach(function (r) {
+          var stInfo = STATUS_INFO[r.st] || { label: r.st };
+          var cb8Url = (r.rn && r.rs === "Live") ? ("https://cb8m.com/resolutions/" + r.rn) : "";
+          lines.push([
+            r.rn, stInfo.label, r.rs, r.d, r.t, r.c, r.v, r.o, r.mb,
+            SOURCE_FULL[r.s] || r.s, r.u, cb8Url
+          ].map(csvCell).join(","));
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "cb8m_historical_resolutions_filtered.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function bindControls() {
+        els.statusChips.querySelectorAll(".preset-chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.status = btn.getAttribute("data-status");
+            state.page = 1;
+            syncChipUI();
+            applyFilters();
+          });
+        });
+
+        var searchTimer = null;
+        els.searchInput.addEventListener("input", function () {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(function () {
+            state.search = els.searchInput.value;
+            state.page = 1;
+            applyFilters();
+          }, 140);
+        });
+
+        els.yearFilter.addEventListener("change", function () {
+          state.year = els.yearFilter.value;
+          state.page = 1;
+          applyFilters();
+        });
+
+        els.commFilter.addEventListener("change", function () {
+          state.committee = els.commFilter.value;
+          state.page = 1;
+          applyFilters();
+        });
+
+        els.sourceFilter.addEventListener("change", function () {
+          state.source = els.sourceFilter.value;
+          state.page = 1;
+          applyFilters();
+        });
+
+        els.sortSelect.addEventListener("change", function () {
+          state.sort = els.sortSelect.value;
+          state.page = 1;
+          applyFilters();
+        });
+
+        els.perPageSelect.addEventListener("change", function () {
+          state.perPage = parseInt(els.perPageSelect.value, 10) || 50;
+          state.page = 1;
+          renderTable();
+        });
+
+        els.btnReset.addEventListener("click", function () {
+          state.status = "all";
+          state.search = "";
+          state.year = "all";
+          state.committee = "all";
+          state.source = "all";
+          state.sort = "date_desc";
+          state.page = 1;
+          els.searchInput.value = "";
+          els.yearFilter.value = "all";
+          els.commFilter.value = "all";
+          els.sourceFilter.value = "all";
+          els.sortSelect.value = "date_desc";
+          syncChipUI();
+          applyFilters();
+        });
+
+        els.btnExportCsv.addEventListener("click", exportFilteredCsv);
+      }
+
+      initFromUrl();
+      bindControls();
+      syncChipUI();
+
+      fetch(DATA_URL)
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          allRecords = (data.records || []).map(function (r) {
+            r._hay = (
+              (r.rn || "") + " " +
+              (r.d || "") + " " +
+              (r.t || "") + " " +
+              (r.c || "") + " " +
+              (r.v || "") + " " +
+              (r.fn || "") + " " +
+              (SOURCE_FULL[r.s] || "")
+            ).toLowerCase();
+            return r;
+          });
+
+          if (data.summary) {
+            document.getElementById("cntAll").textContent = fmtNum(data.summary.total);
+            document.getElementById("cntUploaded").textContent = fmtNum(data.summary.uploaded);
+            document.getElementById("cntQueued").textContent = fmtNum(data.summary.queued);
+            document.getElementById("cntPreexisting").textContent = fmtNum(data.summary.already_in_airtable);
+            document.getElementById("cntExcluded").textContent = fmtNum(data.summary.excluded);
+          }
+
+          populateDropdowns(data);
+          renderYearTable(data.by_year || []);
+          applyFilters();
+        })
+        .catch(function (err) {
+          els.tableBody.innerHTML = '<tr><td colspan="7" class="loading-box">Failed to load historical resolutions dataset (' + esc(err.message) + '). You can still download the raw <a href="/resolutions-backfill/data/historical_resolutions.csv">CSV</a> directly.</td></tr>';
+        });
+    })();
+  </script>
+</body>
+</html>
