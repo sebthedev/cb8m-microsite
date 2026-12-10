@@ -392,7 +392,7 @@
         <div class="metric-lbl">2024 to 2026 resolutions verifiable via keyless feeds ($0 match)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">~120</div>
+        <div class="metric-val">~179</div>
         <div class="metric-lbl">Currently open 2024 to 2026 items that would require ongoing polling</div>
       </div>
       <div class="metric-box">
@@ -480,9 +480,9 @@
       </section>
 
       <section id="lakehouse">
-        <h3>1.2 The 115,765-Row NYC &amp; NYS Public-Records Lakehouse</h3>
+        <h3>1.2 The 115,767-Row NYC &amp; NYS Public-Records Lakehouse</h3>
         <p>
-          Rather than scraping websites ad hoc or relying on memory, the ingestion script (<code>build_lakehouse.py</code>) materialized an indexed local SQLite lakehouse of official NYC and NYS Open Data datasets and static agency decision registries, storing snapshot timestamps and exact filter metadata for every table. Across <strong>18 populated local tables</strong> (<strong>115,767 exact cached rows</strong>, cited in summary materials as the 115,765-row lakehouse) plus five on-demand agency API endpoints queried directly by address, docket, or project ID, every structured municipal domain was covered without API keys or paywalls.
+          Rather than scraping websites ad hoc or relying on memory, the ingestion script (<code>build_lakehouse.py</code>) materialized an indexed local SQLite lakehouse of official NYC and NYS Open Data datasets and static agency decision registries, storing snapshot timestamps and exact filter metadata for every table. Across <strong>18 populated local tables</strong> (<strong>115,767 cached rows</strong>) plus five on-demand agency API endpoints queried directly by address, docket, or project ID, every structured municipal domain was covered without API keys or paywalls.
         </p>
 
         <div class="table-scroll">
@@ -734,7 +734,7 @@
         <ul>
           <li><strong>85.1% of recent resolutions fall into keyless structured open-data feeds:</strong> Across 2024 to 2026 (<strong>722 / 848</strong> resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in official keyless NYC and NYS Open Data APIs or static agency indexes. Matching them deterministically would cost <strong>$0 in LLM spend</strong>.</li>
           <li><strong>Modest steady-state inflow (~200 to 260 resolutions/year):</strong> Outside unusual one-off regulatory surges (such as 452 resolutions in 2025 during the Dining Out NYC rollout), CB8M adopts roughly <strong>17 to 22 new resolutions per month</strong>.</li>
-          <li><strong>Only ~120 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions), only <strong>120</strong> items remained open in the study snapshot (99 <code>PENDING_RECENT</code> + 21 <code>NO_ACTION_STALLED</code>). The other 728 had already reached a terminal state.</li>
+          <li><strong>Only ~179 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions), only <strong>179</strong> items remained open in the study snapshot (158 <code>PENDING_RECENT</code> + 21 <code>NO_ACTION_STALLED</code>). The other 669 had already reached a decided, withdrawn, or unverifiable state.</li>
           <li><strong>State-machine freezing would stop unnecessary polling:</strong> Once a resolution matched a verified final agency decision (or aged past its domain monitoring window), the local SQLite state machine would freeze that record permanently so it would consume zero future API or AI calls unless manually unlocked.</li>
         </ul>
 
@@ -789,7 +789,7 @@
             <path d="M 456 131 L 725 112" stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#sm-arr)" />
           </svg>
           <div class="diagram-caption">
-            Proposed resolution state-machine lifecycle: polling workload would stay bounded at ~120 open records regardless of how large the historical archive grows.
+            Proposed resolution state-machine lifecycle: polling workload would stay bounded at ~180 open records regardless of how large the historical archive grows.
           </div>
         </div>
       </section>
@@ -1055,33 +1055,39 @@
             <a class="btn btn-secondary" href="https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf" target="_blank" rel="noopener noreferrer">View Sample LPC Decision PDF (LPC-26-03782)</a>
           </div>
           <div class="ui-preview-note">
-            Last checked December 1, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
+            Last checked December 9, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
           </div>
         </div>
 
         <h4>Proposed Public JSON Contract (Should Emit Only When <code>Show outcome on website = true</code>)</h4>
         <p>
-          Under this proposal, the existing Airtable-to-S3 sync would add an optional <code>outcome</code> object to each live resolution record only when <code>Show outcome on website</code> is checked and <code>Outcome Status</code> is non-empty. Internal governance checkboxes (<code>Show outcome on website</code>, <code>Outcome Lock</code>) should never be exported to public JSON:
+          Under this proposal, the existing Airtable-to-S3 sync (which currently exports <code>{ "syncedAt": "...", "records": [...] }</code> to <code>/data/resolutions.json</code>) would add an optional <code>outcome</code> object to each live resolution record only when <code>Show outcome on website</code> is checked and <code>Outcome Status</code> is non-empty. Internal governance checkboxes (<code>Show outcome on website</code>, <code>Outcome Lock</code>) should never be exported to public JSON:
         </p>
 
         <pre class="code-block"><code>{
-  "number": "R204",
-  "title": "133 East 95th Street (Carnegie Hill Historic District) - Rear Yard Addition",
-  "adoptedDate": "2025-12-17",
-  "committee": "Landmarks",
-  "outcome": {
-    "status": "Outcome partially aligns with CB8M resolution",
-    "summary": "CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, LPC approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.",
-    "date": "2026-01-06",
-    "sourceUrl": "https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf",
-    "sourceLabel": "LPC Decision PDF (LPC-26-03782)",
-    "lastChecked": "2026-12-01"
-  }
+  "syncedAt": "2026-12-10T22:45:48Z",
+  "records": [
+    {
+      "number": "R863",
+      "title": "R863: Disapprove LPC rear addition application at 133 East 95th Street as presented",
+      "status": "Adopted by Full Board",
+      "adoptedDate": "2025-12-17",
+      "committees": ["Landmarks Committee"],
+      "outcome": {
+        "status": "Outcome partially aligns with CB8M resolution",
+        "summary": "CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, LPC approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.",
+        "date": "2026-01-06",
+        "sourceUrl": "https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf",
+        "sourceLabel": "LPC Decision PDF (LPC-26-03782)",
+        "lastChecked": "2026-12-09"
+      }
+    }
+  ]
 }</code></pre>
 
         <h4>Proposed Static S3 Payload Scaling Fix (Before Full 23-Year Archive Goes Live)</h4>
         <p>
-          As of December 2026, live <code>/data/resolutions.json</code> already holds <strong>877 live resolutions</strong> in <strong>~1.73 MB uncompressed</strong> (up from 125 records / 458 KB before the 2024 to 2026 backfill went live). As CB8M uploads and transitions the <a href="/resolutions-backfill/">remaining 3,993 pre-2024 historical resolutions</a> to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to roughly <strong>10 to 18 MB uncompressed</strong> (~2.5 to 4.5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
+          As of December 10, 2026, live <code>/data/resolutions.json</code> holds <strong>877 live resolutions</strong> in <strong>~1.65 MB uncompressed</strong> (up from 125 records / 458 KB before the 2024 to 2026 backfill went live). As CB8M uploads and transitions the <a href="/resolutions-backfill/">remaining 3,993 pre-2024 historical resolutions</a> to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to roughly <strong>10 to 18 MB uncompressed</strong> (~2.5 to 4.5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
         </p>
         <div class="two-col">
           <div class="panel panel-warn">
@@ -1095,7 +1101,7 @@
           <div class="panel panel-good">
             <h3>Index + On-Demand Shards on Static S3 (Recommended)</h3>
             <ul>
-              <li><code>/data/resolutions-index.json</code> (~1.2 MB raw / <strong>~250 KB gzipped</strong>): would hold lightweight list fields only (<code>number</code>, <code>title</code>, <code>adoptedDate</code>, <code>committee</code>, <code>status</code>, <code>outcomeStatus</code>, <code>outcomeDate</code>) for instant client-side search and filtering.</li>
+              <li><code>/data/resolutions-index.json</code> (~1.2 MB raw / <strong>~250 KB gzipped</strong>): would hold lightweight list fields only (<code>number</code>, <code>title</code>, <code>adoptedDate</code>, <code>committees</code>, <code>status</code>, <code>outcomeStatus</code>, <code>outcomeDate</code>) for instant client-side search and filtering.</li>
               <li><code>/data/resolutions-by-year/&lt;YYYY&gt;.json</code> (~150 to 300 KB/year) or per-item <code>/data/resolutions/&lt;number&gt;.json</code>: full resolution text, roll-call motions, PDF link, and full <code>outcome</code> object would be fetched on demand when a visitor opens a specific resolution.</li>
             </ul>
           </div>
