@@ -380,7 +380,7 @@
         <div class="metric-lbl">Adopted resolutions verified (99.7% of 4,791 in scope)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">2,811</div>
+        <div class="metric-val">2,808</div>
         <div class="metric-lbl">Decided agency outcomes (98.4% linked to HTTP primary URLs)</div>
       </div>
       <div class="metric-box">
@@ -392,7 +392,7 @@
         <div class="metric-lbl">2024 to 2026 resolutions verifiable via keyless feeds ($0 match)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">~179</div>
+        <div class="metric-val">~175</div>
         <div class="metric-lbl">Currently open 2024 to 2026 items that would require ongoing polling</div>
       </div>
       <div class="metric-box">
@@ -419,12 +419,12 @@
 
         <div class="stat-inline-grid">
           <div class="stat-inline">
-            <strong>2,766 / 2,811 (98.4%)</strong>
+            <strong>2,762 / 2,808 (98.4%)</strong>
             <span>Decided outcomes backed by clickable HTTP primary-source URLs</span>
           </div>
           <div class="stat-inline">
-            <strong>2,728 / 2,811 (97.0%)</strong>
-            <span>Decided outcomes backed by verbatim primary-source excerpts</span>
+            <strong>400 Cases Audited</strong>
+            <span>Post-hardening primary-source QA (89.3% directional accuracy in Round 2; 2.0% flips)</span>
           </div>
           <div class="stat-inline">
             <strong>2,188 High / 592 Med</strong>
@@ -437,7 +437,7 @@
         </div>
 
         <p>
-          Across all <strong>4,775</strong> verified resolutions, <strong>2,811</strong> reached a decided agency outcome (2,009 full matches, 353 partial or modified approvals, 270 overridden or contrary actions, 103 stalled with no implementing action, 48 withdrawn after CB8M opposition, and 28 negotiated concessions). Another <strong>158</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to 2026 applications still in agency review), <strong>8</strong> were withdrawn after CB8M approval, and <strong>1,798</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, or method-of-operation modifications.
+          Across all <strong>4,775</strong> verified resolutions, <strong>2,808</strong> reached a decided agency outcome (2,012 full matches, 366 partial or modified approvals, 260 overridden or contrary actions, 98 stalled with no implementing action, 47 withdrawn after CB8M opposition, and 25 negotiated concessions). Another <strong>155</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to 2026 applications still in agency review), <strong>9</strong> were withdrawn after CB8M approval, and <strong>1,803</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications.
         </p>
 
         <div class="table-scroll">
@@ -472,7 +472,7 @@
                 <td>Total across all 17 source tracks</td>
                 <td>99.7% of 4,791 adopted resolutions</td>
                 <td class="num">4,775</td>
-                <td>2,811 decided &middot; 158 pending &middot; 8 withdrawn post-approval &middot; 1,798 unverifiable</td>
+                <td>2,808 decided &middot; 155 pending &middot; 9 withdrawn post-approval &middot; 1,803 unverifiable</td>
               </tr>
             </tbody>
           </table>
@@ -560,7 +560,7 @@
         </div>
 
         <div class="callout">
-          <strong>Independent 125-case QA audit results:</strong> Blind re-evaluation across all 11 domains (oversampling contested pushback votes) confirmed <strong>98.4%</strong> stance extraction accuracy (123 / 125), <strong>90.4%</strong> same-project/entity match accuracy (113 / 125), <strong>81.6%</strong> exact outcome-code agreement (102 / 125), and <strong>83.2%</strong> directional agreement (104 / 125). Of the 21 disagreements, <strong>16 (76.2%)</strong> were conservative flags suggesting an older match be marked <code>UNVERIFIABLE</code> rather than decided; only <strong>5 of 125 (4.0%)</strong> flipped win vs. loss direction (3 win-to-loss, 2 loss-to-win, net bias -0.8%).
+          <strong>Multi-round independent QA audits (525 cases total across initial 125-case + post-hardening 400-case audits):</strong> An initial blind 125-case audit identified over-claimed deterministic routine matches (8 of 20 SLA/Cafe/SAPO rows), prompting strict matcher hardening that reclassified 454 routine matches. A subsequent two-round post-hardening audit of <strong>400 new stratified resolutions</strong> (Round 1: 100 cases, 86.0% directional / 3.0% flips; Round 2 after systemic SLA/OCM/BBL fixes: <strong>300 cases, 85.7% exact match, 89.3% directional accuracy, 98.7% stance accuracy, 2.0% direction flips</strong>, and 100% exact match across all 42 audited SLA/Cafe/LPC deterministic routine rows) verified reliability and surfaced remaining edge cases (including 9-digit BBLs in Dining Out NYC <code>fpeh-f7ci</code>, temporary grounding redirect URLs, and LPC post-hearing modifications), all of which were corrected and normalized across the corpus.
         </div>
       </section>
 
@@ -734,7 +734,7 @@
         <ul>
           <li><strong>85.1% of recent resolutions fall into keyless structured open-data feeds:</strong> Across 2024 to 2026 (<strong>722 / 848</strong> resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in official keyless NYC and NYS Open Data APIs or static agency indexes. Matching them deterministically would cost <strong>$0 in LLM spend</strong>.</li>
           <li><strong>Modest steady-state inflow (~200 to 260 resolutions/year):</strong> Outside unusual one-off regulatory surges (such as 452 resolutions in 2025 during the Dining Out NYC rollout), CB8M adopts roughly <strong>17 to 22 new resolutions per month</strong>.</li>
-          <li><strong>Only ~179 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions), only <strong>179</strong> items remained open in the study snapshot (158 <code>PENDING_RECENT</code> + 21 <code>NO_ACTION_STALLED</code>). The other 669 had already reached a decided, withdrawn, or unverifiable state.</li>
+          <li><strong>Only ~175 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions), only <strong>175</strong> items remained open in the study snapshot (155 <code>PENDING_RECENT</code> + 20 <code>NO_ACTION_STALLED</code>). The other 673 had already reached a decided, withdrawn, or unverifiable state.</li>
           <li><strong>State-machine freezing would stop unnecessary polling:</strong> Once a resolution matched a verified final agency decision (or aged past its domain monitoring window), the local SQLite state machine would freeze that record permanently so it would consume zero future API or AI calls unless manually unlocked.</li>
         </ul>
 
@@ -1055,7 +1055,7 @@
             <a class="btn btn-secondary" href="https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf" target="_blank" rel="noopener noreferrer">View Sample LPC Decision PDF (LPC-26-03782)</a>
           </div>
           <div class="ui-preview-note">
-            Last checked December 9, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
+            Last checked December 10, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
           </div>
         </div>
 
