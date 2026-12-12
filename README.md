@@ -22,9 +22,9 @@ Personal GitHub Pages microsite for sharing civic concepts, workflow prototypes,
   - `/resolution-outcomes/mockup.html`: Interactive `cb8m.com` UI mockup across all 5 public outcome status labels
   - `/resolution-outcomes/explorer.html`: Redirect shim preserving legacy links to `/resolution-outcomes/tracker.html`
 - `/nlz-proposal/`: District-wide Neighborhood Loading Zone (NLZ) expansion proposal
-  - `/nlz-proposal/index.html`: Block-by-block methodology, ranked priority tables, and draft committee resolution
-  - `/nlz-proposal/map.html`: Full-screen interactive Leaflet map across all 226 CD8 blocks
-  - `/nlz-proposal/data/`: Open CSV, GeoJSON, and summary JSON datasets
+  - `/nlz-proposal/index.html`: Audited block-by-block methodology, DOT & neighbor safeguards, ranked priority tables, 33 existing NLZs inventory, and draft committee resolution
+  - `/nlz-proposal/map.html`: Full-screen interactive Leaflet map across all 303 CD8 blocks with mid-block suggested strips (~50 ft) and 33 verified existing DOT NLZs
+  - `/nlz-proposal/data/`: Open CSV, curb-strip GeoJSON, and summary JSON datasets
 
 ## Adding a new project
 
