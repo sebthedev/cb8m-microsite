@@ -380,7 +380,7 @@
         <div class="metric-lbl">Adopted resolutions verified (99.7% of 4,791 in scope)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">2,863</div>
+        <div class="metric-val">3,080</div>
         <div class="metric-lbl">Decided agency outcomes (98.5% linked to HTTP primary URLs)</div>
       </div>
       <div class="metric-box">
@@ -419,16 +419,16 @@
 
         <div class="stat-inline-grid">
           <div class="stat-inline">
-            <strong>2,821 / 2,863 (98.5%)</strong>
+            <strong>3,035 / 3,080 (98.5%)</strong>
             <span>Decided outcomes backed by clickable HTTP primary-source URLs</span>
           </div>
           <div class="stat-inline">
-            <strong>3,502 / 4,775 Audited</strong>
-            <span>73.3% corpus audited, including 100% of 2024 to 2026 (848 / 848)</span>
+            <strong>4,775 / 4,775 (100%)</strong>
+            <span>Entire 23-year corpus audited across deterministic and primary-source passes</span>
           </div>
           <div class="stat-inline">
-            <strong>2,177 High / 596 Med</strong>
-            <span>Confidence split on decided cases (76.0% high, 20.8% medium, 3.1% [90] low)</span>
+            <strong>2,395 High / 589 Med</strong>
+            <span>Confidence split on decided cases (77.8% high, 19.1% medium, 3.1% [96] low)</span>
           </div>
           <div class="stat-inline">
             <strong>3,528 BBLs / 3,070 Threads</strong>
@@ -437,7 +437,7 @@
         </div>
 
         <p>
-          Across all <strong>4,775</strong> verified resolutions, <strong>2,863</strong> reached a decided agency outcome (2,062 full matches, 373 partial or modified approvals, 257 overridden or contrary actions, 103 stalled with no implementing action, 45 withdrawn after CB8M opposition, and 23 negotiated concessions). Another <strong>119</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to 2026 applications still in agency review), <strong>14</strong> were withdrawn after CB8M approval, and <strong>1,779</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications.
+          Across all <strong>4,775</strong> verified resolutions, <strong>3,080</strong> reached a decided agency outcome (2,176 full matches, 433 partial or modified approvals, 273 overridden or contrary actions, 127 stalled with no implementing action, 49 withdrawn after CB8M opposition, and 22 negotiated concessions). Another <strong>119</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to 2026 applications still in agency review), <strong>20</strong> were withdrawn after CB8M approval, and <strong>1,556</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications.
         </p>
 
         <div class="table-scroll">
@@ -472,7 +472,7 @@
                 <td>Total across all 17 source tracks</td>
                 <td>99.7% of 4,791 adopted resolutions</td>
                 <td class="num">4,775</td>
-                <td>2,863 decided &middot; 119 pending &middot; 14 withdrawn post-approval &middot; 1,779 unverifiable</td>
+                <td>3,080 decided &middot; 119 pending &middot; 20 withdrawn post-approval &middot; 1,556 unverifiable</td>
               </tr>
             </tbody>
           </table>
@@ -560,7 +560,7 @@
         </div>
 
         <div class="callout">
-          <strong>Expanded primary-source QA audits (3,502 / 4,775 resolutions audited = 73.3%, including 100% of 2024 to 2026):</strong> Following an initial blind 125-case audit that triggered matcher hardening (reclassifying 454 routine matches), post-hardening verification expanded across four passes: Round 1 (100 cases: 86.0% directional / 3.0% flips), Round 2 after systemic SLA/OCM/BBL fixes (300 cases: 85.7% exact, 89.3% directional, 98.7% stance accuracy, 2.0% flips), Pass 1 deterministic re-verification of 2,014 clean historical SLA/Cafe/SAPO/LPC rows, Pass 2A covering all remaining <strong>680 resolutions in 2024 to 2026</strong> (bringing 2024 to 2026 to <strong>100% audited [848 / 848]</strong>; 83.5% exact, 88.5% directional, 99.7% stance accuracy, 0.3% flips, recovering 72 newly resolved outcomes), and <strong>408 historical decided non-deterministic resolutions</strong> in Pass 2B (90.0% exact, 94.1% directional, 99.0% stance accuracy, 3.4% flips). All verified corrections were applied across the corpus; the remaining 1,273 pre-2024 records are queued for completion.
+          <strong>100% corpus primary-source QA audit (4,775 / 4,775 resolutions audited):</strong> Following an initial blind 125-case audit that triggered matcher hardening (reclassifying 454 routine matches), post-hardening verification audited every single resolution in the corpus across five passes: Round 1 (100 cases: 86.0% directional / 3.0% flips), Round 2 after systemic SLA/OCM/BBL fixes (300 cases: 85.7% exact, 89.3% directional, 98.7% stance accuracy, 2.0% flips), Pass 1 deterministic verification of 2,014 clean historical SLA/Cafe/SAPO/LPC rows, Pass 2A covering all remaining <strong>680 resolutions in 2024 to 2026</strong> (88.5% directional, 99.7% stance accuracy, 0.3% flips, recovering 72 newly resolved outcomes), Pass 2B covering all <strong>978 remaining historical decided non-deterministic resolutions</strong> (88.1% exact, 93.1% directional, 98.2% stance accuracy, 2.9% flips), and Pass 2C covering all <strong>703 remaining flagged deterministic and historical unverifiable rows</strong> (recovering 255 previously unverifiable historical outcomes from ACRIS, DOT sign orders, LPC calendars, and Legistar). All verified corrections and invariant gates were applied across all 4,775 records.
         </div>
       </section>
 
@@ -1009,7 +1009,7 @@
               </tr>
               <tr>
                 <td><em>(Blank / <code>Show outcome</code> unchecked)</em></td>
-                <td><code>UNVERIFIABLE</code>, <code>WITHDRAWN_POST_APPROVAL</code> (0.29%)</td>
+                <td><code>UNVERIFIABLE</code>, <code>WITHDRAWN_POST_APPROVAL</code> (0.42%)</td>
                 <td class="wrap"><strong>Clean omission:</strong> <code>Show outcome on website = false</code>. Should render nothing on <code>cb8m.com</code> so symbolic or unverifiable resolutions never show cluttered "unknown" boxes.</td>
               </tr>
             </tbody>
@@ -1055,7 +1055,7 @@
             <a class="btn btn-secondary" href="https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf" target="_blank" rel="noopener noreferrer">View Sample LPC Decision PDF (LPC-26-03782)</a>
           </div>
           <div class="ui-preview-note">
-            Last checked December 11, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
+            Last checked December 12, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
           </div>
         </div>
 
