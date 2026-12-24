@@ -1085,23 +1085,23 @@
   ]
 }</code></pre>
 
-        <h4>Proposed Static S3 Payload Scaling Fix (Before Full 23-Year Archive Goes Live)</h4>
+        <h4>Proposed Static S3 Payload Scaling Fix (Full 23-Year Archive Now Live)</h4>
         <p>
-          As of December 10, 2026, live <code>/data/resolutions.json</code> holds <strong>877 live resolutions</strong> in <strong>~1.65 MB uncompressed</strong> (up from 125 records / 458 KB before the 2024 to 2026 backfill went live). As CB8M uploads and transitions the <a href="/resolutions-backfill/">remaining 3,993 pre-2024 historical resolutions</a> to <code>Live</code>, keeping full Markdown bodies, roll-call motions, and outcomes inside one monolithic JSON file would expand the download to roughly <strong>10 to 18 MB uncompressed</strong> (~2.5 to 4.5 MB gzipped), making <code>/resolutions</code> sluggish on mobile devices.
+          As of December 24, 2026, all <a href="/resolutions-backfill/">4,488 historical backfill resolutions (2003 to 2026)</a> are uploaded and live alongside native 2025 to 2026 records, bringing live <code>/data/resolutions.json</code> to <strong>4,623 live resolutions</strong> in <strong>7.99 MB uncompressed</strong> (<strong>2.85 MB Brotli</strong> / <strong>2.52 MB gzip</strong>, up from 125 records / 458 KB before the backfill). Playwright testing at 4,623 records confirms Desktop Broadband remains fast (<strong>2.16 s</strong> cold render, <strong>44 ms</strong> avg keystroke search, 660 DOM nodes via 25-row pagination), while simulated Mobile Fast 4G (4&times; CPU slowdown) rises to <strong>4.26 s</strong> cold load, <strong>157 ms</strong> avg keystroke latency, and <strong>~3.9 s</strong> on direct detail-route reloads due to re-parsing the full JSON. Adding outcomes cleanly and keeping mobile snappy would benefit from debouncing search (150 to 200 ms), raising <code>Cache-Control</code> above 60 seconds, and eventually splitting list metadata from full body text:
         </p>
         <div class="two-col">
           <div class="panel panel-warn">
-            <h3>Monolithic Export at ~4,800 Records (Avoid)</h3>
+            <h3>Current Monolithic Export at 4,623 Records</h3>
             <ul>
-              <li>Single <code>/data/resolutions.json</code> file containing full body text, motions, and outcomes for every year since 2003.</li>
-              <li><strong>~10 to 18 MB</strong> uncompressed (~2.5 to 4.5 MB gzipped) downloaded on initial page visit.</li>
-              <li>Slow JSON parse and high memory usage on mobile browsers before search or filters respond.</li>
+              <li>Single <code>/data/resolutions.json</code> file containing full body text and roll-call motions for every year since 2003 (<strong>7.99 MB</strong> uncompressed / <strong>2.85 MB</strong> Brotli today, growing further if full outcome prose is added).</li>
+              <li>Desktop broadband handles it cleanly (~2.2 s cold load), while throttled mobile browsers spend ~2.8 to 3.9 s fetching and parsing the full payload on initial visit or direct detail-page reload.</li>
+              <li><code>Cache-Control: max-age=60</code> triggers frequent revalidation even though the file rebuilds hourly.</li>
             </ul>
           </div>
           <div class="panel panel-good">
             <h3>Index + On-Demand Shards on Static S3 (Recommended)</h3>
             <ul>
-              <li><code>/data/resolutions-index.json</code> (~1.2 MB raw / <strong>~250 KB gzipped</strong>): would hold lightweight list fields only (<code>number</code>, <code>title</code>, <code>adoptedDate</code>, <code>committees</code>, <code>status</code>, <code>outcomeStatus</code>, <code>outcomeDate</code>) for instant client-side search and filtering.</li>
+              <li><code>/data/resolutions-index.json</code> (~1.2 MB raw / <strong>~250 to 400 KB compressed</strong>): would hold lightweight list fields only (<code>number</code>, <code>title</code>, <code>adoptedDate</code>, <code>committees</code>, <code>status</code>, <code>outcomeStatus</code>, <code>outcomeDate</code>) for instant client-side search and filtering on mobile.</li>
               <li><code>/data/resolutions-by-year/&lt;YYYY&gt;.json</code> (~150 to 300 KB/year) or per-item <code>/data/resolutions/&lt;number&gt;.json</code>: full resolution text, roll-call motions, PDF link, and full <code>outcome</code> object would be fetched on demand when a visitor opens a specific resolution.</li>
             </ul>
           </div>

@@ -592,10 +592,10 @@
     <div class="breadcrumb"><a href="/">Home</a> / Historical Resolutions Backfill</div>
 
     <section class="hero">
-      <div class="kicker">Archival Digitization &amp; Airtable Migration (2003 to 2026) &middot; Live Airtable Sync Dec 8, 2026</div>
+      <div class="kicker">Archival Digitization &amp; Airtable Migration (2003 to 2026) &middot; Live Airtable Sync Dec 24, 2026</div>
       <h1>Historical Resolutions Backfill</h1>
       <p>
-        Before 2026, 23 years of Manhattan Community Board 8 Full Board resolutions sat scattered across a legacy WordPress media library, multi-resolution monthly packets, Full Board minutes PDFs, and pre-WordPress Wayback Machine snapshots. This project gathered, OCR'd, deduplicated, titled, committee-classified, and prepared all <strong>4,899</strong> historical resolutions (September 2003 through October 2026) for CB8M's Airtable Resolutions database, with all 2024 to 2026 eligible resolutions already uploaded, archivally stamped, and live on <code>cb8m.com</code>.
+        Before 2026, 23 years of Manhattan Community Board 8 Full Board resolutions sat scattered across a legacy WordPress media library, multi-resolution monthly packets, Full Board minutes PDFs, and pre-WordPress Wayback Machine snapshots. This project gathered, OCR'd, deduplicated, titled, committee-classified, and prepared all <strong>4,899</strong> historical resolutions (September 2003 through October 2026) for CB8M's Airtable Resolutions database, with <strong>100% of all 4,488 eligible historical resolutions now uploaded, archivally stamped, read-back verified, and live on <code>cb8m.com</code></strong>.
       </p>
       <div class="btn-row" style="margin-top:18px;">
         <a class="btn btn-primary" href="#resolutions-table">Browse All 4,899 Resolutions</a>
@@ -611,20 +611,20 @@
         <div class="metric-lbl">Deduplicated historical resolutions cataloged (2003 to 2026; 100% PDF-backed)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val" style="color:var(--green);">752</div>
-        <div class="metric-lbl">Uploaded via backfill &amp; live in Airtable (<code>R191</code> to <code>R942</code>; 0 verification issues)</div>
+        <div class="metric-val" style="color:var(--green);">4,488</div>
+        <div class="metric-lbl">Uploaded via backfill &amp; live on <code>cb8m.com</code> (<code>R191</code> to <code>R4688</code>; 0 verification issues)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val" style="color:var(--amber);">3,993</div>
-        <div class="metric-lbl">Eligible 2003 to 2023 resolutions cleaned, titled, classified &amp; queued for upload</div>
+        <div class="metric-val" style="color:var(--green);">0</div>
+        <div class="metric-lbl">Remaining queued for upload (100% of eligible 2003 to 2026 resolutions complete)</div>
       </div>
       <div class="metric-box">
         <div class="metric-val" style="color:var(--blue);">117</div>
-        <div class="metric-lbl">Already in Airtable prior to backfill (116 live native rows + 1 prior match)</div>
+        <div class="metric-lbl">Already in Airtable prior to backfill (116 matched native rows + 1 prior match)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">37</div>
-        <div class="metric-lbl">Excluded from upload (24 failed motions, 7 duplicates, 5 drafts/templates, 1 unknown)</div>
+        <div class="metric-val">294</div>
+        <div class="metric-lbl">Excluded from upload (264 audited duplicates, 24 failed motions, 5 drafts/templates, 1 unknown)</div>
       </div>
       <div class="metric-box">
         <div class="metric-val">2,721</div>
@@ -646,7 +646,7 @@
       <div class="prose" style="margin-bottom:14px;">
         <h2 style="margin-top:0;">1. Complete Historical Resolutions Table (4,899 Records)</h2>
         <p>
-          Every deduplicated historical resolution gathered from September 2003 through October 2026, reconciled against live Airtable as of <strong>December 8, 2026</strong>. Click any <code>R###</code> badge to open the live resolution page on <code>cb8m.com</code>, or click any row to inspect its source filename, page span, excerpt note, OCR status, and provenance.
+          Every deduplicated historical resolution gathered from September 2003 through October 2026, reconciled against live Airtable and <code>cb8m.com</code> as of <strong>December 24, 2026</strong>. Click any <code>R###</code> badge to open the live resolution page on <code>cb8m.com</code>, or click any row to inspect its source filename, page span, excerpt note, OCR status, and provenance.
         </p>
       </div>
 
@@ -654,10 +654,10 @@
         <div class="preset-bar">
           <div class="preset-chips" id="statusChips" role="group" aria-label="Filter by Airtable upload status">
             <button type="button" class="preset-chip active" data-status="all">All <span id="cntAll">4,899</span></button>
-            <button type="button" class="preset-chip" data-status="uploaded">Uploaded via Backfill <span id="cntUploaded">752</span></button>
-            <button type="button" class="preset-chip" data-status="queued">Queued for Upload <span id="cntQueued">3,993</span></button>
+            <button type="button" class="preset-chip" data-status="uploaded">Uploaded via Backfill <span id="cntUploaded">4,488</span></button>
+            <button type="button" class="preset-chip" data-status="queued">Queued for Upload <span id="cntQueued">0</span></button>
             <button type="button" class="preset-chip" data-status="preexisting">Already in Airtable <span id="cntPreexisting">117</span></button>
-            <button type="button" class="preset-chip" data-status="excluded">Excluded <span id="cntExcluded">37</span></button>
+            <button type="button" class="preset-chip" data-status="excluded">Excluded <span id="cntExcluded">294</span></button>
           </div>
           <div class="inline-controls">
             <button type="button" class="btn btn-secondary btn-sm" id="btnReset">Reset Filters</button>
@@ -755,7 +755,7 @@
       </div>
 
       <div class="callout">
-        <strong>Live Airtable Reconciliation Note (Dec 8, 2026):</strong> CB8M's live Airtable Resolutions table holds <strong>908</strong> total records: <strong>752</strong> legacy backfill resolutions (<code>R191</code> to <code>R942</code>, all marked <code>Legacy Resolution = true</code> and <code>Review Status = Live</code>) plus <strong>156</strong> native 2025 to 2026 resolutions (<code>R4</code> to <code>R190</code>) entered directly through CB8M's current board workflow. Of those 156 native rows, <strong>115</strong> unique records match <strong>116</strong> rows in this historical catalog (two differently named <code>old.cb8m.com</code> PDFs for the same September 2026 Armani Ristorante resolution both matched <code>R156</code>), and <strong>41</strong> are newer or native-only 2026 records not present on <code>old.cb8m.com</code>. One April 2026 catalog record matched <code>R24</code> in the pre-backfill snapshot prior to cleanup in Airtable and is labeled <em>Prior Match (Archived)</em>.
+        <strong>Live Airtable Reconciliation Note (Dec 24, 2026):</strong> CB8M's live Airtable Resolutions table holds <strong>4,654</strong> total records: <strong>4,488</strong> legacy backfill resolutions (<code>R191</code> to <code>R942</code>, <code>R953</code> to <code>R2173</code>, and <code>R2174</code> to <code>R4688</code>, all marked <code>Legacy Resolution = true</code> and <code>Review Status = Live</code>) plus <strong>166</strong> native 2025 to 2026 resolutions entered directly through CB8M's current board workflow. On <code>cb8m.com</code>, <strong>4,623</strong> resolutions are live in <code>/data/resolutions.json</code> as of December 24, 2026 (100% of the 4,488 uploaded legacy resolutions plus 135 live native records). Within this 4,899-row catalog, <strong>117</strong> matched pre-existing native records and <strong>294</strong> were excluded before upload (264 audited duplicates, 24 failed motions, 5 drafts/templates, and 1 unknown-body file).
       </div>
     </section>
 
@@ -764,7 +764,7 @@
       <section id="year-coverage">
         <h2>2. Coverage &amp; Upload Progress by Year (2003 to 2026)</h2>
         <p>
-          Every eligible Full Board resolution from <strong>2024, 2025, and 2026</strong> is now live in Airtable (100% of eligible records across those three years, split between the 744 backfill records in 2024 to 2026 and 117 pre-existing native records). Eight additional resolutions from 2003 to 2023 were uploaded in the November 27 cross-era pilot (<code>R191</code> to <code>R198</code>), leaving <strong>3,993</strong> cleaned 2003 to 2023 records ready for staged upload. Click any year row below to filter the main table.
+          Every eligible Full Board resolution across all 24 calendar years (<strong>2003 through 2026</strong>) is now uploaded, stamped, byte-for-byte CDN verified, and live on <code>cb8m.com</code> (<strong>4,488</strong> uploaded via backfill plus <strong>117</strong> pre-existing native matches, with <strong>0</strong> remaining queued). Click any year row below to filter the main table.
         </p>
         <div class="table-scroll">
           <table class="data-table" id="yearTable" aria-label="Historical resolutions by year and upload status">
@@ -849,8 +849,8 @@
             <text x="496" y="104" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 3,557 dup blocks/SHAs merged</text>
             <text x="496" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,899 master records built</text>
             <text x="496" y="140" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,871 stance-first titles</text>
-            <text x="496" y="158" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,752 committees mapped</text>
-            <text x="496" y="176" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#92400e">4,745 eligible for Airtable upload</text>
+            <text x="496" y="158" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; 4,753 committees mapped</text>
+            <text x="496" y="176" font-family="Inter, sans-serif" font-size="10.2" font-weight="600" fill="#166534">4,488 net-new eligible uploaded</text>
 
             <line x1="702" y1="116" x2="732" y2="116" stroke="#0f2a4a" stroke-width="1.6" marker-end="url(#arrow)" />
 
@@ -860,9 +860,9 @@
             <text x="854" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">2-ROUND UPLOAD &amp; STAMP</text>
             <text x="748" y="86" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R1: Create rows &rarr; get R### IDs</text>
             <text x="748" y="104" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R2: Slice excerpts + stamp R###</text>
-            <text x="748" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R3: Read-back verification</text>
-            <text x="748" y="144" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#166534">Live: 752 uploaded (R191&ndash;R942)</text>
-            <text x="748" y="162" font-family="Inter, sans-serif" font-size="10.8" font-weight="600" fill="#92400e">Queued: 3,993 ready (2003&ndash;2023)</text>
+            <text x="748" y="122" font-family="Inter, sans-serif" font-size="10.8" fill="#162336">&bull; R3: Byte-for-byte CDN verify</text>
+            <text x="748" y="144" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#166534">Live: 4,488 uploaded (R191&ndash;R4688)</text>
+            <text x="748" y="162" font-family="Inter, sans-serif" font-size="10.8" font-weight="600" fill="#166534">Queued: 0 remaining (100% done)</text>
             <text x="748" y="179" font-family="Inter, sans-serif" font-size="10" fill="#526173">Atomic state ledger &middot; 0 duplicates</text>
           </svg>
           <div class="diagram-caption">End-to-end acquisition, OCR, deduplication, enrichment, and two-round Airtable upload architecture.</div>
@@ -989,7 +989,7 @@
               Resolved <strong>100%</strong> of catalog records to valid <code>YYYY-MM-DD</code> adoption dates and parsed <strong>3,225</strong> vote tallies (3,112 numeric tallies plus 113 unanimous/acclamation votes). Stripped repeating letterhead addresses and page footers from Markdown body text.
             </p>
             <p>
-              Screened the 4,899-record master catalog down to <strong>4,745</strong> eligible adopted Full Board resolutions by excluding 117 pre-existing Airtable records, 24 failed motions, 7 audited duplicates, 5 unadopted drafts/templates, and 1 unknown-body document.
+              Screened the 4,899-record master catalog down to <strong>4,488</strong> net-new eligible adopted Full Board resolutions by excluding 117 pre-existing Airtable records, 264 audited residual duplicates (7 in 2024 to 2025 plus 257 audited across 2003 to 2023), 24 failed motions, 5 unadopted drafts/templates, and 1 unknown-body document.
             </p>
           </div>
         </div>
@@ -1020,7 +1020,7 @@
           </div>
         </div>
 
-        <h3>Rollout Phases &amp; Current Status (Verified Dec 8, 2026)</h3>
+        <h3>Rollout Phases &amp; Final Status (100% Complete, Verified Dec 24, 2026)</h3>
         <div class="table-scroll">
           <table class="data-table" aria-label="Backfill rollout phases">
             <thead>
@@ -1048,21 +1048,29 @@
                 <td class="wrap">All remaining eligible adopted resolutions from 2024, 2025, and 2026 (completing 100% of eligible 2024 to 2026 coverage alongside 117 pre-existing native records)</td>
                 <td class="num"><strong>742</strong></td>
                 <td><code>R201</code> &ndash; <code>R942</code></td>
-                <td><span class="st-chip st-uploaded">Live &amp; Verified (744/744*)</span></td>
+                <td><span class="st-chip st-uploaded">Live &amp; Verified (742/742)</span></td>
               </tr>
               <tr>
-                <td><strong>Phase 3: 2003 to 2023 Queue</strong></td>
-                <td>Queued</td>
-                <td class="wrap">All remaining eligible historical resolutions from September 2003 through December 2023 (fully cataloged, OCR'd, titled, and committee-classified)</td>
-                <td class="num"><strong>3,993</strong></td>
-                <td>Pending upload</td>
-                <td><span class="st-chip st-queued">Ready &amp; Queued</span></td>
+                <td><strong>Phase 3: 2018 to 2023 Wave</strong></td>
+                <td>Dec 23, 2026</td>
+                <td class="wrap">All remaining deduplicated adopted resolutions from 2018 through 2023 (batched URL-attachment upload, 178.2 MB stamped PDFs, byte-for-byte CDN &amp; thumbnail verified)</td>
+                <td class="num"><strong>1,221</strong></td>
+                <td><code>R953</code> &ndash; <code>R2173</code></td>
+                <td><span class="st-chip st-uploaded">Live &amp; Verified (1,221/1,221)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Phase 4: 2003 to 2017 Wave</strong></td>
+                <td>Dec 23, 2026</td>
+                <td class="wrap">All remaining deduplicated adopted resolutions from September 2003 through December 2017 (batched URL-attachment upload, 380.4 MB stamped PDFs, byte-for-byte CDN &amp; thumbnail verified)</td>
+                <td class="num"><strong>2,515</strong></td>
+                <td><code>R2174</code> &ndash; <code>R4688</code></td>
+                <td><span class="st-chip st-uploaded">Live &amp; Verified (2,515/2,515)</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:12.8px; color:var(--muted); margin-top:-12px;">
-          *The Phase 2 verification pass audited all 744 uploaded 2024 to 2026 records together (742 newly created plus 2025/2026 pilot records <code>R199</code> and <code>R200</code>), passing 744/744 with 0 issues.
+          All 4,488 uploaded legacy resolutions passed post-write read-back and byte-for-byte Airtable CDN verification with 0 errors and 0 AI credit triggers, and went live on <code>cb8m.com</code> on December 24, 2026 (4,623 total live resolutions including native 2025 to 2026 records).
         </p>
       </section>
     </div>
