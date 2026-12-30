@@ -506,6 +506,7 @@
     }
     .outcome-card.tone-aligned { border-left-color: #166534; }
     .outcome-card.tone-partial { border-left-color: #c9962c; }
+    .outcome-card.tone-in_progress { border-left-color: #1d4ed8; }
     .outcome-card.tone-against { border-left-color: #b42318; }
     .outcome-card.tone-pending { border-left-color: rgba(15, 42, 74, 0.45); }
     .outcome-card.tone-no_action { border-left-color: #64748b; }
@@ -542,6 +543,8 @@
     .tone-aligned .dot { background: #16a34a; }
     .tone-partial .outcome-pill { color: #714f12; background: #fdf8ec; border-color: rgba(201, 150, 44, 0.45); }
     .tone-partial .dot { background: #c9962c; }
+    .tone-in_progress .outcome-pill { color: #1e40af; background: #eff6ff; border-color: #bfdbfe; }
+    .tone-in_progress .dot { background: #2563eb; }
     .tone-against .outcome-pill { color: #991b1b; background: #fef2f2; border-color: rgba(180, 35, 24, 0.25); }
     .tone-against .dot { background: #b42318; }
     .tone-pending .outcome-pill { color: rgba(15, 42, 74, 0.8); background: #f7f4ee; border-color: rgba(15, 42, 74, 0.2); }
@@ -725,7 +728,7 @@
         <div style="margin-top:4px;">505 Park Avenue, Suite 620, New York, NY 10022</div>
       </div>
       <div>
-        Personal concept adapting live <code>cb8m.com/resolutions</code> with verified NYC &amp; NYS agency outcomes (synced Dec 29, 2026)
+        Personal concept adapting live <code>cb8m.com/resolutions</code> with verified NYC &amp; NYS agency outcomes (catalog synced Dec 29, 2026; news radar Dec 30, 2026)
       </div>
     </div>
   </footer>
@@ -844,6 +847,7 @@
         if (u.indexOf("nysenate.gov") !== -1) return eid ? "NYS Senate Legislation (" + eid + ")" : "NYS Senate Bill Page";
         if (u.indexOf("cityrecord.nyc.gov") !== -1) return "The City Record Online (CROL)";
         if (u.indexOf("nycgovparks.org") !== -1) return eid ? "NYC Parks Capital Project (" + eid + ")" : "NYC Parks Official Record";
+        if (u.indexOf("nyc.gov/mayors-office/news") !== -1 || u.indexOf("nyc.gov/office-of-the-mayor/news") !== -1) return "NYC Mayor's Office Press Release";
         if (u.indexOf("nyc.gov/html/dot") !== -1 || u.indexOf("nyc.gov/dot") !== -1) return "NYC DOT Official Record";
         if (ta) return "Official " + ta + " Record" + (eid ? " (" + eid + ")" : "");
         return eid ? "Official Agency Record (" + eid + ")" : "Official Public Record";
@@ -1029,6 +1033,7 @@
           ["all", "All Outcomes"],
           ["aligned", "Outcome closely aligns with CB8M resolution"],
           ["partial", "Outcome partially aligns with CB8M resolution"],
+          ["in_progress", "Agency action announced / in progress"],
           ["against", "Outcome goes against CB8M resolution"],
           ["no_action", "No action taken on CB8M resolution"],
           ["pending", "Outcome pending"],
@@ -1194,6 +1199,13 @@
             '</div>'
           : "";
 
+        var LIFECYCLE_LABELS = {
+          TERMINAL: "Final / Terminal",
+          ANNOUNCED_IN_PROGRESS: "Announced / In Progress (Monitored)",
+          STILL_OPEN: "Open / Actively Watched"
+        };
+        var checkedStr = detail.chk ? fmtLongDate(detail.chk) : (INDEX.syncedDate || INDEX.checkedDate || "");
+        var syncedStr = INDEX.syncedDate || INDEX.checkedDate || "";
         var auditHtml =
           '<details class="audit-details">' +
             '<summary>Verification &amp; study metadata</summary>' +
@@ -1201,11 +1213,17 @@
               '<div><dt>Agency Domain</dt><dd>' + esc(DOMAIN_LABELS[detail.dm] || detail.dm || "—") + '</dd></div>' +
               '<div><dt>CB8M Posture</dt><dd>' + esc(STANCE_LABELS[detail.s] || detail.s || "—") + '</dd></div>' +
               '<div><dt>Confidence</dt><dd>' + esc(detail.conf ? (detail.conf[0].toUpperCase() + detail.conf.slice(1)) : "—") + '</dd></div>' +
+              (checkedStr ? '<div><dt>Outcome Last Checked</dt><dd>' + esc(checkedStr) + '</dd></div>' : '') +
+              (detail.lc ? '<div><dt>Monitoring State</dt><dd>' + esc(LIFECYCLE_LABELS[detail.lc] || detail.lc) + '</dd></div>' : '') +
               (detail.eid ? '<div><dt>Agency Reference ID</dt><dd>' + esc(detail.eid) + '</dd></div>' : '') +
             '</dl>' +
             (detail.exc ? '<p class="audit-note"><strong>Primary excerpt:</strong> ' + esc(detail.exc) + '</p>' : '') +
             (detail.rat ? '<p class="audit-note"><strong>Verification note:</strong> ' + esc(detail.rat) + '</p>' : '') +
           '</details>';
+
+        var footnoteDateText = checkedStr
+          ? ('Outcome last verified ' + esc(checkedStr) + (syncedStr && checkedStr !== syncedStr ? ' (catalog synced ' + esc(syncedStr) + ')' : ''))
+          : ('Catalog synced ' + esc(syncedStr));
 
         return (
           '<section class="' + wrapperClass + '" aria-label="Agency Action and Outcome">' +
@@ -1218,7 +1236,7 @@
               (detail.sum ? '<p class="outcome-summary">' + esc(detail.sum) + '</p>' : '') +
               actionsHtml +
               '<p class="outcome-footnote">' +
-                'Last checked ' + esc(INDEX.checkedDate) + ' via NYC/NYS public records. Automated tracking may lag agency actions. ' +
+                footnoteDateText + ' via NYC/NYS public records and official newsrooms. Automated tracking may lag agency actions. ' +
                 'Spot an update or error? <a href="mailto:info@cb8m.com">Contact info@cb8m.com</a>.' +
               '</p>' +
               auditHtml +
