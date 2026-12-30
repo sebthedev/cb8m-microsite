@@ -728,7 +728,7 @@
         <div style="margin-top:4px;">505 Park Avenue, Suite 620, New York, NY 10022</div>
       </div>
       <div>
-        Personal concept adapting live <code>cb8m.com/resolutions</code> with verified NYC &amp; NYS agency outcomes (catalog synced Dec 29, 2026; news radar Dec 30, 2026)
+        Personal concept adapting live <code>cb8m.com/resolutions</code> with verified NYC &amp; NYS agency outcomes (catalog synced Dec 29, 2026; news &amp; bill-lineage radar Dec 30, 2026)
       </div>
     </div>
   </footer>
@@ -836,21 +836,22 @@
       function sourceButtonLabel(url, eid, ta) {
         if (!url) return "";
         var u = url.toLowerCase();
-        if (u.indexOf("nyc.gov/assets/lpc") !== -1) return eid ? "LPC Decision PDF (" + eid + ")" : "NYC LPC Decision PDF";
-        if (u.indexOf("data.ny.gov") !== -1 && u.indexOf("9s3h-dpkz") !== -1) return eid ? "NY Open Data SLA License (" + eid + ")" : "NY Open Data: SLA Active Licenses";
-        if (u.indexOf("data.ny.gov") !== -1) return eid ? "NY Open Data Record (" + eid + ")" : "NY State Open Data Record";
+        var shortEid = eid && eid.length > 56 ? (eid.slice(0, 53).trim() + "…") : eid;
+        if (u.indexOf("nyc.gov/assets/lpc") !== -1) return shortEid ? "LPC Decision PDF (" + shortEid + ")" : "NYC LPC Decision PDF";
+        if (u.indexOf("data.ny.gov") !== -1 && u.indexOf("9s3h-dpkz") !== -1) return shortEid ? "NY Open Data SLA License (" + shortEid + ")" : "NY Open Data: SLA Active Licenses";
+        if (u.indexOf("data.ny.gov") !== -1) return shortEid ? "NY Open Data Record (" + shortEid + ")" : "NY State Open Data Record";
         if (u.indexOf("fpeh-f7ci") !== -1) return "NYC Open Data: Dining Out NYC";
         if (u.indexOf("qcdj-rwhu") !== -1) return "NYC Open Data: Sidewalk Cafes";
-        if (u.indexOf("bkfu-528j") !== -1 || u.indexOf("tvpp-9vvx") !== -1) return eid ? "NYC Open Data SAPO Event (" + eid + ")" : "NYC Open Data: SAPO Permitted Events";
-        if (u.indexOf("zap.planning.nyc.gov") !== -1) return eid ? "NYC DCP ZAP Project (" + eid + ")" : "NYC Dept. of City Planning (ZAP)";
-        if (u.indexOf("legistar.council.nyc.gov") !== -1) return eid ? "NYC Council Legistar (" + eid + ")" : "NYC Council Legistar";
-        if (u.indexOf("nysenate.gov") !== -1) return eid ? "NYS Senate Legislation (" + eid + ")" : "NYS Senate Bill Page";
+        if (u.indexOf("bkfu-528j") !== -1 || u.indexOf("tvpp-9vvx") !== -1) return shortEid ? "NYC Open Data SAPO Event (" + shortEid + ")" : "NYC Open Data: SAPO Permitted Events";
+        if (u.indexOf("zap.planning.nyc.gov") !== -1) return shortEid ? "NYC DCP ZAP Project (" + shortEid + ")" : "NYC Dept. of City Planning (ZAP)";
+        if (u.indexOf("legistar.council.nyc.gov") !== -1 || u.indexOf("intro.nyc") !== -1) return shortEid ? "NYC Council Legistar (" + shortEid + ")" : "NYC Council Legistar";
+        if (u.indexOf("nysenate.gov") !== -1 || u.indexOf("nyassembly.gov") !== -1) return shortEid ? "NYS Legislature (" + shortEid + ")" : "NYS Legislature Bill Page";
         if (u.indexOf("cityrecord.nyc.gov") !== -1) return "The City Record Online (CROL)";
-        if (u.indexOf("nycgovparks.org") !== -1) return eid ? "NYC Parks Capital Project (" + eid + ")" : "NYC Parks Official Record";
+        if (u.indexOf("nycgovparks.org") !== -1) return shortEid ? "NYC Parks Capital Project (" + shortEid + ")" : "NYC Parks Official Record";
         if (u.indexOf("nyc.gov/mayors-office/news") !== -1 || u.indexOf("nyc.gov/office-of-the-mayor/news") !== -1) return "NYC Mayor's Office Press Release";
         if (u.indexOf("nyc.gov/html/dot") !== -1 || u.indexOf("nyc.gov/dot") !== -1) return "NYC DOT Official Record";
-        if (ta) return "Official " + ta + " Record" + (eid ? " (" + eid + ")" : "");
-        return eid ? "Official Agency Record (" + eid + ")" : "Official Public Record";
+        if (ta) return "Official " + ta + " Record" + (shortEid ? " (" + shortEid + ")" : "");
+        return shortEid ? "Official Agency Record (" + shortEid + ")" : "Official Public Record";
       }
 
       function readUrlParams() {

@@ -361,7 +361,7 @@
         <a href="#lakehouse">1.2 Lakehouse</a> &middot;
         <a href="#pipeline">1.3 3-Stage Pipeline</a> &middot;
         <a href="#hygiene">1.4 Data Hygiene</a> &middot;
-        <a href="#news-radar-pilot">1.5 News Radar Pilot</a> &middot;
+        <a href="#news-radar-pilot">1.5 News &amp; Bill-Lineage Radars</a> &middot;
         <a href="#architecture">2.1 Architecture SVG</a> &middot;
         <a href="#cost-mechanics">2.2 Near-Zero Cost</a> &middot;
         <a href="#cadences">2.3 Weekly &amp; Monthly Cadences</a> &middot;
@@ -380,7 +380,7 @@
         <div class="metric-lbl">Substantive live Full Board resolutions verified (of 4,424 live on cb8m.com)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">2,859</div>
+        <div class="metric-val">2,854</div>
         <div class="metric-lbl">Decided agency outcomes (97.7% linked to HTTP primary URLs)</div>
       </div>
       <div class="metric-box">
@@ -414,12 +414,12 @@
       <section id="corpus-assembly">
         <h3>1.1 Input Archive &amp; Verification Scope</h3>
         <p>
-          This outcomes pipeline builds directly on the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project, which gathered, OCR'd, deduplicated, uploaded, and audited CB8M's 2003 to 2026 historical resolutions into Airtable and live <code>cb8m.com</code>. Following completion of the Airtable backfill and two post-launch primary-PDF audits, the outcomes dataset was reconciled 1-to-1 on <strong>December 29, 2026</strong> against all <strong>4,424 live resolutions</strong> in <code>cb8m.com/data/resolutions.json</code> (September 2003 through December 16, 2026): collapsing 282 pre-audit duplicate rows, dropping ~190 deleted failed/duplicate archival records, syncing 852 corrected adoption dates and 89 committee assignments, and adding <strong>136 newly verified live Full Board resolutions</strong> (including May through December 16, 2026 native records). Setting aside 17 internal governance/ceremonial motions and 1 committee-only recommendation (<code>R176</code>, rendered cleanly without outcome cards on the adapted browser UI) yields <strong>4,406</strong> substantive adopted Full Board resolutions across <strong>18 specialized source tracks</strong>.
+          This outcomes pipeline builds directly on the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project, which gathered, OCR'd, deduplicated, uploaded, and audited CB8M's 2003 to 2026 historical resolutions into Airtable and live <code>cb8m.com</code>. Following completion of the Airtable backfill and two post-launch primary-PDF audits, the outcomes dataset was reconciled 1-to-1 on <strong>December 29, 2026</strong> against all <strong>4,424 live resolutions</strong> in <code>cb8m.com/data/resolutions.json</code> (September 2003 through December 16, 2026): collapsing 282 pre-audit duplicate rows, dropping ~190 deleted failed/duplicate archival records, syncing 852 corrected adoption dates and 89 committee assignments, and adding <strong>136 newly verified live Full Board resolutions</strong> (including May through December 16, 2026 native records), followed on December 30, 2026 by live News Radar and Legislative Bill-Lineage passes. Setting aside 17 internal governance/ceremonial motions and 1 committee-only recommendation (<code>R176</code>, rendered cleanly without outcome cards on the adapted browser UI) yields <strong>4,406</strong> substantive adopted Full Board resolutions across <strong>20 specialized source tracks</strong>.
         </p>
 
         <div class="stat-inline-grid">
           <div class="stat-inline">
-            <strong>2,794 / 2,859 (97.7%)</strong>
+            <strong>2,789 / 2,854 (97.7%)</strong>
             <span>Decided outcomes backed by clickable HTTP primary-source URLs</span>
           </div>
           <div class="stat-inline">
@@ -427,8 +427,8 @@
             <span>Deduplicated live Full Board resolutions linked 1-to-1 to cb8m.com R-numbers</span>
           </div>
           <div class="stat-inline">
-            <strong>2,235 High / 533 Med</strong>
-            <span>Confidence split on decided cases (78.2% high, 18.6% medium, 3.2% [91] low)</span>
+            <strong>2,235 High / 531 Med</strong>
+            <span>Confidence split on decided cases (78.3% high, 18.6% medium, 3.1% [88] low)</span>
           </div>
           <div class="stat-inline">
             <strong>3,528 BBLs / 3,070 Threads</strong>
@@ -437,14 +437,14 @@
         </div>
 
         <p>
-          Across all <strong>4,406</strong> substantive verified resolutions, <strong>2,859</strong> reached a decided agency outcome (2,031 full matches, 397 partial or modified approvals, 253 overridden or contrary actions, 111 stalled with no implementing action, 47 withdrawn after CB8M opposition, and 20 negotiated concessions). Another <strong>1</strong> resolution (<code>R1931</code>) reflects an official agency commitment (<code>ANNOUNCED_IN_PROGRESS</code>, caught via the December 30, 2026 News Radar run), <strong>136</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to December 2026 applications still in agency review), <strong>18</strong> were withdrawn after CB8M approval, and <strong>1,392</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications. Every resolution carries its own per-record <code>last_checked_at</code> date rather than inheriting a global rebuild stamp.
+          Across all <strong>4,406</strong> substantive verified resolutions, <strong>2,854</strong> reached a decided agency outcome (2,031 full matches, 397 partial or modified approvals, 253 overridden or contrary actions, 106 stalled with no implementing action, 47 withdrawn after CB8M opposition, and 20 negotiated concessions). Another <strong>1</strong> resolution (<code>R1931</code>) reflects an official agency commitment (<code>ANNOUNCED_IN_PROGRESS</code>, caught via the December 30, 2026 News Radar run), <strong>142</strong> remain <code>PENDING_RECENT</code> (2025 to December 2026 applications still in agency review plus active reintroduced 2025 to 2026 NYC/NYS bills), <strong>18</strong> were withdrawn after CB8M approval, and <strong>1,391</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications. Every resolution carries its own per-record <code>last_checked_at</code> date rather than inheriting a global rebuild stamp.
         </p>
 
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Verification Source Track (19 Total)</th>
+                <th>Verification Source Track (20 Total)</th>
                 <th>Verification Method</th>
                 <th class="num">Resolutions Verified</th>
                 <th>Primary Domain Coverage</th>
@@ -454,7 +454,7 @@
               <tr><td><code>sla_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">1,286</td><td class="wrap">NYS SLA Active, Inactive &amp; Pending liquor license approvals</td></tr>
               <tr><td><code>cafe_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">879</td><td class="wrap">Dining Out NYC, legacy DCA SWC.CSV &amp; historical sidewalk cafes</td></tr>
               <tr><td><code>phase1_lpc_2015_2026</code></td><td>Exact docket + Decision PDF clause check</td><td class="num">396</td><td class="wrap">Landmarks Preservation Commission decisions with direct PDFs (2015 to 2026)</td></tr>
-              <tr><td><code>legislation_all</code></td><td>Legistar / NYS Open Legislation / public record</td><td class="num">261</td><td class="wrap">City Council bills, NYS legislation, and citywide policy resolutions</td></tr>
+              <tr><td><code>legislation_all</code></td><td>Legistar / NYS Open Legislation / public record</td><td class="num">253</td><td class="wrap">City Council bills, NYS legislation, and citywide policy resolutions</td></tr>
               <tr><td><code>sapo_approvals_det</code></td><td>Deterministic event/date/street match</td><td class="num">214</td><td class="wrap">Street Activity Permit Office block parties and street fairs</td></tr>
               <tr><td><code>transport_rem</code></td><td>DOT Open Data + archival &amp; street-project check</td><td class="num">205</td><td class="wrap">DOT curb rules, bus/bike lanes, crossings, and street redesigns (historical)</td></tr>
               <tr><td><code>lpc_pre2015_app_batch</code></td><td>Deterministic permit-table match</td><td class="num">201</td><td class="wrap">Pre-2015 LPC uncontested permit approvals via NYC Open Data</td></tr>
@@ -469,12 +469,13 @@
               <tr><td><code>ocm_all</code></td><td>NYS OCM registry + operational status match</td><td class="num">43</td><td class="wrap">Adult-use retail cannabis dispensary notifications (2023 to 2026)</td></tr>
               <tr><td><code>phase1_sla_disapprovals</code></td><td>SLA cross-check + stipulation / withdrawal check</td><td class="num">41</td><td class="wrap">Contested SLA disapprovals (tracking withdrawals and negotiated returns)</td></tr>
               <tr><td><code>sapo_deep</code></td><td>Targeted SAPO permit &amp; event-history audit</td><td class="num">25</td><td class="wrap">Contested street fair and block party disapprovals</td></tr>
+              <tr><td><code>bill_lineage_20261230</code></td><td>Multi-session <code>intro.nyc</code> + Legistar/NYS lineage (Dec 30)</td><td class="num">8</td><td class="wrap">Reintroduced 2026 NYC Council &amp; 2025 to 2026 NYS bills (<code>R395</code>, <code>R515</code>, <code>R207</code>, <code>R487</code>, <code>R531</code>, <code>R826</code>, <code>R2033</code>, <code>R1738</code>)</td></tr>
               <tr><td><code>news_radar_20261230</code></td><td>LLM News &amp; Agency Announcement Radar (Dec 30)</td><td class="num">1</td><td class="wrap">Official press-release update catching DOT Central Park perimeter bike lanes (<code>R1931</code>)</td></tr>
               <tr style="background:#eef1f5;font-weight:700;">
-                <td>Total across all 19 source tracks</td>
+                <td>Total across all 20 source tracks</td>
                 <td>100% of 4,406 substantive live Full Board rows</td>
                 <td class="num">4,406</td>
-                <td>2,859 decided &middot; 1 announced/in-progress &middot; 136 pending &middot; 18 withdrawn post-approval &middot; 1,392 unverifiable</td>
+                <td>2,854 decided &middot; 1 announced/in-progress &middot; 142 pending &middot; 18 withdrawn post-approval &middot; 1,391 unverifiable</td>
               </tr>
             </tbody>
           </table>
@@ -594,17 +595,20 @@
       </section>
 
       <section id="news-radar-pilot">
-        <h3>1.5 Completed Prototype: LLM-First News &amp; Agency Announcement Radar (<code>news_radar.py</code>)</h3>
+        <h3>1.5 Completed Prototypes: LLM News Radar &amp; Multi-Session Bill-Lineage Tracker</h3>
         <p>
-          Open Data feeds alone cannot catch major agency commitments that take 18 to 30+ months to reach physical construction. For example, NYC Open Data Bike Routes (<code>mzxg-pwib</code>) only lists physically installed bike lanes, so when Mayor Mamdani and NYC DOT Commissioner Mike Flynn announced plans on <strong>December 18, 2026</strong> to build protected bike lanes around the entire perimeter of Central Park (Fifth Avenue, 59th Street, 110th Street, and Central Park West, starting design in 2027 and installation in early 2028), CB8M's 2022 resolution (<code>R1931</code>) stayed stale at <code>No action taken</code> because it had last been audited on December 10.
-        </p>
-        <p>
-          To solve this without brittle regular expressions or expensive per-resolution web polling, a working inverted radar prototype (<code>news_radar.py</code> + <code>news_radar_wf.py</code>) was built and tested live on <strong>December 30, 2026</strong>:
+          Two recurring blind spots appear when relying solely on static open-data snapshots or single-session bill numbers: (1) <strong>infrastructure &amp; policy announcements</strong> appear in press releases and local journalism 18 to 30+ months before physical installation reaches Open Data (as with Mayor Mamdani and NYC DOT's December 18, 2026 Central Park perimeter bike lane announcement on <code>R1931</code>), and (2) <strong>legislative session turnovers</strong> cause NYC Council and NY State bills marked <em>Filed (End of Session)</em> to reappear under completely new bill numbers in the next session (as with <code>Int. 0606-2024</code> returning as <code>Int. 0802-2026</code> on <code>R395</code>). To close both gaps without brittle regex rules, two working LLM-first prototypes were built and tested live on <strong>December 30, 2026</strong>:
         </p>
         <ul>
-          <li><strong>Live feed ingestion (9 official + NYC civic sources):</strong> Fetched <strong>317</strong> raw items (<strong>223</strong> deduplicated December 2026 items) from NYC DOT's homepage newsroom, NYC Council Press RSS, Streetsblog NYC, THE CITY, Upper East Site, 6sqft, and geo-scoped Google News RSS for CD8 / <code>site:nyc.gov</code>.</li>
-          <li><strong>Stage 1 LLM semantic screening (zero regexes):</strong> Passed all 223 recent headlines and summaries against CB8M's non-frozen watch catalog of <strong>484</strong> proactive, policy, and land-use resolutions (split across 5 domain slices, with no 60-month freeze) using a fast, low-cost lightweight LLM (e.g., Gemini Flash-Lite tier). Stage 1 flagged <strong>4</strong> plausible candidates (<code>R1931</code>, <code>R422</code>, <code>R180</code>, <code>R1569</code>) in under a minute.</li>
-          <li><strong>Stage 2 primary-source verification:</strong> Verified all 4 candidates against exact <code>BE IT RESOLVED</code> clauses and official primary sources: automatically upgraded <a href="/resolution-outcomes/tracker.html?r=R1931"><code>R1931</code></a> from <code>No action taken</code> to <strong><code>Agency action announced / in progress</code></strong> with the canonical <a href="https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-announces-protected-bike-lanes-around-all-of-centr" target="_blank" rel="noopener noreferrer">NYC Mayor's Office press release</a>, while confirming <strong>zero false positives</strong> on <code>R422</code> (Near-Term Drives approval excluding Medium-Term perimeter lanes), <code>R180</code> (City Council e-bike bill still unsigned on Legistar), and <code>R1569</code> (2020 Esplanade inspection request distinct from the Dec 1, 2026 post-HSS reopening) and refreshing their per-record <code>last_checked_at</code> timestamps to December 30, 2026.</li>
+          <li><strong>1. Inverted News &amp; Agency Announcement Radar (<code>news_radar.py</code> + <code>news_radar_wf.py</code>):</strong> Fetched <strong>317</strong> raw items (<strong>223</strong> deduplicated December 2026 items) across 9 live official and NYC civic feeds (NYC DOT newsroom, NYC Council Press RSS, Streetsblog NYC, THE CITY, Upper East Site, 6sqft, and CD8 / <code>site:nyc.gov</code> Google News RSS). Stage 1 screened all 223 items against CB8M's non-frozen watch catalog of <strong>484</strong> proactive, policy, and land-use resolutions using a fast lightweight LLM (zero regexes), flagging <strong>4</strong> candidates; Stage 2 verified all 4 against primary sources, upgrading <a href="/resolution-outcomes/tracker.html?r=R1931"><code>R1931</code></a> to <strong><code>Agency action announced / in progress</code></strong> with the canonical <a href="https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-announces-protected-bike-lanes-around-all-of-centr" target="_blank" rel="noopener noreferrer">NYC Mayor's Office press release</a> while confirming zero false positives on <code>R422</code>, <code>R180</code>, and <code>R1569</code>.</li>
+          <li><strong>2. Multi-Session Legislative Bill-Lineage Tracker (<code>bill_lineage.py</code> + <code>bill_lineage_wf.py</code>):</strong> Synced <strong>2,207</strong> cross-session NYC Council bill reintroduction edges across four Council terms (<code>2018-2021</code> through <code>2026-2029</code>, including 692 active 2026 reintroductions) from <a href="https://intro.nyc/reports/reintroductions" target="_blank" rel="noopener noreferrer"><code>intro.nyc/reports/reintroductions</code></a>, paired with direct <code>intro.nyc/&lt;slug&gt;</code> resolution to canonical Legistar pages and NYS Legislature prior/next-session checks. LLM semantic screening across all 692 active 2026 bills plus primary-source verification produced <strong>8</strong> verified updates:
+            <ul>
+              <li><a href="/resolution-outcomes/tracker.html?r=R395"><code>R395</code></a>: Linked <code>Int. 0606-2024</code> to active 2026 successor <code>Int. 0802-2026</code> (Committee on Transportation and Infrastructure) and traced NYS <code>A-9092A</code> to 2025 reintroduction <code>A339A / S2599A</code> (enacting clause stricken Dec 4, 2026), upgrading confidence from low to high.</li>
+              <li><a href="/resolution-outcomes/tracker.html?r=R515"><code>R515</code></a>, <a href="/resolution-outcomes/tracker.html?r=R207"><code>R207</code></a>, <a href="/resolution-outcomes/tracker.html?r=R2033"><code>R2033</code></a>, <a href="/resolution-outcomes/tracker.html?r=R1738"><code>R1738</code></a>: Reopened four <code>No action taken</code> rows to <code>Outcome pending</code> after verifying active successor bills (<code>Int. 1164-2025 &rarr; Int. 0034-2026</code>; <code>Int. 1243-2023 &rarr; 0397-2024 &rarr; 0074-2026</code>; NYS <code>S2721/A1493 &rarr; S6772/A4669</code>; NYS <code>S7296 &rarr; S1246/A9048 &rarr; S2004/A1251</code>).</li>
+              <li><a href="/resolution-outcomes/tracker.html?r=R487"><code>R487</code></a> and <a href="/resolution-outcomes/tracker.html?r=R531"><code>R531</code></a>: Caught purely by LLM semantic matching even though neither CB8M resolution cited a bill number (NYPD precinct social workers <code>Int. 0862-2024 &rarr; Int. 0073-2026</code>; Borough President urban planners Charter amendment <code>Int. 1314-2025 &rarr; Int. 0391-2026</code>), upgrading them from <code>UNVERIFIABLE</code> and <code>NO_ACTION_STALLED</code> to <code>Outcome pending</code>.</li>
+              <li><a href="/resolution-outcomes/tracker.html?r=R826"><code>R826</code></a>: Verified full lineage from <code>Int. 0281-2024</code> to <code>Int. 0857-2026</code>, enacted September 12, 2026 as <strong>Local Law 139 of 2026</strong> alongside companion SCOOP Act Local Laws 141 and 142 of 2026.</li>
+            </ul>
+          </li>
         </ul>
       </section>
 
@@ -661,11 +665,11 @@
             <!-- Column 1 Bottom: Official News & Civic RSS -->
             <rect x="14" y="248" width="182" height="92" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
             <rect x="14" y="248" width="182" height="24" rx="5" fill="#1d4ed8" />
-            <text x="105" y="264" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Official News &amp; Civic RSS</text>
-            <text x="105" y="286" text-anchor="middle" fill="#1e3a8a" font-size="9.6">Mayor's Office &amp; DOT Newsroom</text>
-            <text x="105" y="301" text-anchor="middle" fill="#1e3a8a" font-size="9.6">NYC Council Press &amp; Parks News</text>
-            <text x="105" y="316" text-anchor="middle" fill="#1e3a8a" font-size="9.6">Streetsblog, THE CITY, UES Site</text>
-            <text x="105" y="331" text-anchor="middle" fill="#1e3a8a" font-size="9.6">CD8 Geo-Scoped Google News RSS</text>
+            <text x="105" y="264" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">News, RSS &amp; Bill Lineage</text>
+            <text x="105" y="286" text-anchor="middle" fill="#1e3a8a" font-size="9.5">Mayor's Office &amp; DOT Newsroom</text>
+            <text x="105" y="301" text-anchor="middle" fill="#1e3a8a" font-size="9.5">intro.nyc Reintroductions + NYS</text>
+            <text x="105" y="316" text-anchor="middle" fill="#1e3a8a" font-size="9.5">Streetsblog, THE CITY, UES Site</text>
+            <text x="105" y="331" text-anchor="middle" fill="#1e3a8a" font-size="9.5">CD8 Geo-Scoped Google News RSS</text>
 
             <!-- Column 2 Top: Automated Worker -->
             <rect x="252" y="24" width="258" height="214" rx="6" fill="#ffffff" stroke="#0f2a4a" stroke-width="2" />
@@ -851,12 +855,12 @@
 
           <div class="cadence-card" style="border-top-color:#1d4ed8;">
             <span class="pill pill-blue">Weekly &middot; Monday Morning</span>
-            <h4>2. Inverted LLM News &amp; Announcement Radar</h4>
+            <h4>2. Inverted LLM News &amp; Bill-Lineage Radar</h4>
             <div class="cadence-meta">~2 minutes runtime &middot; Pennies/mo on lightweight LLMs &middot; Zero regex maintenance</div>
             <ul>
-              <li><strong>Feed ingestion:</strong> Would ingest new releases from NYC Mayor's Office news, NYC DOT homepage/PRs, NYC Council Press RSS, Streetsblog NYC, THE CITY, Upper East Site, 6sqft, and CD8 geo-scoped Google News RSS into <code>news_radar.sqlite</code>.</li>
-              <li><strong>LLM semantic screening:</strong> Would pass recent deduplicated news items against all ~484 non-frozen proactive/policy/land-use resolutions (no 60-month freeze) using a fast low-cost LLM (e.g., Gemini Flash-Lite) to catch semantic and geographic matches without fragile regexes.</li>
-              <li><strong>Primary-source promotion:</strong> On flagged hits (~2 to 10/week), a verifier LLM checks the exact <code>BE IT RESOLVED</code> text, locates the canonical official <code>nyc.gov</code> / Legistar / NYSenate URL, and upgrades status (including <code>Agency action announced / in progress</code>) while refreshing per-record check dates.</li>
+              <li><strong>Feed &amp; bill-lineage ingestion:</strong> Would ingest new releases from NYC Mayor's Office news, NYC DOT homepage/PRs, NYC Council Press RSS, Streetsblog NYC, THE CITY, Upper East Site, 6sqft, and CD8 Google News RSS into <code>news_radar.sqlite</code>, alongside multi-session NYC Council bill reintroductions from <code>intro.nyc/reports/reintroductions</code> into <code>bill_lineage.sqlite</code>.</li>
+              <li><strong>LLM semantic screening:</strong> Would screen recent news items and active reintroduced Council/State bills against all ~484 non-frozen proactive/policy/land-use resolutions (no 60-month freeze, and never treating <em>Filed (End of Session)</em> as terminal) using a fast low-cost LLM (e.g., Gemini Flash-Lite) to catch both numbered reintroductions and unnumbered topic matches without brittle regexes.</li>
+              <li><strong>Primary-source promotion:</strong> On flagged hits (~2 to 10/week), a verifier LLM checks the exact <code>BE IT RESOLVED</code> text, resolves canonical official <code>nyc.gov</code> / Legistar / NYS Legislature URLs, and updates status (including <code>Agency action announced / in progress</code> or reopening expired bills to <code>Outcome pending</code>) while refreshing per-record check dates.</li>
             </ul>
           </div>
 
