@@ -305,14 +305,14 @@
         A complete technical and operational blueprint explaining what has already been built to verify 23 years of Manhattan Community Board 8 resolution outcomes from NYC and NYS public records (2003 to 2026), how the system could run autonomously going forward at near-zero recurring cost or office effort, and how verified outcomes would integrate cleanly with CB8M's Airtable database and <code>cb8m.com</code>.
       </p>
       <div class="btn-row" style="margin-top:18px;">
-        <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a>
-        <a class="btn btn-secondary" href="/resolution-outcomes/tracker.html">Impact Tracker (4,775 Verdicts)</a>
+        <a class="btn btn-primary" href="/resolution-outcomes/tracker.html">Browse Adapted cb8m.com Resolutions UI (4,424 Live)</a>
+        <a class="btn btn-secondary" href="/resolution-outcomes/tracker.html?r=R863">Sample Detail Page (R863)</a>
         <a class="btn btn-secondary" href="/resolution-outcomes/effectiveness-study.html">23-Year Study Report</a>
       </div>
     </section>
 
     <div class="callout">
-      <strong>Scope &amp; status:</strong> This document is a personal architecture and operations proposal prepared for board discussion. The historical verification pipeline and public-records lakehouse have been built and tested end to end across 4,775 adopted resolutions; no production Airtable schema changes, automated Airtable writes, or live <code>cb8m.com</code> edits have been deployed yet.
+      <strong>Scope &amp; status:</strong> This document is a personal architecture and operations proposal prepared for board discussion. The historical verification pipeline and public-records lakehouse have been built, audited, and reconciled 1-to-1 against all 4,424 live <code>cb8m.com</code> resolutions (4,406 substantive adopted Full Board resolutions through December 16, 2026); no production Airtable schema changes, automated Airtable writes, or live <code>cb8m.com</code> edits have been deployed yet.
     </div>
 
     <!-- Preface -->
@@ -352,9 +352,8 @@
 
     <div class="sub-toc" aria-label="Companion pages and section shortcuts">
       <div><strong>Companion pages:</strong>
-        <a href="/resolution-outcomes/tracker.html">Impact Tracker</a> &middot;
+        <a href="/resolution-outcomes/tracker.html">cb8m.com Resolutions &amp; Outcomes UI</a> &middot;
         <a href="/resolution-outcomes/effectiveness-study.html">23-Year Effectiveness Study Report</a> &middot;
-        <a href="/resolution-outcomes/mockup.html">Interactive cb8m.com UI Mockup</a> &middot;
         <a href="/resolutions-backfill/">Historical Resolutions Backfill</a>
       </div>
       <div><strong>Jump inside this document:</strong>
@@ -376,23 +375,23 @@
 
     <section class="metrics-grid" aria-label="System headline metrics">
       <div class="metric-box">
-        <div class="metric-val">4,775</div>
-        <div class="metric-lbl">Adopted resolutions verified (99.7% of 4,791 in scope)</div>
+        <div class="metric-val">4,406</div>
+        <div class="metric-lbl">Substantive live Full Board resolutions verified (of 4,424 live on cb8m.com)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">3,080</div>
-        <div class="metric-lbl">Decided agency outcomes (98.5% linked to HTTP primary URLs)</div>
+        <div class="metric-val">2,860</div>
+        <div class="metric-lbl">Decided agency outcomes (97.7% linked to HTTP primary URLs)</div>
       </div>
       <div class="metric-box">
         <div class="metric-val">115,767</div>
         <div class="metric-lbl">Cached NYC &amp; NYS Open Data rows across 18 local tables</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">85.1%</div>
+        <div class="metric-val">85.3%</div>
         <div class="metric-lbl">2024 to 2026 resolutions verifiable via keyless feeds ($0 match)</div>
       </div>
       <div class="metric-box">
-        <div class="metric-val">~145</div>
+        <div class="metric-val">~160</div>
         <div class="metric-lbl">Currently open 2024 to 2026 items that would require ongoing polling</div>
       </div>
       <div class="metric-box">
@@ -408,27 +407,27 @@
       <div class="part-banner" id="part-1">
         <div class="part-num">Part 1 of 3 &middot; Completed Work</div>
         <h2>How Historical Agency Outcomes Were Verified (2003 to 2026)</h2>
-        <p>Completed prototype pipeline: cross-checking the 23-year Historical Resolutions Backfill archive against official NYC and NYS agency records to produce 4,775 verified outcomes.</p>
+        <p>Completed prototype pipeline: cross-checking all 4,406 substantive live cb8m.com Full Board resolutions (2003 through December 16, 2026) against official NYC and NYS agency records.</p>
       </div>
 
       <section id="corpus-assembly">
         <h3>1.1 Input Archive &amp; Verification Scope</h3>
         <p>
-          This outcomes pipeline builds directly on the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project, which gathered, OCR'd, deduplicated, and cataloged CB8M's 2003 to 2026 resolutions from Block Party, <code>old.cb8m.com</code>, and the Wayback Machine (combined with live native 2026 Airtable records into a <strong>4,927</strong>-record working input). Screening out <strong>136</strong> draft, tabled, or failed items yielded <strong>4,791</strong> adopted resolutions in scope for agency-outcome verification. Of those, <strong>4,775 (99.7%)</strong> received a completed verification verdict across <strong>17 specialized source tracks</strong> (the remaining 16 items were excluded from scoring, consisting of 14 internal/symbolic board motions plus 2 fragmentary archive rows). For the full ledger of historical resolutions, Airtable upload status, R-numbers, and how the raw archive was assembled and cleaned, see the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project.
+          This outcomes pipeline builds directly on the <a href="/resolutions-backfill/">Historical Resolutions Backfill</a> project, which gathered, OCR'd, deduplicated, uploaded, and audited CB8M's 2003 to 2026 historical resolutions into Airtable and live <code>cb8m.com</code>. Following completion of the Airtable backfill and two post-launch primary-PDF audits, the outcomes dataset was reconciled 1-to-1 on <strong>December 29, 2026</strong> against all <strong>4,424 live resolutions</strong> in <code>cb8m.com/data/resolutions.json</code> (September 2003 through December 16, 2026): collapsing 282 pre-audit duplicate rows, dropping ~190 deleted failed/duplicate archival records, syncing 852 corrected adoption dates and 89 committee assignments, and adding <strong>136 newly verified live Full Board resolutions</strong> (including May through December 16, 2026 native records). Setting aside 17 internal governance/ceremonial motions and 1 committee-only recommendation (<code>R176</code>, rendered cleanly without outcome cards on the adapted browser UI) yields <strong>4,406</strong> substantive adopted Full Board resolutions across <strong>18 specialized source tracks</strong>.
         </p>
 
         <div class="stat-inline-grid">
           <div class="stat-inline">
-            <strong>3,035 / 3,080 (98.5%)</strong>
+            <strong>2,795 / 2,860 (97.7%)</strong>
             <span>Decided outcomes backed by clickable HTTP primary-source URLs</span>
           </div>
           <div class="stat-inline">
-            <strong>4,775 / 4,775 (100%)</strong>
-            <span>Entire 23-year corpus audited across deterministic and primary-source passes</span>
+            <strong>4,406 / 4,406 (100%)</strong>
+            <span>Deduplicated live Full Board resolutions linked 1-to-1 to cb8m.com R-numbers</span>
           </div>
           <div class="stat-inline">
-            <strong>2,395 High / 589 Med</strong>
-            <span>Confidence split on decided cases (77.8% high, 19.1% medium, 3.1% [96] low)</span>
+            <strong>2,236 High / 533 Med</strong>
+            <span>Confidence split on decided cases (78.2% high, 18.6% medium, 3.2% [91] low)</span>
           </div>
           <div class="stat-inline">
             <strong>3,528 BBLs / 3,070 Threads</strong>
@@ -437,42 +436,43 @@
         </div>
 
         <p>
-          Across all <strong>4,775</strong> verified resolutions, <strong>3,080</strong> reached a decided agency outcome (2,176 full matches, 433 partial or modified approvals, 273 overridden or contrary actions, 127 stalled with no implementing action, 49 withdrawn after CB8M opposition, and 22 negotiated concessions). Another <strong>119</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to 2026 applications still in agency review), <strong>20</strong> were withdrawn after CB8M approval, and <strong>1,556</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications.
+          Across all <strong>4,406</strong> substantive verified resolutions, <strong>2,860</strong> reached a decided agency outcome (2,031 full matches, 397 partial or modified approvals, 253 overridden or contrary actions, 112 stalled with no implementing action, 47 withdrawn after CB8M opposition, and 20 negotiated concessions). Another <strong>136</strong> remain <code>PENDING_RECENT</code> (mostly 2025 to December 2026 applications still in agency review), <strong>18</strong> were withdrawn after CB8M approval, and <strong>1,392</strong> were conservatively labeled <code>UNVERIFIABLE</code> rather than guessed when historical agency records lacked a definitive match or when open data did not cover amendment types such as SLA alterations, corporate changes, class changes, or method-of-operation modifications.
         </p>
 
         <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Verification Source Track (17 Total)</th>
+                <th>Verification Source Track (18 Total)</th>
                 <th>Verification Method</th>
                 <th class="num">Resolutions Verified</th>
                 <th>Primary Domain Coverage</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>sla_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">1,408</td><td class="wrap">NYS SLA Active, Inactive &amp; Pending liquor license approvals</td></tr>
-              <tr><td><code>cafe_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">996</td><td class="wrap">Dining Out NYC, legacy DCA SWC.CSV &amp; historical sidewalk cafes</td></tr>
-              <tr><td><code>phase1_lpc_2015_2026</code></td><td>Exact docket + Decision PDF clause check</td><td class="num">419</td><td class="wrap">Landmarks Preservation Commission decisions with direct PDFs (2015 to 2026)</td></tr>
-              <tr><td><code>legislation_all</code></td><td>Legistar / NYS Open Legislation / public record</td><td class="num">285</td><td class="wrap">City Council bills, NYS legislation, and citywide policy resolutions</td></tr>
-              <tr><td><code>transport_rem</code></td><td>DOT Open Data + archival &amp; street-project check</td><td class="num">252</td><td class="wrap">DOT curb rules, bus/bike lanes, crossings, and street redesigns (historical)</td></tr>
-              <tr><td><code>lpc_pre2015_app_batch</code></td><td>Deterministic permit-table match</td><td class="num">238</td><td class="wrap">Pre-2015 LPC uncontested permit approvals via NYC Open Data</td></tr>
+              <tr><td><code>sla_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">1,286</td><td class="wrap">NYS SLA Active, Inactive &amp; Pending liquor license approvals</td></tr>
+              <tr><td><code>cafe_approvals_det</code></td><td>Deterministic exact/BBL/address match</td><td class="num">879</td><td class="wrap">Dining Out NYC, legacy DCA SWC.CSV &amp; historical sidewalk cafes</td></tr>
+              <tr><td><code>phase1_lpc_2015_2026</code></td><td>Exact docket + Decision PDF clause check</td><td class="num">396</td><td class="wrap">Landmarks Preservation Commission decisions with direct PDFs (2015 to 2026)</td></tr>
+              <tr><td><code>legislation_all</code></td><td>Legistar / NYS Open Legislation / public record</td><td class="num">261</td><td class="wrap">City Council bills, NYS legislation, and citywide policy resolutions</td></tr>
               <tr><td><code>sapo_approvals_det</code></td><td>Deterministic event/date/street match</td><td class="num">214</td><td class="wrap">Street Activity Permit Office block parties and street fairs</td></tr>
-              <tr><td><code>parks_all</code></td><td>Parks Capital Tracker + public design records</td><td class="num">205</td><td class="wrap">Esplanade, Central Park, Carl Schurz Park, and playground capital requests</td></tr>
-              <tr><td><code>lpc_pre2015_deep</code></td><td>Targeted archival &amp; permit verification</td><td class="num">147</td><td class="wrap">Pre-2015 contested LPC disapprovals and conditional land-use votes</td></tr>
-              <tr><td><code>revocable_deep</code></td><td>CROL notices + DCWP / ACRIS verification</td><td class="num">134</td><td class="wrap">Newsstands, stoops, planters, and DOT revocable consents</td></tr>
-              <tr><td><code>phase1_ulurp</code></td><td>DCP ZAP project ID + live ZAP API milestones</td><td class="num">116</td><td class="wrap">ULURP rezonings, special permits, and citywide zoning text amendments</td></tr>
-              <tr><td><code>phase1_bsa</code></td><td>BSA calendar ID + Decision PDF clause check</td><td class="num">95</td><td class="wrap">Board of Standards and Appeals variances and special permits</td></tr>
-              <tr><td><code>phase1_transport</code></td><td>DOT Sign Orders + corridor Open Data check</td><td class="num">94</td><td class="wrap">Recent &amp; high-leverage Transportation Committee requests</td></tr>
-              <tr><td><code>cafe_deep</code></td><td>Targeted Dining Out / DCA &amp; concession audit</td><td class="num">59</td><td class="wrap">Contested sidewalk/roadway cafe disapprovals and table-cap disputes</td></tr>
-              <tr><td><code>phase1_sla_disapprovals</code></td><td>SLA cross-check + stipulation / withdrawal check</td><td class="num">45</td><td class="wrap">Contested SLA disapprovals (tracking withdrawals and negotiated returns)</td></tr>
+              <tr><td><code>transport_rem</code></td><td>DOT Open Data + archival &amp; street-project check</td><td class="num">205</td><td class="wrap">DOT curb rules, bus/bike lanes, crossings, and street redesigns (historical)</td></tr>
+              <tr><td><code>lpc_pre2015_app_batch</code></td><td>Deterministic permit-table match</td><td class="num">201</td><td class="wrap">Pre-2015 LPC uncontested permit approvals via NYC Open Data</td></tr>
+              <tr><td><code>parks_all</code></td><td>Parks Capital Tracker + public design records</td><td class="num">161</td><td class="wrap">Esplanade, Central Park, Carl Schurz Park, and playground capital requests</td></tr>
+              <tr><td><code>airtable_sync_20261229</code></td><td>Primary-source &amp; Open Data sync pass (Dec 29)</td><td class="num">136</td><td class="wrap">Newly live May–Dec 2026 native records &amp; recovered backfill rows</td></tr>
+              <tr><td><code>lpc_pre2015_deep</code></td><td>Targeted archival &amp; permit verification</td><td class="num">121</td><td class="wrap">Pre-2015 contested LPC disapprovals and conditional land-use votes</td></tr>
+              <tr><td><code>revocable_deep</code></td><td>CROL notices + DCWP / ACRIS verification</td><td class="num">109</td><td class="wrap">Newsstands, stoops, planters, and DOT revocable consents</td></tr>
+              <tr><td><code>phase1_ulurp</code></td><td>DCP ZAP project ID + live ZAP API milestones</td><td class="num">106</td><td class="wrap">ULURP rezonings, special permits, and citywide zoning text amendments</td></tr>
+              <tr><td><code>phase1_bsa</code></td><td>BSA calendar ID + Decision PDF clause check</td><td class="num">91</td><td class="wrap">Board of Standards and Appeals variances and special permits</td></tr>
+              <tr><td><code>phase1_transport</code></td><td>DOT Sign Orders + corridor Open Data check</td><td class="num">76</td><td class="wrap">Recent &amp; high-leverage Transportation Committee requests</td></tr>
+              <tr><td><code>cafe_deep</code></td><td>Targeted Dining Out / DCA &amp; concession audit</td><td class="num">55</td><td class="wrap">Contested sidewalk/roadway cafe disapprovals and table-cap disputes</td></tr>
               <tr><td><code>ocm_all</code></td><td>NYS OCM registry + operational status match</td><td class="num">43</td><td class="wrap">Adult-use retail cannabis dispensary notifications (2023 to 2026)</td></tr>
+              <tr><td><code>phase1_sla_disapprovals</code></td><td>SLA cross-check + stipulation / withdrawal check</td><td class="num">41</td><td class="wrap">Contested SLA disapprovals (tracking withdrawals and negotiated returns)</td></tr>
               <tr><td><code>sapo_deep</code></td><td>Targeted SAPO permit &amp; event-history audit</td><td class="num">25</td><td class="wrap">Contested street fair and block party disapprovals</td></tr>
               <tr style="background:#eef1f5;font-weight:700;">
-                <td>Total across all 17 source tracks</td>
-                <td>99.7% of 4,791 adopted resolutions</td>
-                <td class="num">4,775</td>
-                <td>3,080 decided &middot; 119 pending &middot; 20 withdrawn post-approval &middot; 1,556 unverifiable</td>
+                <td>Total across all 18 source tracks</td>
+                <td>100% of 4,406 substantive live Full Board rows</td>
+                <td class="num">4,406</td>
+                <td>2,860 decided &middot; 136 pending &middot; 18 withdrawn post-approval &middot; 1,392 unverifiable</td>
               </tr>
             </tbody>
           </table>
@@ -567,7 +567,7 @@
       <section id="hygiene">
         <h3>1.4 Production Data Hygiene Invariants (<code>normalize_for_production.py</code>)</h3>
         <p>
-          Raw open-data queries work for internal analysis but would fail on a public government website if links opened unformatted JSON blobs or displayed pre-adoption license dates. Deterministic validators in <code>normalize_for_production.py</code> have already been built and run across all 4,775 study verdicts, and should run before any future Airtable or <code>cb8m.com</code> export to enforce four strict invariants:
+          Raw open-data queries work for internal analysis but would fail on a public government website if links opened unformatted JSON blobs or displayed pre-adoption license dates. Deterministic validators in <code>normalize_for_production.py</code> have already been built and run across all 4,406 live study verdicts, and should run before any future Airtable or <code>cb8m.com</code> export to enforce four strict invariants:
         </p>
 
         <div class="two-col">
@@ -729,12 +729,12 @@
       <section id="cost-mechanics">
         <h3>2.2 Why Ongoing Operating Cost &amp; Maintenance Would Stay Near Zero</h3>
         <p>
-          Running a one-time 23-year historical backfill across 4,775 resolutions was a substantial project; keeping the system current going forward would be tiny by comparison. Four empirical properties observed in the 2022 to 2026 corpus explain why both API bills and staff time would stay near zero:
+          Running a one-time 23-year historical backfill across 4,406 substantive resolutions was a substantial project; keeping the system current going forward would be tiny by comparison. Four empirical properties observed in the 2024 to 2026 corpus explain why both API bills and staff time would stay near zero:
         </p>
         <ul>
-          <li><strong>85.1% of recent resolutions fall into keyless structured open-data feeds:</strong> Across 2024 to 2026 (<strong>722 / 848</strong> resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in official keyless NYC and NYS Open Data APIs or static agency indexes. Matching them deterministically would cost <strong>$0 in LLM spend</strong>.</li>
+          <li><strong>85.3% of recent resolutions fall into keyless structured open-data feeds:</strong> Across 2024 to 2026 (<strong>738 / 865</strong> resolutions), outcomes for SLA, Dining Out NYC, LPC, SAPO, OCM, ULURP/ZAP, and BSA appear in official keyless NYC and NYS Open Data APIs or static agency indexes. Matching them deterministically would cost <strong>$0 in LLM spend</strong>.</li>
           <li><strong>Modest steady-state inflow (~200 to 260 resolutions/year):</strong> Outside unusual one-off regulatory surges (such as 452 resolutions in 2025 during the Dining Out NYC rollout), CB8M adopts roughly <strong>17 to 22 new resolutions per month</strong>.</li>
-          <li><strong>Only ~145 active open items at any given moment:</strong> Across all of 2024 to 2026 (848 resolutions, 100% audited), only <strong>145</strong> items remained open in the study snapshot (119 <code>PENDING_RECENT</code> + 26 <code>NO_ACTION_STALLED</code>). The other 703 had already reached a decided, withdrawn, or unverifiable state.</li>
+          <li><strong>Only ~160 active open items at any given moment:</strong> Across all of 2024 to 2026 (865 resolutions through December 16, 2026), only <strong>160</strong> items remained open in the December 29, 2026 snapshot (136 <code>PENDING_RECENT</code> + 24 <code>NO_ACTION_STALLED</code>). The other 705 had already reached a decided, withdrawn, or unverifiable state.</li>
           <li><strong>State-machine freezing would stop unnecessary polling:</strong> Once a resolution matched a verified final agency decision (or aged past its domain monitoring window), the local SQLite state machine would freeze that record permanently so it would consume zero future API or AI calls unless manually unlocked.</li>
         </ul>
 
@@ -1051,11 +1051,11 @@
             CB8M disapproved the proposed three-story rear yard addition as taller and deeper than neighboring 131 East 95th Street. On January 6, 2026, LPC approved the addition with modifications capping it at two stories and matching the rear depth of 131 East 95th Street.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="/resolution-outcomes/mockup.html">Open Live Interactive cb8m.com Mockup &rarr;</a>
+            <a class="btn btn-primary" href="/resolution-outcomes/tracker.html?r=R863">Open Live Adapted R863 Page &rarr;</a>
             <a class="btn btn-secondary" href="https://www.nyc.gov/assets/lpc/downloads/pdf/Decisions/2603782.pdf" target="_blank" rel="noopener noreferrer">View Sample LPC Decision PDF (LPC-26-03782)</a>
           </div>
           <div class="ui-preview-note">
-            Last checked December 12, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
+            Last checked December 29, 2026 via NYC/NYS public records; records may lag agency actions. Spot an update or error? Contact <a href="mailto:info@cb8m.com">info@cb8m.com</a>.
           </div>
         </div>
 
